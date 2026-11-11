@@ -1,0 +1,62 @@
+@use 'typography' as type;
+
+:host {
+  @include type.text-label;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 18px 0 var(--space-14);
+  border: 1.5px solid var(--crimson);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--crimson);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 200ms var(--ease-ui),
+    color 200ms var(--ease-ui),
+    transform var(--t-press) var(--ease-ui);
+}
+
+:host(:active) {
+  transform: scale(0.96);
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+app-icon {
+  width: 22px;
+  height: 22px;
+  transition: rotate 600ms var(--ease-out);
+}
+
+:host(.is-spinning) app-icon {
+  animation: whirl 900ms var(--ease-out);
+}
+
+@keyframes whirl {
+  to {
+    rotate: 720deg;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host(:hover) {
+    background: var(--crimson);
+    color: var(--yogurt-hi);
+
+    app-icon {
+      rotate: 120deg;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.is-spinning) app-icon {
+    animation: none;
+  }
+}

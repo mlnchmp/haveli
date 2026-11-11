@@ -2,8 +2,12 @@
 export interface MenuItem {
   /** Slug from the `item` column, e.g. `chicken-tikka`. Unique within the menu. */
   id: string;
-  /** Slug from the `category` column, e.g. `starters`. */
+  /** Category slug from the `category` column, e.g. `starters`. */
   category: string;
+  /** Display name. Falls back to a name made from the slug when the column is empty. */
+  name: string;
+  /** One-line description; empty when there is none. */
+  description: string;
   /** Price in Romanian lei. */
   priceRon: number;
   /** Number of pieces per serving, if specified. */
@@ -12,5 +16,24 @@ export interface MenuItem {
   weightG: number | null;
   /** Serving volume in millilitres, if specified. */
   volumeMl: number | null;
+  /** true / false for food; null when it doesn't apply (drinks). */
+  vegetarian: boolean | null;
+  /** A house favourite, marked with a star. */
+  favourite: boolean;
   available: boolean;
+}
+
+/** A menu section from `public/data/categories.csv`. */
+export interface MenuCategory {
+  /** Slug matching the `category` column of menu.csv. */
+  id: string;
+  name: string;
+  /** One-line introduction shown under the heading; may be empty. */
+  description: string;
+  kind: 'food' | 'drinks';
+}
+
+/** A category together with its available items, in menu order. */
+export interface MenuSection extends MenuCategory {
+  items: MenuItem[];
 }

@@ -1,5 +1,5 @@
 @if (showIntro()) {
-  <app-intro (done)="showIntro.set(false)" />
+  <app-intro (reveal)="pageReveal.start()" (done)="showIntro.set(false)" />
 }
 
 <app-scroll-progress />
@@ -8,3 +8,5 @@
 <main id="main">
   <router-outlet />
 </main>
+
+<app-cursor-follower />

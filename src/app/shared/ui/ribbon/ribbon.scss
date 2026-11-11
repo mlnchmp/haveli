@@ -1,0 +1,56 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+:host {
+  --ground: var(--gold);
+  --ink: var(--night);
+  --star: var(--crimson);
+
+  display: flex;
+  align-items: center;
+  width: 120vw;
+  height: 76px;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  transform: rotate(var(--tilt, 0deg));
+}
+
+:host([data-tone='crimson']) {
+  --ground: var(--crimson);
+  --ink: var(--yogurt);
+  --star: var(--gold);
+  box-shadow: var(--shadow-band);
+}
+
+.track {
+  @include type.display-band;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-left: 30px;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+app-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--star);
+}
+
+@include bp.phone {
+  :host {
+    height: 58px;
+  }
+
+  .track {
+    gap: 22px;
+    font-size: 25px;
+  }
+
+  app-icon {
+    width: 16px;
+    height: 16px;
+  }
+}

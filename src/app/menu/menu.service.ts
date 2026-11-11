@@ -1,38 +1,46 @@
 import { httpResource } from '@angular/common/http';
 import { computed, Injectable, Signal } from '@angular/core';
-import { parseMenuCsv } from './menu-csv.parser';
-import { MenuItem } from './menu.model';
+import { nameFromSlug, parseCategoriesCsv, parseMenuCsv } from './menu-csv.parser';
+import { MenuCategory, MenuItem, MenuSection } from './menu.model';
 
-/** Served from `public/data/menu.csv`. */
+/** Served from `public/data/`. */
 export const MENU_CSV_URL = 'data/menu.csv';
+export const CATEGORIES_CSV_URL = 'data/categories.csv';
 
 /**
- * Loads the restaurant menu from the CSV once per app and exposes it as signals.
+ * Loads the restaurant menu from the CSV files once per app and exposes it as signals.
  *
  * ```ts
  * private readonly menu = inject(MenuService);
- * protected readonly starters = this.menu.itemsInCategory('starters');
+ * protected readonly sections = this.menu.sections;
  * ```
  */
 @Injectable({ providedIn: 'root' })
 export class MenuService {
-  private readonly resource = httpResource.text(() => MENU_CSV_URL, {
+  private readonly menuResource = httpResource.text(() => MENU_CSV_URL, {
     parse: parseMenuCsv,
     defaultValue: [],
   });
+  private readonly categoryResource = httpResource.text(() => CATEGORIES_CSV_URL, {
+    parse: parseCategoriesCsv,
+    defaultValue: [],
+  });
 
-  readonly isLoading = this.resource.isLoading;
-  readonly error = this.resource.error;
+  readonly isLoading = computed(
+    () => this.menuResource.isLoading() || this.categoryResource.isLoading(),
+  );
+  /** The menu failed to load. (A missing categories file only loses headings and order.) */
+  readonly error = this.menuResource.error;
 
   /** Every item, in file order. Empty while loading or if loading failed. */
   readonly items: Signal<MenuItem[]> = computed(() =>
-    this.resource.hasValue() ? this.resource.value() : [],
+    this.menuResource.hasValue() ? this.menuResource.value() : [],
   );
 
   /** Items with `available = yes`. */
   readonly availableItems = computed(() => this.items().filter((item) => item.available));
 
-  /** Category slugs, in the order they first appear in the file. */
+  /** Category slugs, in the order they first appear in menu.csv. */
   readonly categories = computed(() => [...new Set(this.items().map((item) => item.category))]);
 
   /** Items grouped by category, in file order. */
@@ -49,6 +57,27 @@ export class MenuService {
     return groups;
   });
 
+  /**
+   * The menu as it is shown: categories in categories.csv order, each with its
+   * available items. Categories that appear only in menu.csv come last, named from
+   * their slug. Empty categories are left out.
+   */
+  readonly sections: Signal<MenuSection[]> = computed(() => {
+    const known: MenuCategory[] = this.categoryResource.hasValue()
+      ? this.categoryResource.value()
+      : [];
+    const byId = new Map(known.map((c) => [c.id, c]));
+    const extra = this.categories()
+      .filter((id) => !byId.has(id))
+      .map((id): MenuCategory => ({ id, name: nameFromSlug(id), description: '', kind: 'food' }));
+    return [...known, ...extra]
+      .map((category) => ({
+        ...category,
+        items: (this.itemsByCategory().get(category.id) ?? []).filter((item) => item.available),
+      }))
+      .filter((section) => section.items.length > 0);
+  });
+
   /** Items in one category; empty if the category doesn't exist. */
   itemsInCategory(category: string): Signal<MenuItem[]> {
     return computed(() => this.itemsByCategory().get(category) ?? []);
@@ -59,8 +88,9 @@ export class MenuService {
     return computed(() => this.items().find((item) => item.id === id));
   }
 
-  /** Re-fetches the CSV. */
+  /** Re-fetches both CSV files. */
   reload(): void {
-    this.resource.reload();
+    this.menuResource.reload();
+    this.categoryResource.reload();
   }
 }

@@ -1,0 +1,89 @@
+<div class="wrap">
+  <app-section-head
+    headingId="menu-title"
+    title="The menu, with prices"
+    tone="light"
+    [intro]="intro()"
+  />
+
+  <div class="tools" appReveal>
+    <button app-toggle [(pressed)]="vegOnly">Vegetarian only</button>
+    <button
+      app-spin-button
+      class="spin"
+      [spinning]="spinning()"
+      [disabled]="spinning()"
+      (click)="pick()"
+    >
+      Pick a dish for me
+    </button>
+  </div>
+
+  @if (menu.error()) {
+    <p class="notice" role="alert">
+      The menu didn’t load. Refresh the page, or call us on
+      <a href="tel:+40212110390">021 211 03 90</a> and we’ll read it to you.
+    </p>
+  } @else {
+    <div class="body" #body [attr.aria-busy]="menu.isLoading()">
+      <nav class="cats" aria-label="Menu sections" #rail>
+        <span class="cats__bar" aria-hidden="true" #bar></span>
+        @for (section of sections(); track section.id) {
+          @if (section.id === firstDrinksId()) {
+            <span class="cats__group" aria-hidden="true">Drinks</span>
+          }
+          <a
+            app-category-item
+            [href]="'#m-' + section.id"
+            [count]="count(section)"
+            [current]="section.id === activeId()"
+            [flash]="section.id === flashId()"
+            (click)="choose($event, section.id)"
+            >{{ section.name }}</a
+          >
+        }
+      </nav>
+
+      <div class="panels" aria-live="polite">
+        @if (active(); as section) {
+          <!-- keyed by id: switching category recreates the rows, so they animate in -->
+          @for (s of [section]; track s.id) {
+            <section class="panel" [id]="'m-' + s.id" [attr.aria-labelledby]="'mh-' + s.id">
+              <div class="panel__head">
+                <h3 [id]="'mh-' + s.id">{{ s.name }}</h3>
+                @if (s.description) {
+                  <p>{{ s.description }}</p>
+                }
+              </div>
+
+              @if (count(s) === 0) {
+                <p class="empty">
+                  Nothing in {{ s.name.toLowerCase() }} is vegetarian.
+                  <button type="button" class="empty__clear" (click)="clearFilters()">Show everything</button>
+                </p>
+              }
+
+              <ul class="dishes">
+                @for (item of s.items; track item.id; let i = $index) {
+                  <li
+                    app-dish-row
+                    [item]="item"
+                    [dim]="!matches(item)"
+                    [picked]="item.id === pickedId()"
+                    [style.--i]="i"
+                  ></li>
+                }
+              </ul>
+            </section>
+          }
+        }
+      </div>
+    </div>
+  }
+
+  <div class="legend" appReveal>
+    <span><app-dish-mark kind="favourite" aria-hidden="true" />House favourite</span>
+    <span><app-dish-mark kind="vegetarian" aria-hidden="true" />Vegetarian</span>
+    <span>Allergies: ask your server and we’ll walk you through every dish.</span>
+  </div>
+</div>

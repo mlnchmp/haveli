@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { FINE_POINTER, matches, REDUCED_MOTION } from '../../../core/media';
 import { Icon, IconName } from '../icon/icon';
+import { Tiffin } from '../tiffin/tiffin';
 
 /**
  * - crimson: the main action (one per view)
@@ -28,7 +29,7 @@ export type ButtonVariant = 'crimson' | 'ghost' | 'cream' | 'line';
  */
 @Component({
   selector: 'a[app-button], button[app-button]',
-  imports: [Icon],
+  imports: [Icon, Tiffin],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './button.scss',
   host: {
@@ -53,8 +54,13 @@ export type ButtonVariant = 'crimson' | 'ghost' | 'cream' | 'line';
       <span class="sr-only">{{ label() }}</span>
       @if (icon(); as name) {
         <span class="ico" aria-hidden="true">
-          <app-icon [name]="name" />
-          <app-icon [name]="name" />
+          @if (name === 'basket') {
+            <app-tiffin [tiers]="4" />
+            <app-tiffin [tiers]="4" />
+          } @else {
+            <app-icon [name]="name" />
+            <app-icon [name]="name" />
+          }
         </span>
       }
     </span>
@@ -65,8 +71,8 @@ export class Button {
   readonly variant = input<ButtonVariant>('crimson');
   /** "compact" is the 50px nav size; default is 58px. */
   readonly size = input<'default' | 'compact'>('default');
-  /** Trailing icon in the brass ring; null for none. */
-  readonly icon = input<IconName | null>('arrow');
+  /** Trailing icon in the brass ring: any design-system icon, the basket tiffin, or null for none. */
+  readonly icon = input<IconName | 'basket' | null>('arrow');
   /** Leans toward the pointer (mouse only, off under reduced motion). */
   readonly magnetic = input(false);
 

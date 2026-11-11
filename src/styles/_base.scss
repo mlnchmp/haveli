@@ -85,3 +85,21 @@ p {
 html.intro-on {
   overflow: hidden;
 }
+
+// Fade-and-rise for elements marked with the appReveal directive, once they scroll into view.
+[appreveal] {
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+
+  &:not(.is-in) {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+  }
+}

@@ -1,0 +1,105 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+:host {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-12);
+  padding: 11px 0 11px 22px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 200ms var(--ease-ui),
+    opacity 200ms var(--ease-ui),
+    background-color 200ms var(--ease-ui);
+}
+
+.name {
+  @include type.display-category;
+  transition: transform 300ms var(--ease-out);
+}
+
+.count {
+  min-width: 2ch;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+:host([aria-current='true']),
+:host(.is-flash) {
+  color: var(--crimson);
+}
+
+:host([aria-current='true']) .name {
+  transform: translateX(4px);
+}
+
+:host(.is-empty) {
+  opacity: 0.4;
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host(:hover) {
+    color: var(--ink);
+
+    .name {
+      transform: translateX(4px);
+    }
+  }
+
+  :host([aria-current='true']:hover) {
+    color: var(--crimson);
+  }
+}
+
+// In the horizontal rail: pills.
+@include bp.tablet {
+  :host {
+    flex: none;
+    gap: var(--space-8);
+    padding: 9px var(--space-14);
+    border: 1px solid var(--ink-line);
+    border-radius: var(--radius-full);
+    background: var(--yogurt-hi);
+    scroll-snap-align: start;
+  }
+
+  .name {
+    font: 500 15px/1 var(--text);
+  }
+
+  .count {
+    font-size: 13px;
+  }
+
+  :host([aria-current='true']) {
+    border-color: var(--crimson);
+    background: var(--crimson);
+    color: var(--yogurt-hi);
+
+    .name {
+      transform: none;
+    }
+
+    .count {
+      color: rgb(251 249 245 / 0.8);
+    }
+  }
+
+  :host(.is-flash:not([aria-current='true'])) {
+    border-color: var(--crimson);
+  }
+}

@@ -1,0 +1,15 @@
+id,name,description,kind
+starters,Starters,"From the tandoor and the kadhai, to start the table.",food
+salad-and-yoghurt,Salad and yoghurt,Something cool beside the heat.,food
+vegetables,Vegetables,"Potatoes, peas and greens, cooked the home way.",food
+vegetarian-dishes,Vegetarian,"Paneer, lentils and chickpeas. Every dish here is meat-free.",food
+chicken-dishes,Chicken,"Eleven ways with chicken, from korma to vindaloo.",food
+lamb-dishes,Lamb,"Slow gravies and minced keema, all at 200 g a portion.",food
+fish-and-prawns,Fish and prawns,Fish fillet and prawns in classic gravies.,food
+rice,Rice and biryani,"Basmati every way: plain, perfumed, or layered as biryani.",food
+indian-bread,Indian bread,Slapped onto the tandoor wall and pulled out blistered.,food
+desserts,Dessert,"Three classics, twenty lei each.",food
+indian-drinks,Indian drinks,,drinks
+mineral-water-and-soft-drinks,Water and soft drinks,,drinks
+fruit-juices,Fruit juices,,drinks
+coffee-and-tea,Coffee and tea,,drinks

@@ -1,113 +1,113 @@
-category,item,price_ron,pieces,weight_g,volume_ml,available
-starters,vegetable-samosa,28.00,2,,,yes
-starters,onion-bhaji,28.00,,150,,yes
-starters,paneer-tikka,45.00,,200,,yes
-starters,chicken-tikka,48.00,,200,,yes
-starters,garlic-tikka,48.00,,200,,yes
-starters,tandoori-chicken,48.00,,200,,yes
-starters,malai-tikka,48.00,,200,,yes
-starters,tandoori-mix-grill,75.00,,350,,yes
-starters,seekh-kebab,48.00,,150,,yes
-starters,tandoori-aloo,35.00,,200,,yes
-starters,papadoms,18.00,2,,,yes
-salad-and-yoghurt,fresh-mixed-salad,15.00,,150,,yes
-salad-and-yoghurt,raita,12.00,,150,,yes
-salad-and-yoghurt,indian-dips,12.00,3,,,yes
-vegetables,jeera-aloo,32.00,,200,,yes
-vegetables,aloo-mutter,33.00,,200,,yes
-vegetables,palak-mutter,35.00,,200,,yes
-vegetables,vegetable-jalfrezi,34.00,,200,,yes
-vegetables,dum-aloo,37.00,,200,,yes
-vegetables,malai-kofta,35.00,,200,,yes
-vegetarian-dishes,daal-tarka,35.00,,250,,yes
-vegetarian-dishes,daal-makhani,44.00,,250,,yes
-vegetarian-dishes,chana-masala,35.00,,250,,yes
-vegetarian-dishes,palak-paneer,37.00,,250,,yes
-vegetarian-dishes,kadai-vegetable,36.00,,250,,yes
-vegetarian-dishes,aloo-gobi,36.00,,250,,yes
-vegetarian-dishes,baingan-bharta,36.00,,250,,yes
-vegetarian-dishes,mushroom-mutter,36.00,,250,,yes
-vegetarian-dishes,kadai-paneer,37.00,,250,,yes
-vegetarian-dishes,paneer-makhani,37.00,,200,,yes
-vegetarian-dishes,chilli-paneer,42.00,,250,,yes
-chicken-dishes,butter-chicken,52.00,,200,,yes
-chicken-dishes,chicken-tikka-masala,52.00,,200,,yes
-chicken-dishes,spicy-mango-chicken,52.00,,200,,yes
-chicken-dishes,chicken-jalfrezi,52.00,,200,,yes
-chicken-dishes,kadai-chicken,52.00,,200,,yes
-chicken-dishes,chicken-vindaloo,53.00,,200,,yes
-chicken-dishes,chicken-madras,52.00,,200,,yes
-chicken-dishes,kashmiri-chicken,55.00,,200,,yes
-chicken-dishes,chicken-lababdar,52.00,,200,,yes
-chicken-dishes,chicken-korma,52.00,,200,,yes
-chicken-dishes,palak-chicken,52.00,,200,,yes
-lamb-dishes,lamb-korma,56.00,,200,,yes
-lamb-dishes,lamb-rogan-josh,56.00,,200,,yes
-lamb-dishes,lamb-vindaloo,56.00,,200,,yes
-lamb-dishes,lamb-do-piaza,56.00,,200,,yes
-lamb-dishes,kadai-lamb,56.00,,200,,yes
-lamb-dishes,lamb-madras,56.00,,200,,yes
-lamb-dishes,chana-gosht,56.00,,200,,yes
-lamb-dishes,lamb-saag,56.00,,200,,yes
-lamb-dishes,keema-mutter,50.00,,200,,yes
-lamb-dishes,keema-aloo,50.00,,200,,yes
-fish-and-prawns,prawn-masala,80.00,,200,,yes
-fish-and-prawns,prawn-jalfrezi,80.00,,200,,yes
-fish-and-prawns,chilli-prawns,80.00,,200,,yes
-fish-and-prawns,prawn-vindaloo,80.00,,200,,yes
-fish-and-prawns,kadai-fish,55.00,,200,,yes
-fish-and-prawns,fish-curry,55.00,,200,,yes
-fish-and-prawns,fish-do-piaza,55.00,,200,,yes
-fish-and-prawns,fish-madras,55.00,,200,,yes
-fish-and-prawns,fish-lababdar,55.00,,200,,yes
-rice,pulao-rice,22.00,,200,,yes
-rice,vegetable-pulao,26.00,,200,,yes
-rice,jeera-rice,24.00,,200,,yes
-rice,basmati-rice,22.00,,200,,yes
-rice,kashmiri-pulao,60.00,,300,,yes
-rice,vegetable-biryani,45.00,,200,,yes
-rice,lamb-biryani,60.00,,300,,yes
-rice,chicken-biryani,55.00,,300,,yes
-rice,vegetable-fried-rice,27.00,,250,,yes
-rice,egg-fried-rice,27.00,,200,,yes
-rice,prawn-biryani,75.00,,300,,yes
-indian-bread,naan,15.00,,80,,yes
-indian-bread,garlic-naan,17.00,,80,,yes
-indian-bread,butter-naan,17.00,,80,,yes
-indian-bread,stuffed-parantha,21.00,,80,,yes
-indian-bread,mint-parantha,17.00,,80,,yes
-indian-bread,peshawari-naan,25.00,,80,,yes
-indian-bread,keema-naan,25.00,,80,,yes
-indian-bread,cheese-naan,22.00,,80,,yes
-indian-bread,tandoori-roti,12.00,,80,,yes
-desserts,gulab-jamun,20.00,2,,,yes
-desserts,mango-kulfi,20.00,,100,,yes
-desserts,gajar-ka-halwa,20.00,,100,,yes
-indian-drinks,mango-shake,17.00,,,300,yes
-indian-drinks,sweet-lassi,14.00,,,300,yes
-indian-drinks,salted-lassi,12.00,,,300,yes
-indian-drinks,fresh-lime-soda,15.00,,,300,yes
-indian-drinks,fresh-lime-soda-with-honey,17.00,,,300,yes
-mineral-water-and-soft-drinks,bucovina-still-water,10.00,,,500,yes
-mineral-water-and-soft-drinks,bucovina-sparkling-water,10.00,,,500,yes
-mineral-water-and-soft-drinks,pepsi,14.00,,,500,yes
-mineral-water-and-soft-drinks,pepsi-light,14.00,,,500,yes
-mineral-water-and-soft-drinks,mirinda,14.00,,,500,yes
-mineral-water-and-soft-drinks,7up,14.00,,,500,yes
-mineral-water-and-soft-drinks,tonic-water,14.00,,,250,yes
-mineral-water-and-soft-drinks,lipton-ice-tea,15.00,,,500,yes
-fruit-juices,mango-juice,12.00,,,250,yes
-fruit-juices,orange-juice,10.00,,,250,yes
-fruit-juices,grapefruit-juice,10.00,,,250,yes
-fruit-juices,red-orange-juice,10.00,,,250,yes
-fruit-juices,apple-juice,10.00,,,250,yes
-fruit-juices,peach-juice,10.00,,,250,yes
-fruit-juices,freshly-squeezed-orange-juice,17.00,,,200,yes
-fruit-juices,freshly-squeezed-grapefruit-juice,17.00,,,200,yes
-coffee-and-tea,masala-chai-indian-tea,15.00,,,,yes
-coffee-and-tea,black-tea,10.00,,,,yes
-coffee-and-tea,green-tea,10.00,,,,yes
-coffee-and-tea,espresso,12.00,,,,yes
-coffee-and-tea,double-espresso,15.00,,,,yes
-coffee-and-tea,cappuccino,16.00,,,,yes
-coffee-and-tea,decaf-espresso,12.00,,,,yes
+category,item,name,description,price_ron,pieces,weight_g,volume_ml,vegetarian,favourite,available
+starters,vegetable-samosa,Vegetable samosa,Flaky pastry filled with spiced vegetables,28.00,2,,,yes,no,yes
+starters,onion-bhaji,Onion bhaji,"Onion in spiced gram-flour batter, fried crisp",28.00,,150,,yes,no,yes
+starters,paneer-tikka,Paneer tikka,"Cottage cheese with onion, tomato and paprika from the tandoor",45.00,,200,,yes,no,yes
+starters,chicken-tikka,Chicken tikka,Marinated boneless chicken cooked in the tandoor,48.00,,200,,no,no,yes
+starters,garlic-tikka,Garlic tikka,"Chicken in cream, cashew paste and garlic",48.00,,200,,no,no,yes
+starters,tandoori-chicken,Tandoori chicken,Marinated spring chicken grilled in the tandoor,48.00,,200,,no,no,yes
+starters,malai-tikka,Malai tikka,"Boneless chicken marinated in cream, cooked in the tandoor",48.00,,200,,no,no,yes
+starters,tandoori-mix-grill,Tandoori mix grill,A platter of assorted kebabs from the tandoor,75.00,,350,,no,yes,yes
+starters,seekh-kebab,Seekh kebab,Minced lamb skewers cooked in the tandoor,48.00,,150,,no,yes,yes
+starters,tandoori-aloo,Tandoori aloo,Stuffed potatoes marinated in yoghurt and baked in the tandoor,35.00,,200,,yes,no,yes
+starters,papadoms,Papadoms,Crisp lentil wafers,18.00,2,,,yes,no,yes
+salad-and-yoghurt,fresh-mixed-salad,Fresh mixed salad,"Sliced tomato, cucumber and onion",15.00,,150,,yes,no,yes
+salad-and-yoghurt,raita,Raita,"Yoghurt with tomato, cucumber, onion and potato",12.00,,150,,yes,no,yes
+salad-and-yoghurt,indian-dips,Indian dips,Three chutneys and pickles,12.00,3,,,yes,no,yes
+vegetables,jeera-aloo,Jeera aloo,Potatoes cooked with onion and cumin,32.00,,200,,yes,no,yes
+vegetables,aloo-mutter,Aloo mutter,Potato and green peas with onion and tomato,33.00,,200,,yes,no,yes
+vegetables,palak-mutter,Palak mutter,Green peas cooked with spinach,35.00,,200,,yes,no,yes
+vegetables,vegetable-jalfrezi,Veg jalfrezi,Vegetables cooked in an onion sauce,34.00,,200,,yes,no,yes
+vegetables,dum-aloo,Dum aloo,Baby potatoes slow-cooked in a spiced yoghurt gravy,37.00,,200,,yes,no,yes
+vegetables,malai-kofta,Malai kofta,Paneer and potato dumplings in a creamy cashew gravy,35.00,,200,,yes,no,yes
+vegetarian-dishes,daal-tarka,Daal tarka,"Yellow lentils finished with cumin, garlic and ghee",35.00,,250,,yes,no,yes
+vegetarian-dishes,daal-makhani,Daal makhani,Black lentils simmered slowly with butter and cream,44.00,,250,,yes,no,yes
+vegetarian-dishes,chana-masala,Chana masala,Chickpeas in an onion and tomato masala,35.00,,250,,yes,no,yes
+vegetarian-dishes,palak-paneer,Palak paneer,Cottage cheese cooked in spinach,37.00,,250,,yes,no,yes
+vegetarian-dishes,kadai-vegetable,Kadai vegetable,Mixed vegetables cooked in the kadai,36.00,,250,,yes,no,yes
+vegetarian-dishes,aloo-gobi,Aloo gobi,Cauliflower and potato in tomato gravy,36.00,,250,,yes,no,yes
+vegetarian-dishes,baingan-bharta,Baingan bharta,Smoky aubergine cooked with tomato and onion,36.00,,250,,yes,no,yes
+vegetarian-dishes,mushroom-mutter,Mushroom mutter,Mushroom and green peas in onion and tomato gravy,36.00,,250,,yes,no,yes
+vegetarian-dishes,kadai-paneer,Kadai paneer,"Paneer with green pepper, onion and tomato",37.00,,250,,yes,no,yes
+vegetarian-dishes,paneer-makhani,Paneer makhani,Paneer in tomato gravy and butter,37.00,,200,,yes,yes,yes
+vegetarian-dishes,chilli-paneer,Chilli paneer,"House-made cheese with onion, peppers, ginger and garlic",42.00,,250,,yes,no,yes
+chicken-dishes,butter-chicken,Butter chicken,Boneless chicken in tomato gravy and cream,52.00,,200,,no,yes,yes
+chicken-dishes,chicken-tikka-masala,Chicken tikka masala,Chicken cooked with tomato in a nut gravy,52.00,,200,,no,no,yes
+chicken-dishes,spicy-mango-chicken,Spicy mango chicken,Chicken in a mango gravy,52.00,,200,,no,no,yes
+chicken-dishes,chicken-jalfrezi,Chicken jalfrezi,"Chicken with paprika, onion and tomato",52.00,,200,,no,no,yes
+chicken-dishes,kadai-chicken,Kadai chicken,"Chicken with tomato, paprika and onion, cooked in the kadai",52.00,,200,,no,no,yes
+chicken-dishes,chicken-vindaloo,Chicken vindaloo,Chicken marinated in vinegar and cooked with strong spices,53.00,,200,,no,no,yes
+chicken-dishes,chicken-madras,Chicken madras,Boneless chicken cooked in coconut,52.00,,200,,no,no,yes
+chicken-dishes,kashmiri-chicken,Kashmiri chicken,Chicken in a nut gravy with dried fruit,55.00,,200,,no,no,yes
+chicken-dishes,chicken-lababdar,Chicken lababdar,Chicken cooked in tomato and onion,52.00,,200,,no,no,yes
+chicken-dishes,chicken-korma,Chicken korma,Chicken in a nut gravy with cream,52.00,,200,,no,no,yes
+chicken-dishes,palak-chicken,Palak chicken,Chicken with spinach,52.00,,200,,no,no,yes
+lamb-dishes,lamb-korma,Lamb korma,Lamb in a thick white gravy,56.00,,200,,no,no,yes
+lamb-dishes,lamb-rogan-josh,Lamb roganjosh,Lamb in a smooth Kashmiri gravy,56.00,,200,,no,yes,yes
+lamb-dishes,lamb-vindaloo,Lamb vindaloo,Vinegar-marinated lamb with strong spices,56.00,,200,,no,no,yes
+lamb-dishes,lamb-do-piaza,Lamb do-piaza,Boneless lamb in an onion sauce,56.00,,200,,no,no,yes
+lamb-dishes,kadai-lamb,Kadai lamb,"Lamb in a tomato sauce, cooked in the kadai",56.00,,200,,no,no,yes
+lamb-dishes,lamb-madras,Lamb madras,Lamb in a coconut gravy,56.00,,200,,no,no,yes
+lamb-dishes,chana-gosht,Channa gosht,Lamb with chickpeas,56.00,,200,,no,no,yes
+lamb-dishes,lamb-saag,Lamb sag,Lamb cooked with spinach,56.00,,200,,no,no,yes
+lamb-dishes,keema-mutter,Keema mutter,Minced lamb with green peas,50.00,,200,,no,no,yes
+lamb-dishes,keema-aloo,Keema aloo,Minced lamb with potatoes,50.00,,200,,no,no,yes
+fish-and-prawns,prawn-masala,Prawn masala,"Prawns with onion, tomato, ginger, garlic and cream",80.00,,200,,no,no,yes
+fish-and-prawns,prawn-jalfrezi,Prawn jalfrezi,"Prawns with onion, tomato and peppers",80.00,,200,,no,no,yes
+fish-and-prawns,chilli-prawns,Chilli prawns,"Prawns with onion, peppers and garlic",80.00,,200,,no,no,yes
+fish-and-prawns,prawn-vindaloo,Prawn vindaloo,"Prawns in onion sauce with red chilli, mustard and coriander",80.00,,200,,no,no,yes
+fish-and-prawns,kadai-fish,Kadai fish,"Fish fillet with onion, peppers and tomato",55.00,,200,,no,no,yes
+fish-and-prawns,fish-curry,Fish curry,Fish fillet with onion and tomato,55.00,,200,,no,no,yes
+fish-and-prawns,fish-do-piaza,Fish do-piaza,Fish fillet in an onion sauce,55.00,,200,,no,no,yes
+fish-and-prawns,fish-madras,Fish madras,Fish fillet in a coconut sauce,55.00,,200,,no,no,yes
+fish-and-prawns,fish-lababdar,Fish lababdar,Fish fillet with onion and tomato,55.00,,200,,no,no,yes
+rice,pulao-rice,Pillao rice,Rice with saffron,22.00,,200,,yes,no,yes
+rice,vegetable-pulao,Vegetable pillao,Rice with vegetables,26.00,,200,,yes,no,yes
+rice,jeera-rice,Jeera rice,Rice with cumin seed,24.00,,200,,yes,no,yes
+rice,basmati-rice,Basmati rice,Plain steamed basmati,22.00,,200,,yes,no,yes
+rice,kashmiri-pulao,Kashmiri pillao,Rice with dried fruit and vegetables,60.00,,300,,yes,no,yes
+rice,vegetable-biryani,Vegetable biryani,Basmati layered with vegetables and spices,45.00,,200,,yes,no,yes
+rice,lamb-biryani,Lamb biryani,Basmati layered with lamb and whole spices,60.00,,300,,no,no,yes
+rice,chicken-biryani,Chicken biryani,Basmati layered with chicken and whole spices,55.00,,300,,no,yes,yes
+rice,vegetable-fried-rice,Vegetable fried rice,Rice cooked with vegetables,27.00,,250,,yes,no,yes
+rice,egg-fried-rice,Egg fried rice,Rice cooked with egg,27.00,,200,,no,no,yes
+rice,prawn-biryani,Prawn biryani,Prawns and basmati with Indian spices,75.00,,300,,no,no,yes
+indian-bread,naan,Naan,Plain tandoor bread,15.00,,80,,yes,no,yes
+indian-bread,garlic-naan,Garlic naan,Naan with garlic,17.00,,80,,yes,yes,yes
+indian-bread,butter-naan,Butter naan,Naan brushed with butter,17.00,,80,,yes,no,yes
+indian-bread,stuffed-parantha,Stuffed parantha,Flatbread stuffed with potato,21.00,,80,,yes,no,yes
+indian-bread,mint-parantha,Mint parantha,Layered flatbread with mint,17.00,,80,,yes,no,yes
+indian-bread,peshawari-naan,Peshawari naan,"Stuffed with cheese, coconut and dried fruit",25.00,,80,,yes,no,yes
+indian-bread,keema-naan,Keema naan,Stuffed with minced lamb,25.00,,80,,no,no,yes
+indian-bread,cheese-naan,Cheese naan,Naan stuffed with cottage cheese,22.00,,80,,yes,no,yes
+indian-bread,tandoori-roti,Tandoori roti,Wholewheat bread from the tandoor,12.00,,80,,yes,no,yes
+desserts,gulab-jamun,Gulab jamun,"Milk dumplings in warm syrup, served hot",20.00,2,,,yes,no,yes
+desserts,mango-kulfi,Mango kulfi,Indian-style mango ice cream,20.00,,100,,yes,no,yes
+desserts,gajar-ka-halwa,Gajar ka halwa,Slow-cooked carrot pudding,20.00,,100,,yes,yes,yes
+indian-drinks,mango-shake,Mango shake,,17.00,,,300,,no,yes
+indian-drinks,sweet-lassi,Sweet lassi,,14.00,,,300,,no,yes
+indian-drinks,salted-lassi,Salted lassi,,12.00,,,300,,no,yes
+indian-drinks,fresh-lime-soda,Fresh lime soda,,15.00,,,300,,no,yes
+indian-drinks,fresh-lime-soda-with-honey,Fresh lime soda with honey,,17.00,,,300,,no,yes
+mineral-water-and-soft-drinks,bucovina-still-water,Bucovina still water,,10.00,,,500,,no,yes
+mineral-water-and-soft-drinks,bucovina-sparkling-water,Bucovina sparkling water,,10.00,,,500,,no,yes
+mineral-water-and-soft-drinks,pepsi,Pepsi,,14.00,,,500,,no,yes
+mineral-water-and-soft-drinks,pepsi-light,Pepsi Light,,14.00,,,500,,no,yes
+mineral-water-and-soft-drinks,mirinda,Mirinda,,14.00,,,500,,no,yes
+mineral-water-and-soft-drinks,7up,7UP,,14.00,,,500,,no,yes
+mineral-water-and-soft-drinks,tonic-water,Tonic water,,14.00,,,250,,no,yes
+mineral-water-and-soft-drinks,lipton-ice-tea,Lipton Ice Tea,,15.00,,,500,,no,yes
+fruit-juices,mango-juice,Mango juice,,12.00,,,250,,no,yes
+fruit-juices,orange-juice,Orange juice,,10.00,,,250,,no,yes
+fruit-juices,grapefruit-juice,Grapefruit juice,,10.00,,,250,,no,yes
+fruit-juices,red-orange-juice,Red orange juice,,10.00,,,250,,no,yes
+fruit-juices,apple-juice,Apple juice,,10.00,,,250,,no,yes
+fruit-juices,peach-juice,Peach juice,,10.00,,,250,,no,yes
+fruit-juices,freshly-squeezed-orange-juice,Freshly squeezed orange juice,,17.00,,,200,,no,yes
+fruit-juices,freshly-squeezed-grapefruit-juice,Freshly squeezed grapefruit juice,,17.00,,,200,,no,yes
+coffee-and-tea,masala-chai-indian-tea,Masala chai (Indian tea),,15.00,,,,,no,yes
+coffee-and-tea,black-tea,Black tea,,10.00,,,,,no,yes
+coffee-and-tea,green-tea,Green tea,,10.00,,,,,no,yes
+coffee-and-tea,espresso,Espresso,,12.00,,,,,no,yes
+coffee-and-tea,double-espresso,Double espresso,,15.00,,,,,no,yes
+coffee-and-tea,cappuccino,Cappuccino,,16.00,,,,,no,yes
+coffee-and-tea,decaf-espresso,Decaf espresso,,12.00,,,,,no,yes

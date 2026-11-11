@@ -1,0 +1,118 @@
+:host {
+  position: relative;
+  display: block;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--room-2);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gold);
+  pointer-events: none;
+  transform: translate(var(--fx, 20px), var(--fy, 20px));
+  transition: transform 900ms var(--ease-out);
+}
+
+:host(.has-diamonds) .line {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--gold);
+    background: var(--crimson);
+    rotate: 45deg;
+  }
+
+  &::before {
+    right: -5px;
+    top: -5px;
+  }
+
+  &::after {
+    left: -5px;
+    bottom: -5px;
+  }
+}
+
+// ---------- Entrance ----------
+:host([data-reveal='false']) {
+  .img {
+    clip-path: inset(100% 0 0 0);
+
+    img {
+      transform: scale(1.22);
+    }
+  }
+
+  .line {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+:host([data-reveal]) {
+  .img {
+    transition: clip-path 1300ms var(--ease-io) 150ms;
+
+    img {
+      transition: transform 1800ms var(--ease-out) 150ms;
+    }
+  }
+}
+
+:host([data-reveal='true']) {
+  .img {
+    clip-path: inset(0);
+  }
+
+  // A one-off animation (not a delayed transition), so afterwards the outline
+  // follows offset changes straight away.
+  .line {
+    animation:
+      line-fade 600ms var(--ease-out) 900ms backwards,
+      line-slide 1100ms var(--ease-out) 900ms backwards;
+  }
+}
+
+@keyframes line-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes line-slide {
+  from {
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([data-reveal]) {
+    .img,
+    .img img {
+      transition-duration: 1ms;
+      transition-delay: 0ms;
+    }
+
+    .line {
+      animation: none;
+    }
+  }
+}

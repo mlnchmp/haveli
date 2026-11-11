@@ -1,0 +1,77 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+:host {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: end;
+  margin-bottom: var(--space-56);
+}
+
+h2 {
+  grid-column: 1 / span 7;
+  font-size: clamp(38px, 2.8vw + 14px, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.008em;
+}
+
+p {
+  @include type.text-intro;
+  grid-column: 8 / -1;
+  color: var(--on-dark-2);
+  transition:
+    opacity 700ms var(--ease-out) 200ms,
+    transform 900ms var(--ease-out) 200ms;
+}
+
+:host([data-tone='light']) p {
+  color: var(--ink-2);
+}
+
+// Each word sits in its own mask and rises in turn.
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.02em 0.14em;
+  margin: 0 -0.02em -0.14em;
+}
+
+.wi {
+  display: inline-block;
+  transition: transform 950ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+:host(:not(.is-in)) {
+  .wi {
+    transform: translateY(112%);
+  }
+
+  p {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wi,
+  p {
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+  }
+}
+
+@include bp.tablet {
+  :host {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+    margin-bottom: var(--space-40);
+  }
+
+  h2,
+  p {
+    grid-column: 1 / -1;
+  }
+}

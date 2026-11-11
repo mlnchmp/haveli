@@ -1,0 +1,58 @@
+@use 'breakpoints' as bp;
+
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  background: var(--jaali) 0 0 / var(--jaali-size) var(--jaali-size) repeat;
+}
+
+// The faint lattice everywhere.
+.layer--dim {
+  opacity: 0.175;
+  mask-image: linear-gradient(90deg, transparent 30%, #000 70%);
+}
+
+// The lamp: full-strength lattice through a soft circle at the pointer.
+.layer--lit {
+  --rest-x: 74;
+  --rest-y: 30;
+  mask-image: radial-gradient(
+    circle 230px at var(--mx, calc(var(--rest-x) * 1%)) var(--my, calc(var(--rest-y) * 1%)),
+    #000 0%,
+    rgb(0 0 0 / 0.45) 45%,
+    transparent 100%
+  );
+}
+
+:host([data-variant='kitchen']) {
+  .layer--dim {
+    opacity: 0.19;
+    mask-image: none;
+  }
+
+  .layer--lit {
+    --rest-x: 70;
+    --rest-y: 50;
+  }
+}
+
+@include bp.tablet {
+  :host([data-variant='hero']) {
+    .layer--dim {
+      mask-image: linear-gradient(180deg, transparent 50%, #000 82%);
+    }
+
+    .layer--lit {
+      --rest-x: 50;
+      --rest-y: 82;
+    }
+  }
+}

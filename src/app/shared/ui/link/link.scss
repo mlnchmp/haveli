@@ -1,0 +1,51 @@
+:host {
+  --line: currentColor;
+  --rest-line: var(--gold-line);
+
+  display: inline;
+  padding: 0 0 2px;
+  border: 0;
+  background:
+    linear-gradient(var(--line), var(--line)) 0 100% / 0 1px no-repeat,
+    linear-gradient(var(--rest-line), var(--rest-line)) 0 100% / 100% 1px no-repeat;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-size 260ms var(--ease-out);
+}
+
+:host([data-tone='light']) {
+  --line: var(--crimson);
+  --rest-line: var(--ink-line);
+}
+
+:host([data-tone='cream']) {
+  --rest-line: rgb(245 239 230 / 0.4);
+  color: var(--yogurt);
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 3px;
+}
+
+app-icon {
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  vertical-align: -1px;
+  transition: transform var(--t-out) var(--ease-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host(:hover) {
+    background-size:
+      100% 1px,
+      100% 1px;
+
+    app-icon {
+      transform: translateX(3px);
+    }
+  }
+}

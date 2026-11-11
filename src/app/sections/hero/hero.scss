@@ -1,0 +1,249 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+:host {
+  // How far the lattice runs on below the hero (under whatever follows).
+  --spill: 120px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: calc(var(--nav) + 56px) 0 calc(var(--padb) + var(--bar));
+  background: var(--night);
+  clip-path: inset(0 0 calc(var(--spill) * -1) 0);
+}
+
+.lattice {
+  bottom: calc(var(--spill) * -1);
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: stretch;
+  flex: 1 0 auto;
+}
+
+// ---------- Text ----------
+.text {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: var(--space-24);
+}
+
+app-open-status {
+  align-self: flex-start;
+  margin-bottom: 26px;
+}
+
+.title {
+  font-size: clamp(46px, 3.2vw + 22px, 82px);
+  line-height: 1;
+  letter-spacing: -0.012em;
+}
+
+.ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.word {
+  display: inline-block;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.swash-word {
+  position: relative;
+  color: var(--yogurt);
+}
+
+// Brush stroke under "Bucharest". The dash is longer than any word: with a
+// non-scaling stroke the dash is measured in screen px.
+.swash {
+  position: absolute;
+  left: -2%;
+  bottom: -0.02em;
+  width: 104%;
+  height: 0.32em;
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--crimson-hi);
+    stroke-width: 5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 0;
+  }
+}
+
+.lead {
+  @include type.text-lead;
+  max-width: 31em;
+  margin-top: var(--space-28);
+  color: var(--on-dark-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16) var(--space-14);
+  margin-top: 38px;
+}
+
+.more {
+  margin-left: var(--space-14);
+}
+
+// ---------- Photo ----------
+.art {
+  position: relative;
+  grid-column: 8 / -1;
+  display: flex;
+  align-items: center;
+  padding: var(--space-14) var(--space-20) var(--space-34) 0;
+}
+
+.frame {
+  width: 100%;
+  max-width: calc(100svh - var(--nav) - 140px);
+  max-height: calc(100svh - var(--nav) - 140px);
+  margin-left: auto;
+}
+
+// Anchored to the lower-left corner of the photo.
+.badge {
+  position: absolute;
+  left: -64px;
+  bottom: -52px;
+  z-index: 2;
+}
+
+// ---------- Entrance (until .is-live) ----------
+:host(:not(.is-live)) {
+  .word {
+    transform: translateY(115%);
+  }
+
+  .enter {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .swash path {
+    stroke-dashoffset: 2000;
+  }
+}
+
+.word {
+  transition: transform 1000ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.enter {
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+.swash path {
+  transition: stroke-dashoffset 900ms var(--ease-io) 900ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .enter,
+  .swash path {
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+  }
+}
+
+// ---------- Tablet ----------
+@include bp.tablet {
+  :host {
+    padding-top: calc(var(--nav) + 36px);
+  }
+
+  .wrap {
+    grid-template-columns: 1fr;
+    gap: var(--space-48);
+  }
+
+  .text,
+  .art {
+    grid-column: 1 / -1;
+  }
+
+  .art {
+    padding: 0 var(--space-20) var(--space-20) 0;
+  }
+
+  .frame {
+    width: min(100%, 540px);
+    max-width: none;
+    max-height: none;
+    margin-left: 0;
+  }
+
+  // Lower-right when stacked.
+  .badge {
+    left: auto;
+    right: -40px;
+    bottom: -44px;
+  }
+}
+
+// ---------- Phone ----------
+@include bp.phone {
+  :host {
+    --spill: 85px;
+  }
+
+  .title {
+    font-size: 44px;
+  }
+
+  .lead {
+    margin-top: var(--space-20);
+    font-size: 18px;
+  }
+
+  .actions {
+    gap: var(--space-20);
+    margin-top: var(--space-28);
+
+    a[app-button] {
+      width: 100%;
+    }
+  }
+
+  .more {
+    margin-left: 0;
+  }
+
+  .frame {
+    width: 100%;
+  }
+
+  .badge {
+    right: -14px;
+    bottom: -40px;
+    width: 116px;
+    height: 116px;
+  }
+}

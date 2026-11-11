@@ -1,0 +1,56 @@
+@use 'typography' as type;
+
+:host {
+  @include type.text-label;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 var(--space-16) 0 var(--space-12);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius-xs);
+  background: var(--yogurt-hi);
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--t-press) var(--ease-ui);
+}
+
+:host(:active) {
+  transform: scale(0.96);
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-xs);
+  transition:
+    background-color 200ms var(--ease-ui),
+    border-color 200ms var(--ease-ui);
+
+  svg {
+    width: 12px;
+    height: 12px;
+    stroke: var(--yogurt-hi);
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+    transition: stroke-dashoffset 200ms var(--ease-out);
+  }
+}
+
+:host([aria-pressed='true']) .box {
+  border-color: var(--pista);
+  background: var(--pista);
+
+  svg {
+    stroke-dashoffset: 0;
+  }
+}

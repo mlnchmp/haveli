@@ -1,0 +1,33 @@
+:host {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  vertical-align: middle;
+}
+
+// Vegetarian: a pista square with a dot.
+:host([data-kind='vegetarian']) {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--pista);
+  border-radius: var(--radius-xs);
+
+  &::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pista);
+  }
+}
+
+// House favourite: a crimson star (turns a quarter on dish hover, set by the row).
+:host([data-kind='favourite']) {
+  color: var(--crimson);
+
+  app-icon {
+    width: 16px;
+    height: 16px;
+    transition: rotate 600ms var(--ease-out);
+  }
+}

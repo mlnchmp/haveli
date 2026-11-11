@@ -77,6 +77,8 @@ interface Mote {
   },
 })
 export class Intro {
+  /** Emits as the intro starts fading: the moment the page underneath should begin its entrance. */
+  readonly reveal = output<void>();
   /** Emits once the doors have opened and the intro has faded away. */
   readonly done = output<void>();
 
@@ -302,6 +304,7 @@ export class Intro {
       return;
     }
     this.finished = true;
+    this.reveal.emit();
     this.doc.documentElement.classList.remove('intro-on');
     try {
       this.doc.defaultView?.sessionStorage.setItem(SEEN_KEY, '1');

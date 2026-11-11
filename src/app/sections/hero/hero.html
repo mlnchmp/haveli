@@ -1,0 +1,68 @@
+<app-jaali class="lattice" variant="hero" />
+
+<div class="wrap">
+  <div class="text">
+    <app-open-status class="enter" style="--d: 650ms" />
+
+    <h1 id="hero-title" class="title">
+      @for (line of title; track $index) {
+        <span class="ln">
+          @for (word of line; track word.i) {
+            @if (word.swash) {
+              <span class="word swash-word" [style.--i]="word.i"
+                >{{ word.text
+                }}<svg class="swash" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M3 15 C 60 4, 120 22, 180 11 S 270 6, 297 13" /></svg
+              ></span>
+            } @else {
+              <span class="word" [class.gold]="word.gold" [style.--i]="word.i">{{ word.text }}</span>
+            }
+            {{ ' ' }}
+          }
+        </span>
+      }
+    </h1>
+
+    <p class="lead enter" style="--d: 760ms">
+      A Pakistani-owned kitchen with three Indian chefs, cooking over a clay tandoor on Strada
+      Episcopul Radu. No alcohol, just very good naan.
+    </p>
+
+    <div class="actions enter" style="--d: 870ms">
+      <a
+        app-button
+        label="Order online"
+        icon="basket"
+        [magnetic]="true"
+        href="#menu"
+        (click)="go($event, 'menu')"
+      ></a>
+      <a
+        app-button
+        variant="ghost"
+        label="Book a table"
+        [magnetic]="true"
+        href="#book"
+        (click)="go($event, 'book')"
+      ></a>
+      <a app-link class="more" href="#menu" (click)="go($event, 'menu')">See all 80 dishes</a>
+    </div>
+  </div>
+
+  <div class="art">
+    <app-photo-frame
+      class="frame"
+      src="assets/images/hero/butter-chicken-karahi.jpg"
+      alt="A copper karahi of butter chicken beside torn naan"
+      [width]="466"
+      [height]="466"
+      [priority]="true"
+      [diamonds]="true"
+      [reveal]="entered()"
+      [offsetX]="frameX()"
+      [offsetY]="frameY()"
+    >
+      <app-badge class="badge" [reveal]="entered()" />
+    </app-photo-frame>
+  </div>
+</div>

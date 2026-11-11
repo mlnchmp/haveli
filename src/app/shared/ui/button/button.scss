@@ -180,14 +180,19 @@ $frame-cut: 7px;
     box-shadow 300ms,
     color 300ms;
 
-  app-icon {
+  > * {
     grid-area: 1 / 1;
     width: 13px;
     height: 13px;
     transition: transform 520ms var(--ease-out);
   }
 
-  app-icon + app-icon {
+  > app-tiffin {
+    width: 15px;
+    height: 17px;
+  }
+
+  > * + * {
     transform: translateX(-180%);
   }
 }
@@ -216,11 +221,11 @@ $frame-cut: 7px;
       box-shadow: inset 0 0 0 1px var(--fg2);
     }
 
-    .ico app-icon:first-child {
+    .ico > :first-child {
       transform: translateX(180%);
     }
 
-    .ico app-icon + app-icon {
+    .ico > * + * {
       transform: none;
     }
   }

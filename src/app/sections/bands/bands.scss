@@ -1,0 +1,23 @@
+@use 'breakpoints' as bp;
+
+:host {
+  position: relative;
+  display: block;
+  height: 240px;
+  overflow: clip;
+  // Top half lets the hero's lattice show through; bottom half meets the cream menu.
+  background: linear-gradient(transparent 50%, var(--yogurt) 50%);
+}
+
+.band {
+  position: absolute;
+  left: -10vw;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+@include bp.phone {
+  :host {
+    height: 170px;
+  }
+}
