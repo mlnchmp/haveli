@@ -1,0 +1,96 @@
+@use 'breakpoints' as bp;
+
+:host {
+  --ground: rgb(245 239 230 / 0.05);
+  --edge: var(--gold-line);
+  --pill: var(--gold);
+  --pill-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 10px -4px rgb(0 0 0 / 0.6);
+  --rest: var(--on-dark-2);
+  --hover: var(--yogurt);
+  --on: var(--night);
+
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  flex: none;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  transition:
+    background-color 360ms var(--ease-ui),
+    box-shadow 360ms var(--ease-ui);
+}
+
+:host([data-tone='light']) {
+  --ground: var(--yogurt-hi);
+  --edge: var(--ink-line);
+  --pill: var(--crimson);
+  --pill-shadow: 0 4px 10px -5px rgb(166 28 46 / 0.6);
+  --rest: var(--ink-2);
+  --hover: var(--crimson);
+  --on: var(--yogurt-hi);
+}
+
+.pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: var(--radius-full);
+  background: var(--pill);
+  box-shadow: var(--pill-shadow);
+  transform: translateX(100%);
+  transition:
+    transform 420ms var(--ease-drawer),
+    background-color 360ms var(--ease-ui),
+    scale var(--t-press) var(--ease-ui);
+}
+
+:host([data-value='ro']) .pill {
+  transform: none;
+}
+
+:host(:active) .pill {
+  scale: 0.97;
+}
+
+button {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  min-width: 46px;
+  padding: 0 var(--space-14);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--rest);
+  font: 600 12px/1 var(--text);
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 260ms var(--ease-ui);
+
+  &[aria-pressed='true'] {
+    color: var(--on);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 2px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:not([aria-pressed='true']):hover {
+    color: var(--hover);
+  }
+}
+
+@include bp.phone {
+  button {
+    min-width: 40px;
+    padding: 0 10px;
+  }
+}

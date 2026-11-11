@@ -1,0 +1,78 @@
+@use 'typography' as type;
+
+:host {
+  --rest: var(--on-dark-2);
+  --on: var(--yogurt);
+  --mark: var(--gold);
+  --mark-halo: rgb(190 156 99 / 0.18);
+
+  @include type.text-nav;
+  position: relative;
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--rest);
+  text-decoration: none;
+  transition: color var(--t-out) var(--ease-ui);
+}
+
+:host([data-tone='light']) {
+  --rest: var(--ink-2);
+  --on: var(--ink);
+  --mark: var(--crimson);
+  --mark-halo: rgb(166 28 46 / 0.14);
+}
+
+// Underline, drawn from the left on hover and retracted to the right.
+:host::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 380ms var(--ease-out);
+}
+
+// Current-section diamond.
+:host::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  background: var(--mark);
+  box-shadow: 0 0 0 3px var(--mark-halo);
+  transform: rotate(45deg) scale(0);
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 360ms var(--ease-ui);
+}
+
+:host([aria-current='true']) {
+  color: var(--on);
+
+  &::before {
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host(:hover) {
+    color: var(--on);
+
+    &::after {
+      transform: scaleX(1);
+      transform-origin: 0 50%;
+    }
+  }
+}

@@ -1,0 +1,227 @@
+@use 'typography' as type;
+
+$frame-cut: 7px;
+
+:host {
+  // Variant palette: ground, label, rising fill, label on fill, inset frame.
+  --bg: var(--crimson);
+  --fg: var(--yogurt-hi);
+  --fill: var(--gold);
+  --fg2: var(--night);
+  --frame: rgb(190 156 99 / 0.75);
+  --cut: var(--cut-button);
+
+  @include type.text-button;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  padding: 0 22px 0 28px;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--fg);
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut)
+  );
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 220ms var(--ease-ui),
+    translate 520ms var(--ease-out);
+}
+
+// Inset brass frame.
+:host::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: 2;
+  border: 1px solid var(--frame);
+  pointer-events: none;
+  clip-path: polygon(
+    $frame-cut 0,
+    calc(100% - #{$frame-cut}) 0,
+    100% $frame-cut,
+    100% calc(100% - #{$frame-cut}),
+    calc(100% - #{$frame-cut}) 100%,
+    $frame-cut 100%,
+    0 calc(100% - #{$frame-cut}),
+    0 $frame-cut
+  );
+  transition:
+    inset 420ms var(--ease-out),
+    border-color 300ms var(--ease-ui);
+}
+
+:host([data-size='compact']) {
+  height: 50px;
+}
+
+:host([data-variant='ghost']) {
+  --bg: rgb(245 239 230 / 0.06);
+  --fg: var(--yogurt);
+  --fill: var(--yogurt);
+  --fg2: var(--crimson);
+  --frame: rgb(190 156 99 / 0.9);
+}
+
+:host([data-variant='cream']) {
+  --bg: var(--yogurt-hi);
+  --fg: var(--crimson);
+  --fill: var(--night);
+  --fg2: var(--gold);
+  --frame: rgb(166 28 46 / 0.45);
+}
+
+:host([data-variant='line']) {
+  --bg: transparent;
+  --fg: var(--ink);
+  --fill: var(--crimson);
+  --fg2: var(--yogurt-hi);
+  --frame: rgb(11 14 17 / 0.55);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+:host(:active) {
+  transform: scale(0.97);
+  transition-duration: var(--t-press);
+}
+
+:host([disabled]),
+:host([aria-disabled='true']) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 3px;
+}
+
+// Curved fill that rises on hover.
+.fill {
+  position: absolute;
+  left: -25%;
+  top: 0;
+  z-index: 0;
+  width: 150%;
+  height: 260%;
+  background: var(--fill);
+  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+  pointer-events: none;
+  transform: translateY(102%);
+  transition: transform 620ms var(--ease-out);
+}
+
+.in {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-14);
+  transition: translate 520ms var(--ease-out);
+}
+
+// Two stacked copies of the label; letters roll from the first to the second.
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.12em 0;
+  margin: -0.12em 0;
+}
+
+.row {
+  display: block;
+  white-space: pre;
+
+  span {
+    display: inline-block;
+    transition: transform 520ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 16ms);
+  }
+
+  & + .row {
+    position: absolute;
+    left: 0;
+    top: 0.12em;
+    color: var(--fg2);
+
+    span {
+      transform: translateY(115%);
+    }
+  }
+}
+
+// Icon in a brass ring; a second copy waits off to the left.
+.ico {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--frame);
+  transition:
+    box-shadow 300ms,
+    color 300ms;
+
+  app-icon {
+    grid-area: 1 / 1;
+    width: 13px;
+    height: 13px;
+    transition: transform 520ms var(--ease-out);
+  }
+
+  app-icon + app-icon {
+    transform: translateX(-180%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host(:not([disabled]):not([aria-disabled='true']):hover) {
+    &::before {
+      inset: 6px;
+      border-color: var(--fg2);
+    }
+
+    .fill {
+      transform: translateY(-34%);
+    }
+
+    .row:first-child span {
+      transform: translateY(-115%);
+    }
+
+    .row + .row span {
+      transform: none;
+    }
+
+    .ico {
+      color: var(--fg2);
+      box-shadow: inset 0 0 0 1px var(--fg2);
+    }
+
+    .ico app-icon:first-child {
+      transform: translateX(180%);
+    }
+
+    .ico app-icon + app-icon {
+      transform: none;
+    }
+  }
+}

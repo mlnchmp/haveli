@@ -1,0 +1,86 @@
+@use 'typography' as type;
+
+$cut: 8px;
+
+:host {
+  --edge: var(--gold-line);
+  --ink: var(--gold);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  clip-path: polygon(
+    $cut 0,
+    calc(100% - #{$cut}) 0,
+    100% $cut,
+    100% calc(100% - #{$cut}),
+    calc(100% - #{$cut}) 100%,
+    $cut 100%,
+    0 calc(100% - #{$cut}),
+    0 $cut
+  );
+  transition:
+    transform 160ms var(--ease-ui),
+    color 300ms var(--ease-ui);
+}
+
+// Notched outline, drawn so the cut corners keep their edge.
+.edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+
+  polygon {
+    fill: none;
+    stroke: var(--edge);
+    stroke-width: 1px;
+    transition: stroke 300ms var(--ease-ui);
+  }
+}
+
+:host([data-tone='light']) {
+  --edge: var(--ink-line);
+  --ink: var(--crimson);
+}
+
+:host(:active) {
+  transform: scale(0.94);
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: -4px;
+}
+
+.count {
+  @include type.text-count;
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--crimson);
+  color: var(--yogurt-hi);
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transform: scale(0);
+  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:host([data-has='true']) .count {
+  transform: scale(1);
+}

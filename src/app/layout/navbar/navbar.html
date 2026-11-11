@@ -1,0 +1,72 @@
+<header
+  class="nav"
+  data-nav-chrome
+  [attr.data-tone]="barTone()"
+  [class.is-scrolled]="scroll.scrolled() || sheetOpen()"
+  [class.is-hidden]="hidden()"
+  (focusin)="scroll.reveal()"
+>
+  <div class="wrap">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <a class="brand" href="#top" aria-label="Haveli, back to top" (click)="go($event, 'top')">
+      <app-logo class="brand__mark brand__mark--dark" variant="yogurt" />
+      <app-logo class="brand__mark brand__mark--light" variant="charcoal" />
+    </a>
+
+    <ul class="links">
+      @for (item of items; track item.id) {
+        <li>
+          <a
+            app-nav-link
+            [href]="'#' + item.id"
+            [tone]="barTone()"
+            [current]="scroll.activeSection() === item.id"
+            (click)="go($event, item.id)"
+            >{{ item.label }}</a
+          >
+        </li>
+      }
+    </ul>
+
+    <app-language-switch
+      [tone]="barTone()"
+      [value]="language.current()"
+      (valueChange)="language.set($event)"
+    />
+
+    <button
+      app-basket-button
+      [tone]="barTone()"
+      [count]="basketCount()"
+      (click)="basketOpen.emit()"
+    ></button>
+
+    <a
+      app-button
+      class="cta"
+      size="compact"
+      [label]="book.label"
+      [magnetic]="true"
+      [href]="'#' + book.id"
+      (click)="go($event, book.id)"
+    ></a>
+
+    <button
+      app-menu-button
+      class="menu"
+      aria-controls="nav-sheet"
+      [tone]="barTone()"
+      [expanded]="sheetOpen()"
+      (click)="toggleSheet()"
+    ></button>
+  </div>
+</header>
+
+<app-nav-sheet
+  id="nav-sheet"
+  [open]="sheetOpen()"
+  [items]="sheetItems"
+  [accentId]="book.id"
+  (navigate)="goFromSheet($event)"
+/>

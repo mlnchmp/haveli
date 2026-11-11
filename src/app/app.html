@@ -2,4 +2,9 @@
   <app-intro (done)="showIntro.set(false)" />
 }
 
-<router-outlet />
+<app-scroll-progress />
+<app-navbar [basketCount]="0" />
+
+<main id="main">
+  <router-outlet />
+</main>

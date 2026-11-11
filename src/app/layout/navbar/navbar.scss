@@ -1,0 +1,154 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: contents;
+}
+
+.nav {
+  // Breathing room at the top of the page; tightens once the glass bar appears.
+  --nav-air: 18px;
+
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: var(--nav);
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition:
+    transform 420ms var(--ease-out),
+    background-color 360ms var(--ease-ui),
+    border-color 360ms var(--ease-ui),
+    backdrop-filter 360ms;
+
+  &.is-scrolled {
+    border-color: var(--gold-line);
+    background: rgb(11 14 17 / 0.62);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+  }
+
+  &[data-tone='light'].is-scrolled {
+    border-color: var(--ink-line);
+    background: rgb(245 239 230 / 0.72);
+  }
+
+  &.is-hidden {
+    transform: translateY(-101%);
+  }
+}
+
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-28);
+  height: 100%;
+  transition: transform 420ms var(--ease-out);
+
+  .nav:not(.is-scrolled) & {
+    transform: translateY(var(--nav-air));
+  }
+}
+
+// ---------- Skip link ----------
+.skip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+
+  &:focus {
+    z-index: 40;
+    width: auto;
+    height: auto;
+    padding: var(--space-8) var(--space-16);
+    clip-path: none;
+    background: var(--gold);
+    color: var(--night);
+  }
+}
+
+// ---------- Brand: yogurt and charcoal marks crossfade with the ground ----------
+.brand {
+  display: grid;
+  margin-right: auto;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 4px;
+    border-radius: var(--radius-full);
+  }
+}
+
+.brand__mark {
+  --logo-size: 60px;
+  grid-area: 1 / 1;
+  transition:
+    transform 700ms var(--ease-out),
+    opacity 360ms var(--ease-out);
+}
+
+.brand__mark--light {
+  opacity: 0;
+}
+
+.nav[data-tone='light'] {
+  .brand__mark--dark {
+    opacity: 0;
+  }
+
+  .brand__mark--light {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brand__mark {
+    transform: rotate(-12deg) scale(1.06);
+  }
+}
+
+// ---------- Links ----------
+.links {
+  display: flex;
+  gap: var(--space-34);
+  margin: 0 var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu {
+  display: none;
+}
+
+@include bp.tablet {
+  .nav {
+    --nav-air: 10px;
+  }
+
+  .wrap {
+    gap: var(--space-12);
+  }
+
+  .links {
+    display: none;
+  }
+
+  .menu {
+    display: inline-block;
+  }
+}
+
+@include bp.phone {
+  .cta {
+    display: none;
+  }
+
+  .brand__mark {
+    --logo-size: 48px;
+  }
+}

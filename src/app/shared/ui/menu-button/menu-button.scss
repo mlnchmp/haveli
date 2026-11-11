@@ -1,0 +1,65 @@
+:host {
+  --edge: var(--gold-line);
+  --ink: var(--yogurt);
+
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--t-press) var(--ease-ui),
+    border-color 300ms var(--ease-ui);
+}
+
+:host([data-tone='light']) {
+  --edge: var(--ink-line);
+  --ink: var(--ink);
+}
+
+:host(:active) {
+  transform: scale(0.95);
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 2px;
+}
+
+span {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  top: 50%;
+  height: 1.6px;
+  margin-top: -0.8px;
+  border-radius: 1px;
+  background: var(--ink);
+  transition:
+    transform 320ms var(--ease-out),
+    background-color 300ms var(--ease-ui);
+
+  &:first-child {
+    transform: translateY(-4px);
+  }
+
+  &:last-child {
+    transform: translateY(4px);
+  }
+}
+
+:host([aria-expanded='true']) span {
+  &:first-child {
+    transform: rotate(45deg);
+  }
+
+  &:last-child {
+    transform: rotate(-45deg);
+  }
+}

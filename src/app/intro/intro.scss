@@ -1,61 +1,202 @@
 @use 'breakpoints' as bp;
 
+// The gate intro is a small 3D set: a gateway passage with two carved,
+// lacquered doors at its mouth. The doors swing away into the haveli and the
+// camera walks through after them.
+
 :host {
+  // Brass, as lit metal rather than a flat colour.
+  --brass-hi: #fbe9bf;
+  --brass: #d8b678;
+  --brass-mid: #b8925a;
+  --brass-lo: #6e5228;
+  --brass-shadow: #3b2a12;
+  --stile: 18px; // width of the frame around each door's panel
+  --depth: 1400px; // length of the passage behind the doors
+
   position: fixed;
   inset: 0;
   z-index: 50;
   display: block;
+  overflow: hidden;
+  isolation: isolate; // keep the screen-blended light inside the intro while it fades
+  background: var(--night);
   cursor: pointer;
 }
 
-// ---------- Doors ----------
-.stage {
+.defs {
   position: absolute;
-  inset: 0;
-  display: flex;
-  perspective: 1800px;
-  perspective-origin: 50% 45%;
 }
 
-.door {
-  position: relative;
-  flex: 1;
+// ---------- 3D set ----------
+.scene {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.passage {
+  position: absolute;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+// Lime-plastered crimson walls, darker near the gate, warming toward the courtyard light.
+.passage--wall-l,
+.passage--wall-r {
+  top: 0;
   height: 100%;
+  width: var(--depth);
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.55), transparent 28%, transparent 72%, rgb(0 0 0 / 0.6)),
+    repeating-linear-gradient(
+      var(--toward-light),
+      transparent 0 236px,
+      rgb(190 156 99 / 0.2) 236px 238px,
+      transparent 238px 252px,
+      rgb(190 156 99 / 0.12) 252px 253px
+    ),
+    linear-gradient(var(--toward-light), #0d0306 0%, #2a0810 45%, #5a1a14 80%, #a0502a 100%);
+}
+
+.passage--wall-l {
+  --toward-light: 90deg;
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+
+.passage--wall-r {
+  --toward-light: 270deg;
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+}
+
+// Stone floor in brass-jointed tiles; the joints give the strongest sense of depth.
+.passage--floor {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--depth);
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 0%, rgb(240 180 94 / 0.5), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 139px, rgb(190 156 99 / 0.22) 139px 140px),
+    repeating-linear-gradient(90deg, transparent 0 139px, rgb(190 156 99 / 0.16) 139px 140px),
+    linear-gradient(0deg, #070304 0%, #1d0a0a 50%, #4a2014 85%, #8a4a1f 100%);
+}
+
+.passage--ceiling {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--depth);
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 200px, rgb(0 0 0 / 0.5) 200px 214px),
+    linear-gradient(180deg, #040203 0%, #140507 60%, #3a140e 100%);
+}
+
+// The far end: a brass jaali screen backlit by the courtyard.
+.passage--end {
+  inset: 0;
+  transform: translateZ(calc(var(--depth) * -1));
+  background: radial-gradient(
+    circle at 50% 56%,
+    #fff1cf 0%,
+    #ffd89a 12%,
+    #f0b45e 26%,
+    #c4612a 46%,
+    #5a1410 74%,
+    #2a0709 100%
+  );
+}
+
+.passage__screen {
+  position: absolute;
+  left: 22%;
+  top: 10%;
+  width: 56%;
+  height: 90%;
+  mask: var(--arch) 0 0 / 100% 100% no-repeat;
+
+  // Dark lattice silhouetted against the light.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #2a0a08;
+    mask: var(--jaali) 0 0 / 44px 44px repeat;
+    opacity: 0.85;
+  }
+}
+
+// ---------- Doors ----------
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
   transform-style: preserve-3d;
   will-change: transform;
 }
 
 .door--l {
+  --wood-dir: 90deg;
+  left: 0;
   transform-origin: 0 50%;
 }
 
 .door--r {
+  --wood-dir: 270deg;
+  right: 0;
   transform-origin: 100% 50%;
 }
 
+// Lacquered wood: fine grain, a soft overhead lamp, darker toward the hinge.
 .door__face {
   position: absolute;
   inset: 0;
-  background: var(--door-face);
   overflow: hidden;
   backface-visibility: hidden;
-}
-
-// Brass meeting edge on the inner side plus a recessed brass-lined panel.
-.door--l .door__face {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.014) 0 1px,
+      transparent 1px 5px,
+      rgb(0 0 0 / 0.06) 5px 6px,
+      transparent 6px 11px
+    ),
+    radial-gradient(120% 70% at 50% 16%, rgb(255 190 150 / 0.08), transparent 60%),
+    linear-gradient(var(--wood-dir), #14030a 0%, #24060d 40%, #2c0811 80%, #22060b 100%);
   box-shadow:
-    inset -1px 0 0 var(--gold),
-    inset 0 0 0 18px var(--door-inset),
-    inset 0 0 0 19px var(--gold-line);
+    inset 0 0 0 1px rgb(190 156 99 / 0.55),
+    inset 0 0 0 var(--stile) #160307,
+    inset 0 0 0 calc(var(--stile) + 1px) var(--gold-line);
 }
 
-.door--r .door__face {
+// Recessed panel inside the frame.
+.door__panel {
+  position: absolute;
+  inset: calc(var(--stile) + 1px);
   box-shadow:
-    inset 1px 0 0 var(--gold),
-    inset 0 0 0 18px var(--door-inset),
-    inset 0 0 0 19px var(--gold-line);
+    inset 3px 3px 0 rgb(0 0 0 / 0.55),
+    inset -1px -1px 0 rgb(255 214 170 / 0.08),
+    inset 0 0 70px rgb(0 0 0 / 0.6);
 }
 
+// Raised, carved arch.
 .door__arch,
 .door__jaali {
   position: absolute;
@@ -67,26 +208,232 @@
 
 .door__arch {
   overflow: visible;
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 0.65)) drop-shadow(0 -1px 0 rgb(255 214 170 / 0.14));
+}
 
-  path {
-    fill: var(--door-arch);
-    stroke: var(--gold);
-    stroke-width: 1.2px;
-  }
+.door__arch-bevel {
+  fill: url(#intro-arch-fill);
+  stroke: rgb(0 0 0 / 0.7);
+  stroke-width: 7px;
+}
+
+.door__arch-line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2px;
 }
 
 .door__jaali {
-  opacity: 0.28;
+  opacity: 0.3;
   background: var(--jaali) 0 0 / var(--jaali-size) var(--jaali-size) repeat;
   mask: var(--arch) 0 0 / 100% 100% no-repeat;
 }
 
+// Brass studs along the stiles and rails.
+.door__studs {
+  --stud: radial-gradient(
+    circle at 44% 40%,
+    var(--brass-hi) 0 1px,
+    var(--brass) 2px,
+    var(--brass-lo) 4px,
+    var(--brass-shadow) 5px,
+    rgb(0 0 0 / 0.45) 6px,
+    transparent 7px
+  );
+  position: absolute;
+  inset: 0;
+  background-image: var(--stud), var(--stud), var(--stud), var(--stud);
+  background-size:
+    18px 52px,
+    18px 52px,
+    52px 18px,
+    52px 18px;
+  background-repeat: repeat-y, repeat-y, repeat-x, repeat-x;
+  background-position:
+    0 26px,
+    100% 26px,
+    26px 0,
+    26px 100%;
+}
+
+// Forged hinge straps on the hinge side.
+.door__strap {
+  position: absolute;
+  width: 34%;
+  height: 16px;
+  background: linear-gradient(
+    180deg,
+    var(--brass-hi) 0%,
+    var(--brass) 22%,
+    var(--brass-mid) 55%,
+    var(--brass-lo) 100%
+  );
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.65);
+}
+
+.door__strap--top {
+  top: 15%;
+}
+
+.door__strap--bottom {
+  bottom: 15%;
+}
+
+.door--l .door__strap {
+  left: 0;
+  clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%);
+}
+
+.door--r .door__strap {
+  right: 0;
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 8% 100%, 0 50%);
+}
+
+// Brass astragal where the doors meet.
+.door__astragal {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--brass-shadow),
+    var(--brass-mid) 30%,
+    var(--brass-hi) 50%,
+    var(--brass-mid) 70%,
+    var(--brass-lo)
+  );
+}
+
+.door--l .door__astragal {
+  right: 0;
+}
+
+.door--r .door__astragal {
+  left: 0;
+}
+
+// Overhead lamp falloff.
+.door__lamp {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(255 196 140 / 0.08),
+    transparent 35%,
+    transparent 62%,
+    rgb(0 0 0 / 0.45)
+  );
+  pointer-events: none;
+}
+
+// A glint that travels across the lacquer once.
+.door__sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: -50%;
+    width: 45%;
+    opacity: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgb(255 226 180 / 0.18) 50%,
+      transparent 80%
+    );
+  }
+}
+
+// Darkens the face as it turns away from the viewer.
 .door__shade {
   position: absolute;
   inset: 0;
   background: #000;
   opacity: 0;
+  backface-visibility: hidden;
   pointer-events: none;
+}
+
+// ---------- Light ----------
+// Light leaking through the crack as the doors unlatch.
+.slit {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 2px;
+  translate: -50% 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #ffd89a 18%,
+    #fff1cf 50%,
+    #ffd89a 82%,
+    transparent
+  );
+  box-shadow:
+    0 0 24px 6px rgb(240 180 94 / 0.6),
+    0 0 90px 24px rgb(227 162 59 / 0.25);
+}
+
+.motes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mote {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  background: #ffd38a;
+  box-shadow: 0 0 6px 2px rgb(227 162 59 / 0.6);
+}
+
+.bloom {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 55% 65% at 50% 54%,
+    rgb(255 214 150 / 0.55),
+    rgb(227 162 59 / 0.22) 42%,
+    transparent 72%
+  );
+}
+
+// Fine film grain: dithers the dark gradients (no banding) and adds texture.
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background: var(--grain);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 52%, rgb(0 0 0 / 0.6) 100%);
 }
 
 // ---------- Seal ----------
@@ -100,11 +447,24 @@
   translate: -50% -50%;
 
   img {
+    position: relative;
     width: 100%;
     height: 100%;
     opacity: 0;
-    filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.45));
+    filter: drop-shadow(0 22px 30px rgb(0 0 0 / 0.55)) drop-shadow(0 0 1px rgb(0 0 0 / 0.6));
   }
+}
+
+// Lacquered medallion the seal is mounted on.
+.seal__mount {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 40%, #2c0811, #14030a 70%);
+  box-shadow:
+    0 0 0 1px rgb(190 156 99 / 0.35),
+    0 18px 40px rgb(0 0 0 / 0.6);
 }
 
 .seal__ring {
@@ -124,6 +484,16 @@
   }
 }
 
+// A brass shimmer ring that pushes out when the seal lands.
+.seal__pulse {
+  position: absolute;
+  inset: -18px;
+  border: 1px solid var(--gold-hi);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
 // ---------- Tagline ----------
 .line {
   position: absolute;
@@ -138,6 +508,7 @@
   font: 500 16px/1 var(--text);
   letter-spacing: 0.02em;
   text-align: center;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.8);
 
   span {
     opacity: 0;
@@ -157,7 +528,7 @@
   padding: var(--space-8) var(--space-14);
   border: 1px solid rgb(245 239 230 / 0.35);
   border-radius: var(--radius-xs);
-  background: none;
+  background: rgb(11 14 17 / 0.35);
   color: var(--yogurt);
   font: 500 14px/1 var(--text);
   cursor: pointer;
@@ -165,6 +536,10 @@
 }
 
 @include bp.phone {
+  :host {
+    --stile: 12px;
+  }
+
   .seal {
     width: 160px;
     height: 160px;
@@ -175,5 +550,9 @@
     flex-wrap: wrap;
     padding: 0 var(--space-24);
     font-size: 14px;
+  }
+
+  .door__strap {
+    height: 12px;
   }
 }
