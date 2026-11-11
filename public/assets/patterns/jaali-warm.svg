@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+  <!-- Ember-lit jaali tile (the glow that follows the pointer). Repeat at 56px. -->
+  <g fill="none" stroke-width="1.2">
+    <path d="M28 12 L44 28 L28 44 L12 28 Z" stroke="#e3b46a"/>
+    <path d="M16.7 16.7 H39.3 V39.3 H16.7 Z" stroke="#f0c987"/>
+    <path d="M28 0 V12 M28 44 V56 M0 28 H12 M44 28 H56 M0 0 L16.7 16.7 M56 0 L39.3 16.7 M0 56 L16.7 39.3 M56 56 L39.3 39.3" stroke="#d9a35a"/>
+    <circle cx="28" cy="28" r="4" fill="#e3a23b" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+// Type scale from the design system. Rozha One for display, Mukta for text.
+// Usage in a component: @use 'typography' as type;  h2 { @include type.display-section; }
+
+@mixin _style($family, $weight, $size, $line, $tracking: 0) {
+  font-family: $family;
+  font-weight: $weight;
+  font-size: $size;
+  line-height: $line;
+  letter-spacing: $tracking;
+}
+
+// ---------- Display (Rozha One 400) ----------
+@mixin display-hero {
+  @include _style(var(--display), 400, 82px, 1, -1.2px);
+}
+@mixin display-section {
+  @include _style(var(--display), 400, 62px, 1.02, -0.8px);
+}
+@mixin display-panel {
+  @include _style(var(--display), 400, 48px, 1.05);
+}
+@mixin display-band {
+  @include _style(var(--display), 400, 34px, 1);
+}
+@mixin display-hours {
+  @include _style(var(--display), 400, 24px, 1.2);
+}
+@mixin display-category {
+  @include _style(var(--display), 400, 21px, 1.15);
+}
+@mixin display-numeral {
+  @include _style(var(--display), 400, 20px, 1);
+}
+
+// ---------- Text (Mukta) ----------
+@mixin text-lead {
+  @include _style(var(--text), 400, 20px, 1.55);
+}
+@mixin text-intro {
+  @include _style(var(--text), 400, 18px, 1.6);
+}
+@mixin text-body {
+  @include _style(var(--text), 400, 17px, 1.6);
+}
+@mixin text-body-small {
+  @include _style(var(--text), 400, 16px, 1.5);
+}
+@mixin text-dish {
+  @include _style(var(--text), 500, 18px, 1.35);
+}
+@mixin text-title {
+  @include _style(var(--text), 600, 21px, 1.3, 0.5px);
+}
+@mixin text-button {
+  @include _style(var(--text), 500, 17px, 1);
+}
+@mixin text-nav {
+  @include _style(var(--text), 500, 16px, 1);
+}
+@mixin text-label {
+  @include _style(var(--text), 500, 15px, 1);
+}
+@mixin text-field-label {
+  @include _style(var(--text), 500, 14px, 1.2);
+}
+@mixin text-field {
+  @include _style(var(--text), 400, 17px, 1.3);
+}
+@mixin text-caption {
+  @include _style(var(--text), 400, 14px, 1.4);
+}
+@mixin text-count {
+  @include _style(var(--text), 600, 11px, 1.6);
+}
+
+// Prices: tabular figures, "lei" set small.
+@mixin price {
+  font-variant-numeric: tabular-nums;
+}

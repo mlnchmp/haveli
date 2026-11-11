@@ -1,0 +1,121 @@
+// Haveli design tokens (design system v6).
+// Source of truth: Figma "Haveli – Brand, Design, Mood" › Haveli Design System (node 133:30).
+// Every value is a CSS custom property so components and runtime animation can read it.
+
+:root {
+  // ---------- Colour: brand ----------
+  --crimson: #a61c2e; // lead colour: seal, gates, primary buttons, bands, active states
+  --crimson-hi: #c22a3e; // crimson strokes on night
+  --crimson-deep: #861525; // hover, door panels, inset frames
+  --crimson-wall: #6a0f1d; // gallery ground
+  --gold: #be9c63; // brass: rings, arch lines, jaali. Never text on cream.
+  --gold-hi: #d8bd8a;
+  --gold-line: rgb(190 156 99 / 0.34);
+  --gold-faint: rgb(190 156 99 / 0.12);
+
+  // ---------- Colour: surfaces ----------
+  --night: #0b0e11; // hero, footer
+  --room: #191c1e; // kitchen, book
+  --room-2: #21262d;
+  --yogurt: #f5efe6; // menu and find-us grounds
+  --yogurt-hi: #fbf9f5; // controls and cards on cream
+  --yogurt-2: #ebe1d1;
+  --surface-field: #ffffff;
+
+  // ---------- Colour: text and lines ----------
+  --on-dark: #f5efe6;
+  --on-dark-2: rgb(245 239 230 / 0.72);
+  --ink: #0b0e11;
+  --ink-2: #574e45;
+  --ink-line: rgb(11 14 17 / 0.14);
+  --line-field: rgb(11 14 17 / 0.22);
+
+  // ---------- Colour: accents ----------
+  --saffron: #e3a23b; // embers and picker burst only
+  --pista: #4f7a43; // vegetarian mark and toggle
+
+  // ---------- Gate (intro doors) ----------
+  --door-face: #22060b;
+  --door-inset: #160307;
+  --door-arch: #3a0a13;
+
+  // ---------- Type families ----------
+  --display: 'Rozha One', 'Iowan Old Style', Georgia, serif;
+  --text: 'Mukta', 'Segoe UI', system-ui, sans-serif;
+
+  // ---------- Spacing scale ----------
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-34: 34px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-88: 88px;
+
+  // ---------- Layout (desktop; tablet and phone below) ----------
+  --gut: 120px; // layout/gutter
+  --nav: 76px; // layout/nav
+  --padt: 136px; // layout/section-top
+  --padb: 112px; // layout/section-bottom
+  --wrap: 1200px; // layout/wrap
+  --grid-gap: 24px; // layout/grid-gap
+  --grid-cols: 12;
+  --bar: 0px; // phone bottom bar
+
+  // ---------- Corners ----------
+  --radius-none: 0; // photos
+  --radius-xs: 2px; // controls
+  --radius-full: 999px; // stepper
+  --cut-button: 10px; // button notch
+
+  // ---------- Effects ----------
+  --focus-crimson: 0 0 0 3px rgb(166 28 46 / 0.14);
+  --shadow-seal: 0 22px 30px rgb(0 0 0 / 0.35);
+  --shadow-band: 0 18px 40px -18px rgb(11 14 17 / 0.55);
+
+  // ---------- Motion ----------
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-door: cubic-bezier(0.65, 0, 0.25, 1);
+  --t-in: 140ms;
+  --t-out: 200ms;
+  --t-press: 100ms;
+
+  // ---------- Shapes ----------
+  // The haveli arch, as a mask (gate panels).
+  --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cpath d='M0,1 V0.34 C0,0.2 0.2,0.12 0.38,0.06 C0.44,0.04 0.48,0.022 0.5,0 C0.52,0.022 0.56,0.04 0.62,0.06 C0.8,0.12 1,0.2 1,0.34 V1 Z'/%3E%3C/svg%3E");
+  --jaali: url('/assets/patterns/jaali.svg');
+  --jaali-warm: url('/assets/patterns/jaali-warm.svg');
+  --jaali-size: 56px;
+
+  color-scheme: dark;
+}
+
+// Tablet ≤1023
+@media (max-width: 1023px) {
+  :root {
+    --gut: 40px;
+    --padt: 112px;
+    --padb: 88px;
+  }
+}
+
+// Phone ≤639
+@media (max-width: 639px) {
+  :root {
+    --gut: 20px;
+    --nav: 64px;
+    --padt: 88px;
+    --padb: 64px;
+    --bar: calc(72px + env(safe-area-inset-bottom));
+  }
+}

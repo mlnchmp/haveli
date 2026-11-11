@@ -1,0 +1,179 @@
+@use 'breakpoints' as bp;
+
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: block;
+  cursor: pointer;
+}
+
+// ---------- Doors ----------
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  perspective: 1800px;
+  perspective-origin: 50% 45%;
+}
+
+.door {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.door--l {
+  transform-origin: 0 50%;
+}
+
+.door--r {
+  transform-origin: 100% 50%;
+}
+
+.door__face {
+  position: absolute;
+  inset: 0;
+  background: var(--door-face);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+// Brass meeting edge on the inner side plus a recessed brass-lined panel.
+.door--l .door__face {
+  box-shadow:
+    inset -1px 0 0 var(--gold),
+    inset 0 0 0 18px var(--door-inset),
+    inset 0 0 0 19px var(--gold-line);
+}
+
+.door--r .door__face {
+  box-shadow:
+    inset 1px 0 0 var(--gold),
+    inset 0 0 0 18px var(--door-inset),
+    inset 0 0 0 19px var(--gold-line);
+}
+
+.door__arch,
+.door__jaali {
+  position: absolute;
+  left: 14%;
+  top: 12%;
+  width: 72%;
+  height: 78%;
+}
+
+.door__arch {
+  overflow: visible;
+
+  path {
+    fill: var(--door-arch);
+    stroke: var(--gold);
+    stroke-width: 1.2px;
+  }
+}
+
+.door__jaali {
+  opacity: 0.28;
+  background: var(--jaali) 0 0 / var(--jaali-size) var(--jaali-size) repeat;
+  mask: var(--arch) 0 0 / 100% 100% no-repeat;
+}
+
+.door__shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+// ---------- Seal ----------
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 220px;
+  height: 220px;
+  translate: -50% -50%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.45));
+  }
+}
+
+.seal__ring {
+  position: absolute;
+  inset: -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 36px);
+  overflow: visible;
+  rotate: -90deg;
+
+  circle {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.4;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+}
+
+// ---------- Tagline ----------
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 158px);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-14);
+  color: var(--yogurt);
+  font: 500 16px/1 var(--text);
+  letter-spacing: 0.02em;
+  text-align: center;
+
+  span {
+    opacity: 0;
+  }
+}
+
+.line__dot {
+  color: var(--gold);
+}
+
+// ---------- Skip ----------
+.skip {
+  position: absolute;
+  right: var(--space-24);
+  bottom: var(--space-24);
+  z-index: 2;
+  padding: var(--space-8) var(--space-14);
+  border: 1px solid rgb(245 239 230 / 0.35);
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--yogurt);
+  font: 500 14px/1 var(--text);
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+@include bp.phone {
+  .seal {
+    width: 160px;
+    height: 160px;
+  }
+
+  .line {
+    top: calc(50% + 118px);
+    flex-wrap: wrap;
+    padding: 0 var(--space-24);
+    font-size: 14px;
+  }
+}

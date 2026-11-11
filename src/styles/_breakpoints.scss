@@ -1,0 +1,32 @@
+// Breakpoints from the design system: Desktop, Tablet ≤1023, Phone ≤639.
+// Usage: @use 'breakpoints' as bp;  @include bp.tablet { ... }
+
+$tablet-max: 1023px;
+$phone-max: 639px;
+
+@mixin tablet {
+  @media (max-width: $tablet-max) {
+    @content;
+  }
+}
+
+@mixin phone {
+  @media (max-width: $phone-max) {
+    @content;
+  }
+}
+
+// Hover effects only run with a mouse.
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

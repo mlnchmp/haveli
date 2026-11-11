@@ -1,0 +1,32 @@
+<ng-template #doorFace>
+  <div class="door__face">
+    <svg class="door__arch" viewBox="0 0 1 1" preserveAspectRatio="none">
+      <path
+        d="M0,1 V0.34 C0,0.2 0.2,0.12 0.38,0.06 C0.44,0.04 0.48,0.022 0.5,0 C0.52,0.022 0.56,0.04 0.62,0.06 C0.8,0.12 1,0.2 1,0.34 V1"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
+    <div class="door__jaali"></div>
+  </div>
+  <div class="door__shade"></div>
+</ng-template>
+
+<div class="stage">
+  <div class="door door--l" #doorL><ng-container [ngTemplateOutlet]="doorFace" /></div>
+  <div class="door door--r" #doorR><ng-container [ngTemplateOutlet]="doorFace" /></div>
+</div>
+
+<div class="seal" #seal>
+  <svg class="seal__ring" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="96" pathLength="1" #ring />
+  </svg>
+  <img src="assets/logo/haveli-red.svg" alt="" width="220" height="220" #sealImg />
+</div>
+
+<p class="line" #line>
+  <span>Pakistani and Indian kitchen</span>
+  <span class="line__dot">✦</span>
+  <span>Bucharest</span>
+</p>
+
+<button class="skip" type="button" tabindex="-1">Skip</button>
