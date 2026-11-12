@@ -1,0 +1,30 @@
+:host {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 25;
+  display: none;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  background: var(--yogurt);
+  color: var(--crimson);
+  place-items: center;
+  font: 400 19px/1 var(--display);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 220ms var(--ease-ui),
+    scale 320ms var(--ease-out);
+}
+
+:host(.is-enabled) {
+  display: grid;
+}
+
+:host(.is-on) {
+  opacity: 1;
+  scale: 1;
+}

@@ -29,7 +29,11 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
+            "styles": [
+              "src/styles.scss",
+              { "input": "node_modules/maplibre-gl/dist/maplibre-gl.css", "bundleName": "maplibre-gl", "inject": false }
+            ],
+            "allowedCommonJsDependencies": ["maplibre-gl"],
             "stylePreprocessorOptions": {
               "includePaths": ["src/styles"]
             }

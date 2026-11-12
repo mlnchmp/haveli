@@ -1,0 +1,127 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+:host {
+  position: relative;
+  display: block;
+  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+  background: var(--yogurt);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+.info {
+  grid-column: 1 / span 5;
+}
+
+.title {
+  font-size: clamp(38px, 2.8vw + 14px, 62px);
+  line-height: 1.02;
+}
+
+// The address, set large: the moment of the section.
+.place {
+  margin-top: var(--space-28);
+  font: 400 clamp(40px, 3.8vw + 6px, 76px) / 1 var(--display);
+  letter-spacing: -0.012em;
+
+  a {
+    color: var(--crimson);
+    text-decoration: none;
+    // Rozha One's box runs well below the baseline, so lift the line to sit just under the letters.
+    background: linear-gradient(var(--crimson), var(--crimson)) 0 calc(100% - 0.16em) / 0 3px
+      no-repeat;
+    transition: background-size 420ms var(--ease-out);
+
+    @include bp.hover {
+      background-size: 100% 3px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 4px;
+    }
+  }
+}
+
+.area {
+  margin-top: var(--space-14);
+  font-size: 19px;
+  color: var(--ink-2);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-28);
+  margin: 36px 0;
+  padding-top: var(--space-28);
+  border-top: 1px solid var(--ink-line);
+
+  p + p {
+    margin-top: 6px;
+  }
+}
+
+.status {
+  margin-bottom: var(--space-12);
+}
+
+.hours {
+  margin: 0;
+
+  dt {
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  dd {
+    @include type.display-hours;
+    margin: 2px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.mini {
+  @include type.text-label;
+  line-height: 1.2;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+
+.muted {
+  @include type.text-body-small;
+  color: var(--ink-2);
+}
+
+.map {
+  grid-column: 7 / -1;
+}
+
+@include bp.tablet {
+  .info,
+  .map {
+    grid-column: 1 / -1;
+  }
+
+  .map {
+    margin-top: var(--space-48);
+  }
+}
+
+@include bp.phone {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+
+  [app-button] {
+    width: 100%;
+  }
+}

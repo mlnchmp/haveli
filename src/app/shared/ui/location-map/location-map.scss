@@ -1,0 +1,304 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+:host {
+  position: relative;
+  display: block;
+  height: 640px;
+  // Room for the offset crimson frame.
+  margin: 0 14px 14px 0;
+}
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #ede3d2;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--crimson);
+  transform: translate(14px, 14px);
+  pointer-events: none;
+}
+
+// ---------- The seal pin (MapLibre positions it; we only style it) ----------
+.pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  visibility: hidden;
+
+  &:focus-visible {
+    outline: none;
+
+    .pin__body {
+      box-shadow:
+        0 0 0 2px var(--crimson),
+        0 0 0 5px var(--yogurt-hi),
+        0 0 0 7px var(--crimson);
+    }
+  }
+}
+
+:host(.is-ready) .pin {
+  visibility: visible;
+}
+
+.pin__body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--yogurt-hi);
+  box-shadow: 0 0 0 2px var(--crimson);
+  filter: drop-shadow(0 10px 14px rgb(11 14 17 / 0.35));
+  transform-origin: 50% 120%;
+  transition: scale 260ms var(--ease-out);
+
+  // The point under the seal.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -11px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    background: var(--crimson);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+  }
+}
+
+@include bp.hover {
+  .pin__body {
+    scale: 1.08;
+  }
+}
+
+.pin__pulse {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 22px;
+  height: 10px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: rgb(166 28 46 / 0.35);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--crimson);
+    animation: pulse 2.4s var(--ease-out) infinite;
+  }
+
+  &::after {
+    animation-delay: 1.2s;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+
+.pin.is-drop .pin__body {
+  animation: drop 900ms var(--ease-out) both;
+}
+
+// Hidden until the drop plays (motion only).
+:host(.is-ready) .pin:not(.is-drop) .pin__body {
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+  45% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(-14px) scaleY(1.03);
+  }
+  78% {
+    transform: translateY(0) scaleY(0.96);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+// ---------- Controls ----------
+.ctrl {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 3;
+  display: grid;
+  gap: var(--space-8);
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+
+  button {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--ink-line);
+    background: var(--yogurt-hi);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 6px 16px -8px rgb(11 14 17 / 0.3);
+    transition:
+      background-color 200ms,
+      color 200ms,
+      border-color 200ms,
+      transform var(--t-press) var(--ease-ui);
+
+    &:active {
+      transform: scale(0.94);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    @include bp.hover {
+      background: var(--crimson);
+      color: var(--yogurt-hi);
+      border-color: var(--crimson);
+    }
+  }
+}
+
+:host(.is-ready) .ctrl {
+  opacity: 1;
+}
+
+// ---------- Card ----------
+.card {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 3;
+  display: flex;
+  gap: var(--space-14);
+  align-items: flex-start;
+  max-width: 300px;
+  padding: var(--space-16) var(--space-20) var(--space-16) var(--space-16);
+  background: var(--yogurt-hi);
+  color: var(--ink);
+  border: 1px solid var(--ink-line);
+  box-shadow: 0 18px 40px -18px rgb(11 14 17 / 0.35);
+  transform-origin: 0 100%;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 260ms var(--ease-out);
+
+  &[data-open='true'] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  img {
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+
+  p {
+    @include type.text-label;
+    line-height: 1.4;
+  }
+
+  a {
+    @include type.text-label;
+    display: inline-block;
+    margin-top: 6px;
+  }
+}
+
+.card .card__name {
+  font: 400 22px/1.1 var(--display);
+  margin-bottom: 2px;
+}
+
+// ---------- Failed: the card alone on the map ground ----------
+:host(.is-failed) {
+  .ctrl,
+  .pin {
+    display: none;
+  }
+
+  .card {
+    left: 50%;
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@include bp.tablet {
+  :host {
+    height: 560px;
+  }
+}
+
+@include bp.phone {
+  :host {
+    height: 460px;
+  }
+
+  .card {
+    right: 76px;
+    max-width: none;
+  }
+}
+
+@include bp.reduced-motion {
+  .pin__pulse::before,
+  .pin__pulse::after {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,136 @@
+@use 'breakpoints' as bp;
+
+:host {
+  // Where the brass outline sits relative to the photo.
+  --lx: 12px;
+  --ly: 12px;
+
+  position: relative;
+  display: block;
+}
+
+:host([data-size='in-l']) {
+  --lx: -12px;
+  width: 74%;
+}
+
+:host([data-size='in-r']) {
+  width: 74%;
+  margin-left: auto;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(190 156 99 / 0.55);
+  transform: translate(var(--lx), var(--ly));
+  pointer-events: none;
+  transition:
+    transform 600ms var(--ease-out),
+    border-color 300ms var(--ease-ui),
+    opacity 600ms;
+}
+
+.win {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: var(--crimson-deep);
+  cursor: pointer;
+  overflow: hidden;
+
+  &:focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 4px;
+  }
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease-out);
+}
+
+.no {
+  position: absolute;
+  left: var(--space-12);
+  bottom: 10px;
+  font: 400 15px/1 var(--display);
+  color: var(--yogurt);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 300ms,
+    transform 400ms var(--ease-out);
+}
+
+// ---------- Entrance: shut until revealed ----------
+:host(.is-armed) {
+  .win {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1200ms var(--ease-io) var(--d, 0ms);
+  }
+
+  .line {
+    opacity: 0;
+    transform: none;
+  }
+
+  img {
+    transform: scale(1.2);
+  }
+}
+
+:host(.is-armed.is-in) {
+  .win {
+    clip-path: inset(0);
+  }
+
+  .line {
+    opacity: 1;
+    transform: translate(var(--lx), var(--ly));
+    transition-delay: calc(var(--d, 0ms) + 500ms);
+  }
+
+  img {
+    transform: scale(1);
+    transition-duration: 1600ms;
+    transition-delay: var(--d, 0ms);
+  }
+}
+
+// ---------- Hover (mouse only) ----------
+@media (hover: hover) and (pointer: fine) {
+  :host(:hover) img,
+  :host(.is-armed.is-in:hover) img {
+    transform: scale(1.06);
+    transition-duration: 900ms;
+    transition-delay: 0ms;
+  }
+
+  :host(:hover) .line,
+  :host(.is-armed.is-in:hover) .line {
+    transform: none;
+    border-color: var(--gold-hi);
+    transition-delay: 0ms;
+  }
+
+  .win:hover .no {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// The "Open" cursor stands in for the pointer.
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .win {
+    cursor: none;
+  }
+}

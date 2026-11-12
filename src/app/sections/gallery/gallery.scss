@@ -1,0 +1,56 @@
+@use 'breakpoints' as bp;
+
+:host {
+  position: relative;
+  display: block;
+  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+  background: var(--crimson-wall);
+  color: var(--on-dark);
+  overflow: clip;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  align-items: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+
+  &:nth-child(2) {
+    margin-top: 96px;
+  }
+
+  &:nth-child(3) {
+    margin-top: 40px;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .col {
+    will-change: transform;
+  }
+}
+
+@include bp.tablet {
+  .wall {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-20);
+  }
+
+  .col {
+    gap: var(--space-24);
+
+    &:nth-child(2) {
+      margin-top: var(--space-64);
+    }
+
+    &:nth-child(3) {
+      display: none;
+    }
+  }
+}

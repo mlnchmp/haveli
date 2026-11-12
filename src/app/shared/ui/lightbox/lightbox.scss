@@ -1,0 +1,133 @@
+@use 'breakpoints' as bp;
+
+:host {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--yogurt);
+  overflow: hidden;
+}
+
+:host::backdrop {
+  background: rgb(11 14 17 / 0);
+  transition: background-color 360ms var(--ease-out);
+}
+
+:host(.is-open)::backdrop {
+  background: rgb(11 14 17 / 0.92);
+}
+
+.frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 0 0;
+}
+
+.btn {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgb(245 239 230 / 0.3);
+  background: rgb(11 14 17 / 0.5);
+  color: var(--yogurt);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 300ms var(--ease-out),
+    background-color 200ms,
+    border-color 200ms,
+    transform var(--t-press) var(--ease-ui);
+
+  app-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 3px;
+  }
+
+  @include bp.hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+  }
+}
+
+.flip {
+  transform: scaleX(-1);
+}
+
+.count {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-24);
+  text-align: center;
+  font: 400 18px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+:host(.is-open) {
+  .btn,
+  .count {
+    opacity: 1;
+  }
+}
+
+.close {
+  right: var(--space-24);
+  top: var(--space-24);
+}
+
+.prev,
+.next {
+  top: 50%;
+  margin-top: -26px;
+}
+
+.prev {
+  left: var(--space-24);
+}
+
+.next {
+  right: var(--space-24);
+}
+
+@include bp.phone {
+  .prev,
+  .next {
+    top: auto;
+    bottom: var(--space-16);
+    margin: 0;
+  }
+
+  .count {
+    bottom: var(--space-34);
+  }
+}

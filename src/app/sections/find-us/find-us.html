@@ -1,0 +1,48 @@
+<div class="wrap grid">
+  <div class="info">
+    <h2 app-split-title id="find-title" class="title" text="Find us"></h2>
+
+    <p class="place" appReveal>
+      <a [href]="googleMapsUrl" target="_blank" rel="noopener">Strada Episcopul Radu 3</a>
+    </p>
+    <p class="area" appReveal style="--d: 80ms">Mihai Eminescu area, Sector 2, Bucharest</p>
+
+    <div class="cols" appReveal style="--d: 160ms">
+      <div>
+        <app-open-status tone="light" class="status" />
+        <dl class="hours">
+          <dt>Monday to Sunday</dt>
+          <dd>12:00 to 23:00</dd>
+        </dl>
+      </div>
+      <div>
+        <h3 class="mini">Call or order</h3>
+        <p><a app-link tone="light" [arrow]="false" href="tel:+40212110390">021 211 03 90</a></p>
+        <p><a app-link tone="light" [arrow]="false" href="tel:+40721721640">0721 721 640</a></p>
+        <p class="muted">Delivery and take-away, every day.</p>
+      </div>
+    </div>
+
+    <div appReveal style="--d: 240ms">
+      <a
+        app-button
+        variant="line"
+        label="Get directions"
+        [magnetic]="true"
+        [href]="directionsUrl"
+        target="_blank"
+        rel="noopener"
+      ></a>
+    </div>
+  </div>
+
+  <div class="map" appReveal style="--d: 120ms">
+    <app-location-map
+      [at]="at"
+      [street]="street"
+      name="Haveli"
+      address="Strada Episcopul Radu 3, Sector 2"
+      [linkUrl]="osmUrl"
+    />
+  </div>
+</div>

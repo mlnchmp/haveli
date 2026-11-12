@@ -1,0 +1,33 @@
+// MapLibre builds its own DOM inside the map, out of reach of component styles,
+// so its chrome is themed here. Base library styles come from angular.json.
+
+.maplibregl-map {
+  font: 400 13px/1.4 var(--text);
+}
+
+// The canvas takes keyboard focus for arrow-key panning.
+.maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--crimson);
+  outline-offset: -3px;
+}
+
+// Compact attribution: a small cream (i) that opens the credits.
+.maplibregl-ctrl.maplibregl-ctrl-attrib {
+  margin: 12px 12px 0 0;
+  background: rgb(251 249 245 / 0.92);
+  color: var(--ink-2);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 6px 16px -10px rgb(11 14 17 / 0.4);
+
+  a {
+    color: var(--ink-2);
+  }
+}
+
+// "Use Ctrl + scroll to zoom" / "Use two fingers to move the map".
+.maplibregl-cooperative-gesture-screen {
+  background: rgb(11 14 17 / 0.55);
+  color: var(--yogurt);
+  font: 500 17px/1.4 var(--text);
+  padding: var(--space-24);
+}
