@@ -1,0 +1,331 @@
+@use 'breakpoints' as bp;
+
+:host {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 6;
+  // Room for the offset brass outline.
+  margin: 0 20px 20px 0;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(190 156 99 / 0.55);
+  transform: translate(20px, 20px);
+  pointer-events: none;
+}
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0d1013;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+}
+
+// Markers: MapLibre owns each marker element (it positions it absolutely and moves it
+// with an inline transform), so ours style only an inner element.
+.markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  > * {
+    visibility: hidden;
+  }
+}
+
+:host(.is-ready) .markers > * {
+  visibility: visible;
+}
+
+// MapLibre's stylesheet positions markers too; set it here as well so a marker can
+// never fall back into normal layout (or size its contents to the whole map).
+.dot,
+.home,
+.distance {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+// ---------- Area dots ----------
+.dot {
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  cursor: default;
+
+  &.is-hot {
+    z-index: 2;
+  }
+}
+
+.dot__in {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 500ms var(--ease-out),
+    translate 600ms var(--ease-out);
+  transition-delay: calc(900ms + var(--i) * 70ms);
+}
+
+:host(.is-in) .dot__in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.core,
+.halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.core {
+  background: var(--yogurt);
+  box-shadow: 0 0 0 2px var(--crimson-wall);
+  transition: background-color 200ms;
+}
+
+.halo {
+  inset: -9px;
+  background: var(--gold);
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 260ms var(--ease-out),
+    scale 360ms var(--ease-out);
+}
+
+.name {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  translate: 0 -50%;
+  white-space: nowrap;
+  font: 500 14px/1 var(--text);
+  color: rgb(245 239 230 / 0.88);
+  text-shadow:
+    0 0 4px rgb(11 14 17 / 0.9),
+    0 0 10px rgb(11 14 17 / 0.8);
+  transition: color 200ms;
+}
+
+.dot[data-label='left'] .name {
+  left: auto;
+  right: calc(100% + 8px);
+}
+
+.dot[data-label='top'] .name,
+.dot[data-label='bottom'] .name {
+  left: 50%;
+  translate: -50% 0;
+}
+
+.dot[data-label='top'] .name {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.dot[data-label='bottom'] .name {
+  top: calc(100% + 8px);
+}
+
+.dot.is-hot {
+  .core {
+    background: var(--gold);
+  }
+
+  .halo {
+    opacity: 0.35;
+    scale: 1;
+  }
+
+  .name {
+    color: var(--gold-hi);
+  }
+}
+
+// ---------- The kitchen ----------
+.home {
+  z-index: 3;
+  width: 52px;
+  height: 52px;
+}
+
+.home__in {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--yogurt-hi);
+  box-shadow:
+    0 0 0 2px var(--crimson),
+    0 12px 24px -8px rgb(0 0 0 / 0.6);
+  scale: 0.3;
+  opacity: 0;
+  transition:
+    scale 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 600ms,
+    opacity 300ms var(--ease-out) 600ms;
+
+  img {
+    position: relative;
+    width: 86%;
+    height: 86%;
+  }
+}
+
+:host(.is-in) .home__in {
+  scale: 1;
+  opacity: 1;
+}
+
+.pulse,
+.pulse::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  animation: pulse 2.8s var(--ease-out) infinite;
+}
+
+.pulse::after {
+  content: '';
+  animation-delay: 1.4s;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.8;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+
+// ---------- Courier route distance ----------
+.distance {
+  z-index: 4;
+}
+
+.distance__in {
+  display: block;
+  margin-bottom: 10px;
+  padding: 7px 11px;
+  white-space: nowrap;
+  background: rgb(11 14 17 / 0.86);
+  border: 1px solid var(--gold-line);
+  font: 400 13px/1 var(--text);
+  color: var(--on-dark-2);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+
+  b {
+    font: 400 17px/1 var(--display);
+    color: var(--gold-hi);
+    margin-right: 4px;
+  }
+}
+
+.distance.is-on .distance__in {
+  opacity: 1;
+  transition: opacity 300ms var(--ease-out) 350ms;
+}
+
+// ---------- Key and compass ----------
+.key {
+  position: absolute;
+  z-index: 2;
+  left: 14px;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 7px 11px;
+  background: rgb(11 14 17 / 0.78);
+  border: 1px solid var(--gold-line);
+  font: 500 13px/1 var(--text);
+  color: var(--yogurt);
+
+  i {
+    width: 14px;
+    height: 14px;
+    background: rgb(166 28 46 / 0.7);
+    border: 1.5px solid var(--gold);
+  }
+}
+
+.compass {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  top: 14px;
+  width: 16px;
+  height: 32px;
+  overflow: visible;
+
+  path {
+    fill: var(--gold);
+  }
+
+  text {
+    font: 500 11px var(--text);
+    fill: var(--gold);
+  }
+}
+
+:host(.is-failed) .markers {
+  display: none;
+}
+
+@include bp.tablet {
+  :host {
+    aspect-ratio: 1;
+  }
+}
+
+@include bp.phone {
+  :host {
+    margin: 0 14px 14px 0;
+  }
+
+  .line {
+    transform: translate(14px, 14px);
+  }
+
+  .name {
+    font-size: 12px;
+  }
+
+  .home {
+    width: 40px;
+    height: 40px;
+  }
+
+  .key {
+    left: 8px;
+    top: 8px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+}
+
+@include bp.reduced-motion {
+  .pulse,
+  .pulse::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .dot__in,
+  .home__in {
+    transition: none;
+  }
+}

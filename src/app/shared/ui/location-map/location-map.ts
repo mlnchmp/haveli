@@ -12,17 +12,14 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import type {
-  ExpressionSpecification,
-  LngLatBoundsLike,
-  Map as MapLibreMap,
-} from 'maplibre-gl';
+import type { LngLatBoundsLike, Map as MapLibreMap } from 'maplibre-gl';
 import { matches, REDUCED_MOTION } from '../../../core/media';
 import { Icon } from '../icon/icon';
 import { Link } from '../link/link';
-import { MAP_PAINT, MAP_STYLE_URL } from './map-style';
+import { drawnLine, LngLat, loadMapLibre, tween } from '../maplibre/load-maplibre';
+import { applyMapTheme, MAP_STYLE_URL } from '../maplibre/map-style';
 
-export type LngLat = readonly [lng: number, lat: number];
+export type { LngLat };
 
 const STREET_SOURCE = 'haveli-street';
 /** How long the street takes to draw itself in. */
@@ -122,7 +119,7 @@ export class LocationMap {
   private readonly inView = signal(false);
   private map: MapLibreMap | null = null;
   private played = false;
-  private frame = 0;
+  private stop: () => void = () => {};
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -167,7 +164,7 @@ export class LocationMap {
     });
 
     destroyRef.onDestroy(() => {
-      cancelAnimationFrame(this.frame);
+      this.stop();
       this.map?.remove();
     });
   }
@@ -194,9 +191,7 @@ export class LocationMap {
 
   private async load(): Promise<void> {
     try {
-      const [mod] = await Promise.all([import('maplibre-gl'), this.loadStyles()]);
-      // UMD bundle: the API sits on `default` once bundled.
-      const lib = mod.default ?? mod;
+      const lib = await loadMapLibre(this.doc);
       const map = new lib.Map({
         container: this.viewport().nativeElement,
         style: MAP_STYLE_URL,
@@ -228,28 +223,9 @@ export class LocationMap {
     }
   }
 
-  /** The library's own stylesheet, built as a separate file (see angular.json) and added on demand. */
-  private loadStyles(): Promise<void> {
-    const href = 'maplibre-gl.css';
-    if (this.doc.querySelector(`link[href="${href}"]`)) {
-      return Promise.resolve();
-    }
-    return new Promise((resolve) => {
-      const link = this.doc.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = href;
-      link.onload = link.onerror = () => resolve();
-      this.doc.head.appendChild(link);
-    });
-  }
-
   /** Brand colours, and the street as a crimson line that can draw itself in. */
   private paint(map: MapLibreMap): void {
-    for (const [layer, prop, value] of MAP_PAINT) {
-      if (map.getLayer(layer)) {
-        map.setPaintProperty(layer, prop, value);
-      }
-    }
+    applyMapTheme(map, 'cream');
     const street = this.street();
     if (street.length < 2) {
       return;
@@ -272,7 +248,7 @@ export class LocationMap {
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
           'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 2, 16, 5, 18.5, 11],
-          'line-gradient': this.drawn(this.reduce ? 1 : 0),
+          'line-gradient': drawnLine(this.crimson(), this.reduce ? 1 : 0),
         },
       },
       before,
@@ -290,36 +266,14 @@ export class LocationMap {
     if (this.reduce || !map.getLayer(STREET_SOURCE)) {
       return;
     }
-    const start = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / DRAW_MS);
-      // ease-out cubic, matching --ease-out closely enough for a line
-      map.setPaintProperty(STREET_SOURCE, 'line-gradient', this.drawn(1 - Math.pow(1 - t, 3)));
-      this.frame = t < 1 ? requestAnimationFrame(tick) : 0;
-    };
-    this.frame = requestAnimationFrame(tick);
+    const crimson = this.crimson();
+    this.stop = tween(DRAW_MS, (t) =>
+      map.setPaintProperty(STREET_SOURCE, 'line-gradient', drawnLine(crimson, t)),
+    );
   }
 
-  /** A line gradient that is crimson up to `t` (0 to 1) along the street and clear after. */
-  private drawn(t: number): ExpressionSpecification {
-    const crimson =
-      getComputedStyle(this.doc.documentElement).getPropertyValue('--crimson').trim() || '#a61c2e';
-    if (t >= 1) {
-      return ['interpolate', ['linear'], ['line-progress'], 0, crimson, 1, crimson] as ExpressionSpecification;
-    }
-    const edge = Math.max(0.0001, t);
-    return [
-      'interpolate',
-      ['linear'],
-      ['line-progress'],
-      0,
-      crimson,
-      edge,
-      crimson,
-      Math.min(1, edge + 0.0001),
-      'rgba(166, 28, 46, 0)',
-      ...(edge + 0.0001 < 1 ? [1, 'rgba(166, 28, 46, 0)'] : []),
-    ] as ExpressionSpecification;
+  private crimson(): string {
+    return getComputedStyle(this.doc.documentElement).getPropertyValue('--crimson').trim() || '#a61c2e';
   }
 
   /** The place and its street, framed together. */

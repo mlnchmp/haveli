@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Bands } from '../../sections/bands/bands';
+import { Delivery } from '../../sections/delivery/delivery';
 import { FindUs } from '../../sections/find-us/find-us';
 import { Gallery } from '../../sections/gallery/gallery';
 import { Hero } from '../../sections/hero/hero';
@@ -9,7 +10,7 @@ import { Menu } from '../../sections/menu/menu';
 /** The one-page site, section by section. */
 @Component({
   selector: 'app-home',
-  imports: [Hero, Bands, Menu, Kitchen, Gallery, FindUs],
+  imports: [Hero, Bands, Menu, Kitchen, Gallery, FindUs, Delivery],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -23,6 +24,7 @@ import { Menu } from '../../sections/menu/menu';
     <section app-kitchen></section>
     <section app-gallery></section>
     <section app-find-us></section>
+    <section app-delivery></section>
   `,
 })
 export class Home {}

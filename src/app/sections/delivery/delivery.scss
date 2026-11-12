@@ -1,0 +1,179 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+:host {
+  position: relative;
+  display: block;
+  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+  background: var(--crimson-wall);
+  color: var(--yogurt);
+  overflow: clip;
+
+  // A warm bloom behind the map.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(50% 60% at 78% 50%, rgb(166 28 46 / 0.55), transparent 70%);
+  }
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: center;
+}
+
+.copy {
+  grid-column: 1 / span 5;
+}
+
+.eyebrow {
+  @include type.text-label;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-20);
+  color: var(--gold);
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    rotate: 45deg;
+    background: var(--gold);
+  }
+}
+
+.title {
+  font-size: clamp(38px, 2.8vw + 14px, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.008em;
+}
+
+.lead {
+  @include type.text-intro;
+  margin-top: 22px;
+  max-width: 32em;
+  color: rgb(245 239 230 / 0.84);
+}
+
+// ---------- Facts ----------
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 30px 0 0;
+  border-block: 1px solid rgb(190 156 99 / 0.45);
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+    padding: 18px 0 var(--space-16);
+  }
+
+  div + div {
+    padding-left: var(--space-20);
+    border-left: 1px solid rgb(190 156 99 / 0.45);
+  }
+
+  dt {
+    font-size: 14px;
+    color: rgb(245 239 230 / 0.72);
+  }
+
+  dd {
+    margin: 0;
+    font: 400 clamp(30px, 1.6vw + 12px, 40px) / 1 var(--display);
+    font-variant-numeric: tabular-nums;
+    color: var(--yogurt);
+
+    small {
+      margin-left: 5px;
+      font: 500 15px/1 var(--text);
+      color: var(--gold);
+    }
+  }
+
+  div:first-child dd {
+    color: var(--gold-hi);
+  }
+}
+
+// ---------- Areas ----------
+.areas-title {
+  margin-top: 26px;
+  font: 500 14px/1 var(--text);
+  color: var(--gold);
+}
+
+.areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// ---------- Actions ----------
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16) 26px;
+  margin-top: 30px;
+}
+
+.phone {
+  width: 15px;
+  height: 15px;
+  margin-right: var(--space-8);
+  vertical-align: -2px;
+}
+
+// ---------- Map ----------
+.art {
+  grid-column: 7 / -1;
+}
+
+.osm {
+  display: inline-block;
+  margin-top: var(--space-40);
+}
+
+@include bp.tablet {
+  .copy,
+  .art {
+    grid-column: 1 / -1;
+  }
+
+  .art {
+    margin-top: var(--space-48);
+  }
+}
+
+@include bp.phone {
+  .lead {
+    font-size: 17px;
+  }
+
+  .actions [app-button] {
+    width: 100%;
+  }
+
+  .art {
+    margin-top: var(--space-40);
+  }
+
+  .facts div + div {
+    padding-left: var(--space-12);
+  }
+
+  .facts dt {
+    font-size: 12.5px;
+  }
+}
