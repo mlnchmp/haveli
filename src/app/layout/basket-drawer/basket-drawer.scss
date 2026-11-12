@@ -1,0 +1,426 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+// ---------- The dialog and its sliding panel ----------
+:host {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(480px, 100vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--ink);
+  color-scheme: light;
+}
+
+:host::backdrop {
+  background: rgb(11 14 17 / 0);
+  transition: background-color 420ms var(--ease-out);
+}
+
+:host(.is-open)::backdrop {
+  background: rgb(11 14 17 / 0.58);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--yogurt);
+  box-shadow: -40px 0 80px -40px rgb(0 0 0 / 0.6);
+  transform: translateX(104%);
+  transition: transform 560ms var(--ease-drawer);
+}
+
+:host(.is-open) .panel {
+  transform: none;
+}
+
+// ---------- Head: seal, title, live count, over a brass rule ----------
+.head {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-14);
+  height: 92px;
+  padding: 0 var(--space-20) 0 var(--space-24);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: var(--space-24);
+    right: var(--space-24);
+    bottom: 0;
+    height: 1px;
+    background: rgb(190 156 99 / 0.55);
+  }
+}
+
+.seal {
+  --logo-size: 48px;
+}
+
+:host(.is-open) .seal {
+  animation: seal-spin 900ms var(--ease-out) 200ms both;
+}
+
+.titles {
+  min-width: 0;
+  margin-right: auto;
+
+  h2 {
+    overflow: hidden;
+    font-size: 28px;
+    line-height: 1.05;
+
+    span {
+      display: inline-block;
+    }
+  }
+}
+
+.sub {
+  @include type.text-caption;
+  margin-top: 5px;
+  color: var(--ink-2);
+
+  .count {
+    color: var(--crimson);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ink-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-ui),
+    background-color 200ms,
+    opacity 240ms,
+    margin 380ms var(--ease-out),
+    width 380ms var(--ease-out),
+    border-width 380ms;
+
+  app-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 2px;
+  }
+
+  @include bp.hover {
+    background: rgb(11 14 17 / 0.06);
+  }
+}
+
+// The back arrow folds out beside the seal in checkout only.
+.back {
+  width: 0;
+  margin-left: -12px;
+  border-width: 0;
+  opacity: 0;
+  pointer-events: none;
+
+  app-icon {
+    transform: scaleX(-1);
+  }
+}
+
+:host([data-view='checkout']) .back {
+  width: 44px;
+  margin-left: -8px;
+  border-width: 1px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+// ---------- Views: list → checkout → done, side by side ----------
+.views {
+  --v: 0;
+
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 100%);
+  min-height: 0;
+  overflow: hidden;
+}
+
+:host([data-view='checkout']) .views {
+  --v: 1;
+}
+
+:host([data-view='done']) .views {
+  --v: 2;
+}
+
+.view {
+  min-height: 0;
+  padding: var(--space-8) var(--space-24) var(--space-40);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(calc(var(--v) * -100%));
+  transition: transform 560ms var(--ease-drawer);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Goes well with
+.suggs {
+  margin-top: 18px;
+  padding-top: var(--space-20);
+  border-top: 1px solid rgb(190 156 99 / 0.55);
+}
+
+.suggs__head {
+  @include type.text-field-label;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-12);
+  color: var(--ink);
+
+  app-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--crimson);
+  }
+}
+
+.suggs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mode {
+  margin-top: var(--space-24);
+}
+
+// Empty: only the tiffin and a way back to the menu.
+.empty {
+  padding: var(--space-56) var(--space-8) 10px;
+  color: var(--ink-2);
+  text-align: center;
+
+  [app-button] {
+    margin-top: 22px;
+  }
+}
+
+.empty__tiffin {
+  display: block;
+  width: 64px;
+  height: 72px;
+  margin: 0 auto var(--space-16);
+  color: var(--crimson);
+}
+
+.empty__title {
+  margin-bottom: var(--space-8);
+  font: 400 26px/1.1 var(--display);
+  color: var(--ink);
+}
+
+// Checkout
+.checkout {
+  display: grid;
+  gap: var(--space-16);
+  padding-top: var(--space-16);
+}
+
+.error {
+  min-height: 1px;
+  color: var(--crimson);
+  font-size: 15px;
+}
+
+// Thank you: the seal stamps on.
+.done {
+  padding-top: var(--space-40);
+  text-align: center;
+}
+
+.done__seal {
+  --logo-size: 170px;
+  margin: 0 auto var(--space-24);
+}
+
+:host([data-view='done']) .done__seal {
+  animation: stamp 640ms cubic-bezier(0.5, 0, 0.75, 0) 380ms both;
+}
+
+.done__title {
+  margin-bottom: var(--space-8);
+  font: 400 32px/1.1 var(--display);
+}
+
+.done__text {
+  color: var(--ink-2);
+}
+
+.done__list {
+  margin: var(--space-24) 0;
+  padding: 0;
+  border-top: 1px solid var(--ink-line);
+  list-style: none;
+  text-align: left;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-12);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ink-line);
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+// ---------- Foot: dark receipt and the crimson action ----------
+.foot {
+  flex: none;
+  padding: var(--space-20) var(--space-24) calc(var(--space-20) + env(safe-area-inset-bottom));
+  background: var(--room);
+  color: var(--yogurt);
+}
+
+.note {
+  margin: 10px 0 var(--space-16);
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgb(245 239 230 / 0.58);
+
+  &.is-short {
+    color: var(--saffron);
+  }
+}
+
+.cta {
+  width: 100%;
+}
+
+:host([data-empty='true']) .foot,
+:host([data-view='done']) .foot {
+  display: none;
+}
+
+// ---------- Phone: a bottom sheet ----------
+@include bp.phone {
+  :host {
+    inset: auto 0 0 0;
+    width: 100vw;
+    height: 92dvh;
+    margin: auto 0 0;
+  }
+
+  .panel {
+    transform: translateY(104%);
+  }
+
+  .head {
+    height: 76px;
+    padding: 0 var(--space-14) 0 18px;
+
+    &::after {
+      left: 18px;
+      right: 18px;
+    }
+  }
+
+  .seal {
+    --logo-size: 40px;
+  }
+
+  .titles h2 {
+    font-size: 24px;
+  }
+
+  .view {
+    padding: 6px 18px 28px;
+  }
+
+  .suggs__grid {
+    gap: var(--space-8);
+  }
+
+  .foot {
+    padding: var(--space-16) 18px calc(var(--space-16) + env(safe-area-inset-bottom));
+  }
+}
+
+@include bp.reduced-motion {
+  .panel,
+  .view {
+    transition-duration: 1ms;
+  }
+
+  :host(.is-open) .seal,
+  :host([data-view='done']) .done__seal {
+    animation: none;
+  }
+}
+
+@keyframes seal-spin {
+  from {
+    transform: rotate(-120deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    scale: 1.7;
+    rotate: -34deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 0.94;
+    rotate: -8deg;
+  }
+  80% {
+    scale: 1.03;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: -10deg;
+  }
+}

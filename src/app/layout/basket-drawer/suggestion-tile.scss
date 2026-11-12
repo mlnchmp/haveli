@@ -1,0 +1,65 @@
+@use 'breakpoints' as bp;
+
+$cut: 8px;
+
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 120px;
+  padding: 14px 12px 12px;
+  background: var(--room);
+  color: var(--yogurt);
+  clip-path: polygon(
+    $cut 0,
+    calc(100% - #{$cut}) 0,
+    100% $cut,
+    100% calc(100% - #{$cut}),
+    calc(100% - #{$cut}) 100%,
+    $cut 100%,
+    0 calc(100% - #{$cut}),
+    0 $cut
+  );
+  animation: tile-in 460ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.name {
+  font: 400 17px/1.15 var(--display);
+}
+
+.price {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+
+.qty {
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+@include bp.phone {
+  :host {
+    min-height: 112px;
+    padding: 12px 10px 10px;
+  }
+
+  .name {
+    font-size: 15px;
+  }
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+@include bp.reduced-motion {
+  :host {
+    animation: none;
+  }
+}

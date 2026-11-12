@@ -1,0 +1,107 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+:host {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 18px;
+  padding: var(--space-14) 0;
+  opacity: 0.5;
+  transition: opacity 500ms var(--ease-out);
+}
+
+:host([data-active='true']) {
+  opacity: 1;
+}
+
+.no {
+  @include type.display-numeral;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  transition:
+    background-color 400ms var(--ease-out),
+    color 400ms var(--ease-out),
+    border-color 400ms;
+}
+
+:host([data-active='true']) .no {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--yogurt);
+}
+
+h3 {
+  @include type.text-title;
+  letter-spacing: 0.005em;
+  color: var(--on-dark);
+}
+
+// Grid rows let the text fold to zero height on smaller screens.
+.more {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 420ms var(--ease-out);
+}
+
+.inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+p {
+  @include type.text-body;
+  margin-top: var(--space-4);
+  max-width: 30em;
+  color: rgb(245 239 230 / 0.86);
+}
+
+@include bp.tablet {
+  :host {
+    padding: var(--space-8) 0;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  :host(:not([data-active='true'])) .more {
+    grid-template-rows: 0fr;
+  }
+}
+
+@include bp.phone {
+  :host {
+    grid-template-columns: 38px 1fr;
+    gap: var(--space-14);
+  }
+
+  .no {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+
+@include bp.reduced-motion {
+  :host {
+    opacity: 1;
+  }
+
+  .more {
+    grid-template-rows: 1fr !important;
+  }
+}

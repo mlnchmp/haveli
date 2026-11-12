@@ -1,0 +1,40 @@
+:host {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+}
+
+div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+dt {
+  font-size: 15px;
+  color: rgb(245 239 230 / 0.66);
+}
+
+dd {
+  margin: 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--yogurt);
+}
+
+.total {
+  margin-top: var(--space-4);
+  padding-top: var(--space-12);
+  border-top: 1px solid rgb(245 239 230 / 0.14);
+
+  dt {
+    font: 500 16px/1 var(--text);
+    color: var(--yogurt);
+  }
+
+  dd {
+    font: 400 28px/1 var(--display);
+    color: var(--gold);
+  }
+}

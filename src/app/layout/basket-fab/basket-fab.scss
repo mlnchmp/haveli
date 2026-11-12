@@ -1,0 +1,90 @@
+@use 'breakpoints' as bp;
+
+:host {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 27;
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  height: 66px;
+  padding: 0 var(--space-24) 0 9px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--crimson);
+  color: var(--yogurt-hi);
+  font: 500 16px/1 var(--text);
+  box-shadow:
+    0 22px 44px -16px rgb(0 0 0 / 0.55),
+    inset 0 0 0 1px rgb(190 156 99 / 0.55);
+  cursor: pointer;
+  transform-origin: 100% 100%;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 520ms var(--ease-out),
+    opacity 300ms var(--ease-ui);
+}
+
+:host([data-empty='true']) {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(24px) scale(0.86);
+}
+
+:host(:active) {
+  transform: scale(0.96);
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host(:not([data-empty='true']):hover) {
+    transform: translateY(-3px);
+  }
+}
+
+.tiffin {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgb(190 156 99 / 0.5);
+
+  app-tiffin {
+    width: 24px;
+    height: 27px;
+  }
+}
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.sum {
+  margin-left: 10px;
+  padding-left: var(--space-12);
+  border-left: 1px solid rgb(245 239 230 / 0.35);
+  font-family: var(--display);
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+// Phones use the action bar instead.
+@include bp.phone {
+  :host {
+    display: none;
+  }
+}

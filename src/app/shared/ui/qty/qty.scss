@@ -1,0 +1,143 @@
+@use 'breakpoints' as bp;
+
+$size: 36px;
+
+:host {
+  // Tone palette: outline/ink of the + button, stepper ground, stepper ink.
+  --qty-ink: var(--crimson);
+  --qty-fill: var(--crimson);
+  --qty-on-fill: var(--yogurt-hi);
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 98px;
+  height: $size;
+}
+
+:host([data-tone='gold']) {
+  --qty-ink: var(--gold);
+  --qty-fill: var(--gold);
+  --qty-on-fill: var(--night);
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: $size;
+  height: $size;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 2px;
+  }
+}
+
+app-icon {
+  width: 14px;
+  height: 14px;
+}
+
+// Round + at the right edge.
+.add {
+  position: absolute;
+  right: 0;
+  top: 0;
+  border: 1.5px solid var(--qty-ink);
+  color: var(--qty-ink);
+  transition:
+    background-color 200ms var(--ease-ui),
+    color 200ms var(--ease-ui),
+    transform 160ms var(--ease-ui),
+    opacity 160ms;
+
+  app-icon {
+    transition: rotate 420ms var(--ease-out);
+  }
+
+  &:active {
+    transform: scale(0.88);
+  }
+
+  @include bp.hover {
+    background: var(--qty-fill);
+    color: var(--qty-on-fill);
+
+    app-icon {
+      rotate: 90deg;
+    }
+  }
+}
+
+// The pill stepper unfolds leftwards from the + button.
+.step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--radius-full);
+  background: var(--qty-fill);
+  color: var(--qty-on-fill);
+  clip-path: inset(0 0 0 calc(100% - #{$size}) round 999px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    clip-path 420ms var(--ease-out),
+    opacity 140ms;
+
+  button {
+    transition:
+      transform 140ms var(--ease-ui),
+      background-color 160ms;
+
+    &:active {
+      transform: scale(0.85);
+    }
+
+    @include bp.hover {
+      background: rgb(0 0 0 / 0.18);
+    }
+  }
+
+  app-icon {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+output {
+  display: inline-block;
+  min-width: 18px;
+  font: 600 16px/1 var(--text);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+:host(:not([data-qty='0'])) {
+  .step {
+    clip-path: inset(0 0 0 0 round 999px);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .add {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.6);
+  }
+}
+
+@include bp.reduced-motion {
+  .step,
+  .add {
+    transition-duration: 1ms;
+  }
+}

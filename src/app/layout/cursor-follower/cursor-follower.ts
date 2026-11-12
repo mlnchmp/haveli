@@ -42,6 +42,7 @@ const HIDE_OVER = 'input, textarea, select, [data-cursor="hide"]';
 export class CursorFollower {
   private readonly doc = inject(DOCUMENT);
   private readonly scroll = inject(ScrollService);
+  private readonly hostEl = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly ringEl = viewChild.required<ElementRef<HTMLElement>>('ring');
   private readonly dotEl = viewChild.required<ElementRef<HTMLElement>>('dot');
 
@@ -106,12 +107,26 @@ export class CursorFollower {
       const press = () => this.down.set(true);
       const lift = () => this.down.set(false);
 
+      // An open modal sits in the top layer: move inside it to stay on top, and back after.
+      const host = this.hostEl;
+      const home = host.parentElement;
+      const liftIntoDialog = () => {
+        const dialog = this.doc.querySelector('dialog[open]');
+        const parent = dialog ?? home;
+        if (parent && host.parentElement !== parent) {
+          parent.appendChild(host);
+        }
+      };
+      const observer = new MutationObserver(liftIntoDialog);
+      observer.observe(this.doc.body, { attributes: true, attributeFilter: ['open'], subtree: true });
+
       win.addEventListener('pointermove', move, { passive: true });
       win.addEventListener('pointerdown', press);
       win.addEventListener('pointerup', lift);
       this.doc.documentElement.addEventListener('pointerleave', leave);
 
       destroyRef.onDestroy(() => {
+        observer.disconnect();
         win.removeEventListener('pointermove', move);
         win.removeEventListener('pointerdown', press);
         win.removeEventListener('pointerup', lift);

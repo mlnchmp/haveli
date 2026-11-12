@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 @use 'typography' as type;
 
 :host {
@@ -54,6 +55,36 @@
     color: var(--ink-2);
     font-size: 14px;
     font-weight: 400;
+  }
+}
+
+// Order control, after the price.
+.qty {
+  align-self: center;
+  margin-left: 4px;
+}
+
+// In the tiffin: crimson name and a dot in the margin.
+:host(.in-basket) {
+  .name {
+    color: var(--crimson);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 22px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--crimson);
+  }
+}
+
+@include bp.phone {
+  :host(.in-basket)::after {
+    left: -12px;
   }
 }
 

@@ -1,4 +1,9 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { MenuService } from '../../../menu/menu.service';
+import { BasketService } from '../../../order/basket.service';
 import type { MenuItem } from '../../../menu/menu.model';
 import { DishRow, formatPrice, servingText } from './dish-row';
 
@@ -17,6 +22,31 @@ const item: MenuItem = {
 };
 
 describe('DishRow', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: MenuService, useValue: { availableItems: signal([]) } },
+      ],
+    });
+  });
+
+  it('adds the dish to the basket from its + and marks the row', async () => {
+    const fixture = TestBed.createComponent(DishRow);
+    fixture.componentRef.setInput('item', item);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const basket = TestBed.inject(BasketService);
+
+    el.querySelector<HTMLButtonElement>('app-qty .add')!.click();
+    await fixture.whenStable();
+    expect(basket.qty('paneer-tikka')).toBe(1);
+    expect(el.classList).toContain('in-basket');
+    expect(el.querySelector('app-qty output')?.textContent?.trim()).toBe('1');
+  });
+
   it('shows name, marks, price and description with the serving size', async () => {
     const fixture = TestBed.createComponent(DishRow);
     fixture.componentRef.setInput('item', item);

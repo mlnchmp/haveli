@@ -10,7 +10,9 @@ import {
 } from '@angular/core';
 import { matches, REDUCED_MOTION } from '../../../core/media';
 import type { MenuItem } from '../../../menu/menu.model';
+import { BasketService } from '../../../order/basket.service';
 import { DishMark } from '../dish-mark/dish-mark';
+import { Qty, QtyStep } from '../qty/qty';
 
 const EASE_OUT = 'cubic-bezier(.23, 1, .32, 1)';
 const BURST_COLOURS = ['var(--crimson)', 'var(--saffron)', 'var(--gold)'];
@@ -35,16 +37,19 @@ export function servingText(item: Pick<MenuItem, 'pieces' | 'weightG' | 'volumeM
  * One line of the menu: name with its marks, a dotted leader, the price in lei,
  * and the description with the serving size underneath. On hover the name
  * shifts and turns crimson. `dim` fades rows that don't match the current filter;
- * `picked` highlights the row the dish picker chose.
+ * `picked` highlights the row the dish picker chose. The + at the end adds the dish
+ * to the tiffin and unfolds into a stepper; while it is in the basket the name
+ * stays crimson with a dot beside it.
  */
 @Component({
   selector: 'li[app-dish-row]',
-  imports: [DishMark],
+  imports: [DishMark, Qty],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './dish-row.scss',
   host: {
     '[class.is-dim]': 'dim()',
     '[class.is-picked]': 'picked()',
+    '[class.in-basket]': 'qty() > 0',
     '[attr.aria-hidden]': 'dim() ? "true" : null',
   },
   template: `
@@ -60,6 +65,7 @@ export function servingText(item: Pick<MenuItem, 'pieces' | 'weightG' | 'volumeM
       </span>
       <span class="lead" aria-hidden="true"></span>
       <span class="price">{{ price() }}<small> lei</small></span>
+      <app-qty class="qty" [name]="item().name" [qty]="qty()" (step)="order($event)" />
     </div>
     @if (details()) {
       <p class="desc">{{ details() }}</p>
@@ -71,6 +77,8 @@ export class DishRow {
   readonly dim = input(false);
   readonly picked = input(false);
 
+  private readonly basket = inject(BasketService);
+  protected readonly qty = computed(() => this.basket.qty(this.item().id));
   protected readonly price = computed(() => formatPrice(this.item().priceRon));
   protected readonly details = computed(() =>
     [this.item().description, servingText(this.item())].filter(Boolean).join(' · '),
@@ -79,6 +87,10 @@ export class DishRow {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly nameEl = viewChild.required<ElementRef<HTMLElement>>('name');
   private readonly win = inject(DOCUMENT).defaultView;
+
+  protected order({ delta, source }: QtyStep): void {
+    this.basket.change(this.item(), delta, delta > 0 ? source : undefined);
+  }
 
   /** Bring the row into view if needed. Resolves once it has settled there. */
   async bringIntoView(): Promise<void> {

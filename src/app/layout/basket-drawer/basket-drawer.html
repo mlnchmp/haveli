@@ -1,0 +1,163 @@
+<div class="panel" data-theme="light">
+  <header class="head">
+    <button
+      class="round back"
+      type="button"
+      aria-label="Back to your order"
+      [attr.tabindex]="view() === 'checkout' ? null : -1"
+      [attr.aria-hidden]="view() === 'checkout' ? null : 'true'"
+      (click)="setView('list')"
+    >
+      <app-icon name="arrow" />
+    </button>
+    <app-logo class="seal" data-basket-target="drawer" />
+    <div class="titles">
+      <h2 id="drawer-title"><span #titleText>{{ title() }}</span></h2>
+      <p class="sub">
+        <span class="count">{{ basket.count() }}</span> {{ itemWord() }} · Haveli, Episcopul Radu 3
+      </p>
+    </div>
+    <button class="round" type="button" aria-label="Close" (click)="close()">
+      <app-icon name="close" />
+    </button>
+  </header>
+
+  <div class="views">
+    <!-- 1. the tiffin -->
+    <section class="view" aria-label="Items" [attr.inert]="view() === 'list' ? null : ''">
+      @if (basket.isEmpty()) {
+        <div class="empty">
+          <app-tiffin class="empty__tiffin" />
+          <p class="empty__title">Your tiffin is empty</p>
+          <p>Tap the plus next to any dish to start an order.</p>
+          <a app-button variant="line" label="Browse the menu" href="#menu" (click)="browseMenu($event)"></a>
+        </div>
+      } @else {
+        <ul class="lines">
+          @for (line of basket.lines(); track line.id) {
+            <li
+              app-basket-line
+              animate.enter="line-in"
+              (animate.leave)="leave($event)"
+              [line]="line"
+              (step)="basket.setQty(line.id, line.qty + $event.delta)"
+            ></li>
+          }
+        </ul>
+
+        @if (basket.suggestions().length) {
+          <div class="suggs">
+            <p class="suggs__head"><app-icon name="star" />Goes well with</p>
+            <div class="suggs__grid">
+              @for (item of basket.suggestions(); track item.id; let i = $index) {
+                <app-suggestion-tile
+                  [item]="item"
+                  [style.--i]="i"
+                  (add)="basket.change(item, 1, $event.source)"
+                />
+              }
+            </div>
+          </div>
+        }
+
+        <app-delivery-toggle class="mode" [value]="basket.mode()" (valueChange)="basket.setMode($event)" />
+      }
+    </section>
+
+    <!-- 2. checkout -->
+    <section class="view" aria-label="Checkout" #checkout [attr.inert]="view() === 'checkout' ? null : ''">
+      <form class="checkout" id="checkout" novalidate (submit)="placeOrder($event)">
+        <app-field label="Name" for="o-name">
+          <input
+            id="o-name"
+            name="name"
+            autocomplete="name"
+            required
+            [value]="details().name"
+            [attr.aria-invalid]="invalid().has('name')"
+            (input)="update('name', $event)"
+          />
+        </app-field>
+        <app-field label="Phone" for="o-phone">
+          <input
+            id="o-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            required
+            [value]="details().phone"
+            [attr.aria-invalid]="invalid().has('phone')"
+            (input)="update('phone', $event)"
+          />
+        </app-field>
+        @if (basket.mode() === 'delivery') {
+          <app-field label="Delivery address" for="o-address">
+            <input
+              id="o-address"
+              name="address"
+              autocomplete="street-address"
+              required
+              [value]="details().address"
+              [attr.aria-invalid]="invalid().has('address')"
+              (input)="update('address', $event)"
+            />
+          </app-field>
+        }
+        <app-field label="When" for="o-when">
+          <select id="o-when" name="when" (change)="update('when', $event)">
+            @for (option of whenOptions; track option) {
+              <option [selected]="option === details().when">{{ option }}</option>
+            }
+          </select>
+        </app-field>
+        <app-field label="Notes for the kitchen" for="o-notes">
+          <textarea
+            id="o-notes"
+            name="notes"
+            placeholder="Extra spicy, no coriander, ring the bell twice"
+            [value]="details().notes"
+            (input)="update('notes', $event)"
+          ></textarea>
+        </app-field>
+        <p class="error" role="alert">{{ error() }}</p>
+      </form>
+    </section>
+
+    <!-- 3. thank you -->
+    <section class="view done" aria-label="Order sent" tabindex="-1" #done [attr.inert]="view() === 'done' ? null : ''">
+      <app-logo class="done__seal" />
+      <p class="done__title">Order sent to the kitchen</p>
+      @if (sent(); as order) {
+        <p class="done__text">We’ll call <strong>{{ order.phone }}</strong> to confirm in a few minutes.</p>
+        <ul class="done__list">
+          @for (item of order.items; track item.id) {
+            <li>
+              <span>{{ item.qty }} × {{ item.name }}</span>
+              <span class="num">{{ lei(item.qty * item.price) }}</span>
+            </li>
+          }
+          <li>
+            <strong>Total</strong>
+            <strong class="num">{{ sentTotal() }}</strong>
+          </li>
+        </ul>
+      }
+      <button app-button type="button" variant="line" label="Back to the site" (click)="close()"></button>
+    </section>
+  </div>
+
+  <footer class="foot" data-theme="dark">
+    <dl app-order-receipt [total]="basket.total()" [mode]="basket.mode()"></dl>
+    <p class="note" [class.is-short]="basket.shortfall() > 0">{{ note() }}</p>
+    <button
+      app-button
+      class="cta"
+      [label]="ctaLabel()"
+      [disabled]="ctaDisabled()"
+      [attr.type]="view() === 'checkout' ? 'submit' : 'button'"
+      [attr.form]="view() === 'checkout' ? 'checkout' : null"
+      (click)="onCta()"
+    ></button>
+  </footer>
+</div>

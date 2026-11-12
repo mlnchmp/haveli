@@ -1,0 +1,60 @@
+@use 'typography' as type;
+
+:host {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius-xs);
+  background: var(--yogurt-hi);
+}
+
+.pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 1px;
+  background: var(--crimson);
+  transition: transform 380ms var(--ease-io);
+}
+
+:host([data-value='collection']) .pill {
+  transform: translateX(100%);
+}
+
+button {
+  @include type.text-label;
+  position: relative;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 260ms var(--ease-ui),
+    transform 160ms var(--ease-ui);
+
+  &[aria-checked='true'] {
+    color: var(--yogurt-hi);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill {
+    transition-duration: 1ms;
+  }
+}

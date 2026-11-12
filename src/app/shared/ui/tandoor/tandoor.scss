@@ -1,0 +1,212 @@
+@use 'breakpoints' as bp;
+
+// Everything here is driven by an inherited --p (0 to 1) and animates only
+// transform and opacity, so scroll and fire stay on the compositor.
+
+:host {
+  --oven: 540px;
+  --ring-gap: 64px;
+  // How far an ember climbs before it burns out.
+  --rise: calc(var(--oven) * 0.48);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.oven,
+.dial {
+  grid-area: 1 / 1;
+}
+
+.oven {
+  position: relative;
+  width: min(100%, var(--oven));
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+// ---------- The photo, turning with scroll ----------
+.window {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--night);
+  box-shadow:
+    0 0 0 1px var(--gold),
+    0 30px 80px -20px rgb(166 28 46 / 0.6);
+}
+
+// The heat and fire sit inside the turning layer so they stay on the coals.
+.photo {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--p, 0) * 140deg)) scale(1.16);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heat,
+.fire,
+.coals {
+  position: absolute;
+  inset: 0;
+}
+
+// Scroll-linked heat: from cold clay to a full glow.
+.heat {
+  mix-blend-mode: screen;
+  opacity: var(--p, 0);
+  background: radial-gradient(
+    circle at 50% 56%,
+    rgb(227 162 59 / 0.55),
+    rgb(166 28 46 / 0.25) 30%,
+    transparent 62%
+  );
+}
+
+// The burning coals: always alight, brighter as the heat builds.
+.fire {
+  mix-blend-mode: screen;
+  opacity: calc(0.4 + var(--p, 0) * 0.6);
+}
+
+// Two layers on different, uneven cycles, so the flicker never visibly repeats.
+.coals--bed {
+  background: radial-gradient(
+    circle at 50% 55%,
+    rgb(227 162 59 / 0.5),
+    rgb(166 28 46 / 0.3) 20%,
+    transparent 36%
+  );
+  animation: flicker 2.9s linear infinite;
+}
+
+.coals--core {
+  background: radial-gradient(
+    circle at 51% 54%,
+    color-mix(in srgb, var(--saffron), var(--yogurt-hi) 45%),
+    rgb(227 162 59 / 0.3) 8%,
+    transparent 19%
+  );
+  animation: flicker 1.7s linear -0.6s infinite reverse;
+}
+
+// ---------- The glow around the rim ----------
+.rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: var(--p, 0);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow:
+      0 0 70px 12px rgb(194 42 62 / 0.42),
+      0 0 24px 2px rgb(227 162 59 / 0.28);
+    animation: flicker 3.4s linear -1.2s infinite;
+  }
+}
+
+@keyframes flicker {
+  0% { opacity: 0.72; transform: scale(1); }
+  9% { opacity: 1; transform: scale(1.03); }
+  17% { opacity: 0.8; }
+  26% { opacity: 0.95; transform: scale(1.01); }
+  38% { opacity: 0.68; }
+  51% { opacity: 1; transform: scale(1.04); }
+  62% { opacity: 0.84; }
+  76% { opacity: 0.97; transform: scale(1.02); }
+  88% { opacity: 0.76; }
+  100% { opacity: 0.72; transform: scale(1); }
+}
+
+// ---------- Embers ----------
+.embers {
+  position: absolute;
+  inset: 0;
+  opacity: min(1, calc(0.25 + var(--p, 0) * 1.2));
+}
+
+.embers i {
+  position: absolute;
+  left: calc(50% + var(--x) * 1%);
+  top: 50%;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2);
+  border-radius: 50%;
+  background: var(--saffron);
+  box-shadow: 0 0 10px 2px rgb(227 162 59 / 0.6);
+  opacity: 0;
+  animation: rise var(--t) linear var(--dl) infinite;
+}
+
+@keyframes rise {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(
+        calc(var(--x) * var(--oven) / 100 * 0.2 + var(--sway)),
+        calc(var(--rise) * -0.45)
+      )
+      scale(0.75);
+  }
+  100% {
+    transform: translate(calc(var(--x) * var(--oven) / 100 * 0.6), calc(var(--rise) * -1))
+      scale(0.25);
+    opacity: 0;
+  }
+}
+
+// ---------- Dial ----------
+.dial {
+  width: calc(min(100%, var(--oven)) + var(--ring-gap));
+  aspect-ratio: 1;
+  rotate: -90deg;
+  overflow: visible;
+
+  circle {
+    fill: none;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .track {
+    stroke: var(--gold-line);
+  }
+
+  .fill {
+    stroke: var(--crimson-hi);
+    stroke-width: 3;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--p, 0));
+    stroke-linecap: round;
+  }
+}
+
+@include bp.reduced-motion {
+  .coals,
+  .rim::before {
+    animation: none;
+  }
+
+  .embers {
+    display: none;
+  }
+}

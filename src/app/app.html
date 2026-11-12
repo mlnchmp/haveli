@@ -3,10 +3,15 @@
 }
 
 <app-scroll-progress />
-<app-navbar [basketCount]="0" />
+<app-navbar [basketCount]="basket.count()" (basketOpen)="basket.open()" />
 
 <main id="main">
   <router-outlet />
 </main>
+
+<button app-basket-fab></button>
+<nav app-action-bar></nav>
+<dialog app-basket-drawer></dialog>
+<app-fly-layer />
 
 <app-cursor-follower />

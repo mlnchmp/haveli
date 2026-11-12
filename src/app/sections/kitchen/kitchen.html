@@ -1,0 +1,27 @@
+<div class="stage" #stage>
+  <div class="glow glow--crimson" aria-hidden="true"></div>
+  <div class="glow glow--saffron" aria-hidden="true"></div>
+  <app-jaali variant="kitchen" />
+
+  <div class="wrap grid">
+    <div class="copy">
+      <h2 app-split-title id="kitchen-title" class="title" text="From the clay tandoor to your table"></h2>
+
+      <ol class="steps">
+        @for (step of steps; track step.title; let i = $index) {
+          <li app-story-step [number]="i + 1" [title]="step.title" [active]="isActive(i)">
+            {{ step.text }}
+          </li>
+        }
+      </ol>
+
+      <ul class="facts">
+        @for (fact of facts; track fact) {
+          <li>{{ fact }}</li>
+        }
+      </ul>
+    </div>
+
+    <app-tandoor class="art" />
+  </div>
+</div>
