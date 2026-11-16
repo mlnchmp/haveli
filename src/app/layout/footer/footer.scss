@@ -1,0 +1,124 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+:host {
+  display: block;
+  padding: 104px 0 calc(var(--space-40) + var(--bar));
+  border-top: 1px solid var(--gold-line);
+  background: var(--night);
+  color: var(--on-dark-2);
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-88);
+}
+
+// ---------- Columns ----------
+.cols {
+  display: grid;
+  grid-template-columns: 384fr 384fr 180fr 180fr;
+  gap: var(--space-24);
+  align-items: start;
+}
+
+.seal app-logo {
+  --logo-size: clamp(170px, 18vw, 240px);
+
+  // The brand seal shadow, scaled with the mark (26px offset, 36px blur at 240px).
+  filter: drop-shadow(
+    0 calc(var(--logo-size) * 0.11) calc(var(--logo-size) * 0.15) rgb(0 0 0 / 0.35)
+  );
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.head {
+  @include type.text-label;
+  color: var(--gold);
+}
+
+.list {
+  @include type.text-body-small;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition:
+      color var(--t-out) var(--ease-ui),
+      background-size 260ms var(--ease-out);
+
+    @include bp.hover {
+      color: var(--yogurt);
+      background-size: 100% 1px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold-hi);
+      outline-offset: 3px;
+    }
+  }
+}
+
+// ---------- Legal ----------
+.legal {
+  @include type.text-caption;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-24);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--gold-line);
+}
+
+// ---------- Tablet: seal on its own row, then two columns ----------
+@include bp.tablet {
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-40) var(--space-24);
+  }
+
+  .seal {
+    grid-column: 1 / -1;
+
+    app-logo {
+      --logo-size: 170px;
+    }
+  }
+}
+
+// ---------- Phone: one column ----------
+@include bp.phone {
+  :host {
+    padding-top: var(--space-64);
+  }
+
+  .wrap {
+    gap: var(--space-56);
+  }
+
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seal app-logo {
+    --logo-size: 150px;
+  }
+
+  .legal {
+    flex-direction: column;
+  }
+}

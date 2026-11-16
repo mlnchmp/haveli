@@ -3,7 +3,7 @@
 :host {
   position: relative;
   display: block;
-  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+  padding: var(--padt) 0 var(--padb);
   background: var(--night);
   color: var(--yogurt);
 }

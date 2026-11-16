@@ -7,6 +7,7 @@ import { BasketDrawer } from './layout/basket-drawer/basket-drawer';
 import { BasketFab } from './layout/basket-fab/basket-fab';
 import { CursorFollower } from './layout/cursor-follower/cursor-follower';
 import { FlyLayer } from './layout/fly-layer/fly-layer';
+import { Footer } from './layout/footer/footer';
 import { Navbar } from './layout/navbar/navbar';
 import { ScrollProgress } from './layout/scroll-progress/scroll-progress';
 import { BasketService } from './order/basket.service';
@@ -22,6 +23,7 @@ import { BasketService } from './order/basket.service';
     ActionBar,
     BasketDrawer,
     FlyLayer,
+    Footer,
   ],
   selector: 'app-root',
   styleUrl: './app.scss',

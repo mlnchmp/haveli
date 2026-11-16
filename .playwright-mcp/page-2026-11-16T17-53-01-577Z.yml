@@ -1,0 +1,737 @@
+- generic [ref=f2e2]:
+  - generic [aria-hidden] [ref=f2e3] [cursor=pointer]:
+    - paragraph [ref=f2e32]:
+      - generic [ref=f2e33]: Pakistani and Indian kitchen
+      - generic [ref=f2e34]: ✦
+      - generic [ref=f2e35]: Bucharest
+    - button [ref=f2e36]: Skip
+  - banner [ref=f2e38]:
+    - generic [ref=f2e39]:
+      - link "Skip to content" [ref=f2e40] [cursor=pointer]:
+        - /url: "#main"
+      - link "Haveli, back to top" [ref=f2e41] [cursor=pointer]:
+        - /url: "#top"
+      - list [ref=f2e44]:
+        - listitem [ref=f2e45]:
+          - link "Menu" [ref=f2e46] [cursor=pointer]:
+            - /url: "#menu"
+        - listitem [ref=f2e47]:
+          - link "Kitchen" [ref=f2e48] [cursor=pointer]:
+            - /url: "#kitchen"
+        - listitem [ref=f2e49]:
+          - link "Gallery" [ref=f2e50] [cursor=pointer]:
+            - /url: "#gallery"
+        - listitem [ref=f2e51]:
+          - link "Find us" [ref=f2e52] [cursor=pointer]:
+            - /url: "#find-us"
+        - listitem [ref=f2e53]:
+          - link "Delivery" [ref=f2e54] [cursor=pointer]:
+            - /url: "#delivery"
+      - group "Language" [ref=f2e55]:
+        - button "Română" [ref=f2e57] [cursor=pointer]: RO
+        - button "English" [pressed] [ref=f2e58] [cursor=pointer]: EN
+      - button "Your order, 0 items" [ref=f2e59] [cursor=pointer]
+      - link "Book a table" [ref=f2e73] [cursor=pointer]:
+        - /url: "#book"
+        - generic [ref=f2e74]:
+          - generic [aria-hidden] [ref=f2e75]:
+            - generic [ref=f2e76]:
+              - generic [ref=f2e77]: B
+              - generic [ref=f2e78]: o
+              - generic [ref=f2e79]: o
+              - generic [ref=f2e80]: k
+              - generic [ref=f2e82]: a
+              - generic [ref=f2e84]: t
+              - generic [ref=f2e85]: a
+              - generic [ref=f2e86]: b
+              - generic [ref=f2e87]: l
+              - generic [ref=f2e88]: e
+            - generic [ref=f2e89]:
+              - generic [ref=f2e90]: B
+              - generic [ref=f2e91]: o
+              - generic [ref=f2e92]: o
+              - generic [ref=f2e93]: k
+              - generic [ref=f2e95]: a
+              - generic [ref=f2e97]: t
+              - generic [ref=f2e98]: a
+              - generic [ref=f2e99]: b
+              - generic [ref=f2e100]: l
+              - generic [ref=f2e101]: e
+          - generic [ref=f2e102]: Book a table
+  - main [ref=f2e110]:
+    - generic [ref=f2e111]:
+      - region "Tandoor, karahi and biryani in the heart of Bucharest" [ref=f2e112]:
+        - generic [ref=f2e113]:
+          - generic [ref=f2e114]:
+            - generic [ref=f2e115]: Open now, until 23:00
+            - heading "Tandoor, karahi and biryani in the heart of Bucharest" [level=1] [ref=f2e118]:
+              - generic [ref=f2e119]:
+                - generic [ref=f2e120]: Tandoor,
+                - generic [ref=f2e121]: karahi
+              - generic [ref=f2e122]:
+                - generic [ref=f2e123]: and
+                - generic [ref=f2e124]: biryani
+                - generic [ref=f2e125]: in
+              - generic [ref=f2e126]:
+                - generic [ref=f2e127]: the
+                - generic [ref=f2e128]: heart
+                - generic [ref=f2e129]: of
+              - generic [ref=f2e130]: Bucharest
+            - paragraph [ref=f2e134]: A Pakistani-owned kitchen with three Indian chefs, cooking over a clay tandoor on Strada Episcopul Radu. No alcohol, just very good naan.
+            - generic [ref=f2e135]:
+              - link "Order online" [ref=f2e136] [cursor=pointer]:
+                - /url: "#menu"
+                - generic [ref=f2e137]:
+                  - generic [aria-hidden] [ref=f2e138]:
+                    - generic [ref=f2e139]:
+                      - generic [ref=f2e140]: O
+                      - generic [ref=f2e141]: r
+                      - generic [ref=f2e142]: d
+                      - generic [ref=f2e143]: e
+                      - generic [ref=f2e144]: r
+                      - generic [ref=f2e146]: o
+                      - generic [ref=f2e147]: "n"
+                      - generic [ref=f2e148]: l
+                      - generic [ref=f2e149]: i
+                      - generic [ref=f2e150]: "n"
+                      - generic [ref=f2e151]: e
+                    - generic [ref=f2e152]:
+                      - generic [ref=f2e153]: O
+                      - generic [ref=f2e154]: r
+                      - generic [ref=f2e155]: d
+                      - generic [ref=f2e156]: e
+                      - generic [ref=f2e157]: r
+                      - generic [ref=f2e159]: o
+                      - generic [ref=f2e160]: "n"
+                      - generic [ref=f2e161]: l
+                      - generic [ref=f2e162]: i
+                      - generic [ref=f2e163]: "n"
+                      - generic [ref=f2e164]: e
+                  - generic [ref=f2e165]: Order online
+              - link "Book a table" [ref=f2e189] [cursor=pointer]:
+                - /url: "#book"
+                - generic [ref=f2e190]:
+                  - generic [aria-hidden] [ref=f2e191]:
+                    - generic [ref=f2e192]:
+                      - generic [ref=f2e193]: B
+                      - generic [ref=f2e194]: o
+                      - generic [ref=f2e195]: o
+                      - generic [ref=f2e196]: k
+                      - generic [ref=f2e198]: a
+                      - generic [ref=f2e200]: t
+                      - generic [ref=f2e201]: a
+                      - generic [ref=f2e202]: b
+                      - generic [ref=f2e203]: l
+                      - generic [ref=f2e204]: e
+                    - generic [ref=f2e205]:
+                      - generic [ref=f2e206]: B
+                      - generic [ref=f2e207]: o
+                      - generic [ref=f2e208]: o
+                      - generic [ref=f2e209]: k
+                      - generic [ref=f2e211]: a
+                      - generic [ref=f2e213]: t
+                      - generic [ref=f2e214]: a
+                      - generic [ref=f2e215]: b
+                      - generic [ref=f2e216]: l
+                      - generic [ref=f2e217]: e
+                  - generic [ref=f2e218]: Book a table
+              - link "See all 80 dishes" [ref=f2e226] [cursor=pointer]:
+                - /url: "#menu"
+          - generic [ref=f2e231]:
+            - img "A copper karahi of butter chicken beside torn naan" [ref=f2e233]
+            - img [ref=f2e235]:
+              - generic [ref=f2e237]: Fresh from the tandoor ✦ Haveli Bucharest ✦
+      - region "Some of our dishes" [ref=f2e241]:
+        - generic [ref=f2e243]:
+          - generic [ref=f2e244]: Seekh kebab
+          - generic [ref=f2e248]: Butter chicken
+          - generic [ref=f2e252]: Lamb roganjosh
+          - generic [ref=f2e256]: Garlic naan
+          - generic [ref=f2e260]: Chicken biryani
+          - generic [ref=f2e264]: Palak paneer
+          - generic [ref=f2e268]: Tandoori mix grill
+          - generic [ref=f2e272]: Gajar ka halwa
+          - generic [ref=f2e276]: Kadai lamb
+          - generic [ref=f2e280]: Mango kulfi
+          - generic [ref=f2e284]: Seekh kebab
+          - generic [ref=f2e288]: Butter chicken
+          - generic [ref=f2e292]: Lamb roganjosh
+          - generic [ref=f2e296]: Garlic naan
+          - generic [ref=f2e300]: Chicken biryani
+          - generic [ref=f2e304]: Palak paneer
+          - generic [ref=f2e308]: Tandoori mix grill
+          - generic [ref=f2e312]: Gajar ka halwa
+          - generic [ref=f2e316]: Kadai lamb
+          - generic [ref=f2e320]: Mango kulfi
+          - generic [ref=f2e324]: Seekh kebab
+          - generic [ref=f2e328]: Butter chicken
+          - generic [ref=f2e332]: Lamb roganjosh
+          - generic [ref=f2e336]: Garlic naan
+          - generic [ref=f2e340]: Chicken biryani
+          - generic [ref=f2e344]: Palak paneer
+          - generic [ref=f2e348]: Tandoori mix grill
+          - generic [ref=f2e352]: Gajar ka halwa
+          - generic [ref=f2e356]: Kadai lamb
+          - generic [ref=f2e360]: Mango kulfi
+        - generic [ref=f2e365]:
+          - generic [ref=f2e366]: Mango kulfi
+          - generic [ref=f2e370]: Kadai lamb
+          - generic [ref=f2e374]: Gajar ka halwa
+          - generic [ref=f2e378]: Tandoori mix grill
+          - generic [ref=f2e382]: Palak paneer
+          - generic [ref=f2e386]: Chicken biryani
+          - generic [ref=f2e390]: Garlic naan
+          - generic [ref=f2e394]: Lamb roganjosh
+          - generic [ref=f2e398]: Butter chicken
+          - generic [ref=f2e402]: Seekh kebab
+          - generic [ref=f2e406]: Mango kulfi
+          - generic [ref=f2e410]: Kadai lamb
+          - generic [ref=f2e414]: Gajar ka halwa
+          - generic [ref=f2e418]: Tandoori mix grill
+          - generic [ref=f2e422]: Palak paneer
+          - generic [ref=f2e426]: Chicken biryani
+          - generic [ref=f2e430]: Garlic naan
+          - generic [ref=f2e434]: Lamb roganjosh
+          - generic [ref=f2e438]: Butter chicken
+          - generic [ref=f2e442]: Seekh kebab
+          - generic [ref=f2e446]: Mango kulfi
+          - generic [ref=f2e450]: Kadai lamb
+          - generic [ref=f2e454]: Gajar ka halwa
+          - generic [ref=f2e458]: Tandoori mix grill
+          - generic [ref=f2e462]: Palak paneer
+          - generic [ref=f2e466]: Chicken biryani
+          - generic [ref=f2e470]: Garlic naan
+          - generic [ref=f2e474]: Lamb roganjosh
+          - generic [ref=f2e478]: Butter chicken
+          - generic [ref=f2e482]: Seekh kebab
+        - paragraph [ref=f2e486]: Seekh kebab, Butter chicken, Lamb roganjosh, Garlic naan, Chicken biryani, Palak paneer, Tandoori mix grill, Gajar ka halwa, Kadai lamb and Mango kulfi.
+      - region "The menu, with prices" [ref=f2e487]:
+        - generic [ref=f2e488]:
+          - generic "The menu, with prices" [ref=f2e489]:
+            - heading "The menu, with prices" [level=2] [ref=f2e490]:
+              - generic [ref=f2e492]: The
+              - generic [ref=f2e494]: menu,
+              - generic [ref=f2e496]: with
+              - generic [ref=f2e498]: prices
+            - paragraph [ref=f2e499]: 84 dishes, cooked to order. Tell us how hot you like it and the kitchen will season to match. Prices in lei.
+          - generic [ref=f2e500]:
+            - button "Vegetarian only" [ref=f2e501] [cursor=pointer]
+            - button "Pick a dish for me" [ref=f2e505] [cursor=pointer]
+          - generic [ref=f2e514]:
+            - navigation "Menu sections" [ref=f2e515]:
+              - link "Starters 11" [ref=f2e516] [cursor=pointer]:
+                - /url: "#m-starters"
+                - generic [ref=f2e517]: Starters
+                - generic [ref=f2e518]: "11"
+              - link "Salad and yoghurt 3" [ref=f2e519] [cursor=pointer]:
+                - /url: "#m-salad-and-yoghurt"
+                - generic [ref=f2e520]: Salad and yoghurt
+                - generic [ref=f2e521]: "3"
+              - link "Vegetables 6" [ref=f2e522] [cursor=pointer]:
+                - /url: "#m-vegetables"
+                - generic [ref=f2e523]: Vegetables
+                - generic [ref=f2e524]: "6"
+              - link "Vegetarian 11" [ref=f2e525] [cursor=pointer]:
+                - /url: "#m-vegetarian-dishes"
+                - generic [ref=f2e526]: Vegetarian
+                - generic [ref=f2e527]: "11"
+              - link "Chicken 11" [ref=f2e528] [cursor=pointer]:
+                - /url: "#m-chicken-dishes"
+                - generic [ref=f2e529]: Chicken
+                - generic [ref=f2e530]: "11"
+              - link "Lamb 10" [ref=f2e531] [cursor=pointer]:
+                - /url: "#m-lamb-dishes"
+                - generic [ref=f2e532]: Lamb
+                - generic [ref=f2e533]: "10"
+              - link "Fish and prawns 9" [ref=f2e534] [cursor=pointer]:
+                - /url: "#m-fish-and-prawns"
+                - generic [ref=f2e535]: Fish and prawns
+                - generic [ref=f2e536]: "9"
+              - link "Rice and biryani 11" [ref=f2e537] [cursor=pointer]:
+                - /url: "#m-rice"
+                - generic [ref=f2e538]: Rice and biryani
+                - generic [ref=f2e539]: "11"
+              - link "Indian bread 9" [ref=f2e540] [cursor=pointer]:
+                - /url: "#m-indian-bread"
+                - generic [ref=f2e541]: Indian bread
+                - generic [ref=f2e542]: "9"
+              - link "Dessert 3" [ref=f2e543] [cursor=pointer]:
+                - /url: "#m-desserts"
+                - generic [ref=f2e544]: Dessert
+                - generic [ref=f2e545]: "3"
+              - generic [aria-hidden] [ref=f2e546]: Drinks
+              - link "Indian drinks 5" [ref=f2e547] [cursor=pointer]:
+                - /url: "#m-indian-drinks"
+                - generic [ref=f2e548]: Indian drinks
+                - generic [ref=f2e549]: "5"
+              - link "Water and soft drinks 8" [ref=f2e550] [cursor=pointer]:
+                - /url: "#m-mineral-water-and-soft-drinks"
+                - generic [ref=f2e551]: Water and soft drinks
+                - generic [ref=f2e552]: "8"
+              - link "Fruit juices 8" [ref=f2e553] [cursor=pointer]:
+                - /url: "#m-fruit-juices"
+                - generic [ref=f2e554]: Fruit juices
+                - generic [ref=f2e555]: "8"
+              - link "Coffee and tea 7" [ref=f2e556] [cursor=pointer]:
+                - /url: "#m-coffee-and-tea"
+                - generic [ref=f2e557]: Coffee and tea
+                - generic [ref=f2e558]: "7"
+            - region "Starters" [ref=f2e560]:
+              - generic [ref=f2e561]:
+                - heading "Starters" [level=3] [ref=f2e562]
+                - paragraph [ref=f2e563]: From the tandoor and the kadhai, to start the table.
+              - list [ref=f2e564]:
+                - listitem [ref=f2e565]:
+                  - generic [ref=f2e566]:
+                    - generic [ref=f2e567]:
+                      - text: Vegetable samosa
+                      - img "Vegetarian" [ref=f2e568]
+                    - generic [ref=f2e570]: 28 lei
+                    - generic [ref=f2e571]:
+                      - button "Add Vegetable samosa" [ref=f2e572] [cursor=pointer]
+                      - generic:
+                        - button "One less Vegetable samosa"
+                        - status: "0"
+                        - button "One more Vegetable samosa"
+                  - paragraph [ref=f2e576]: Flaky pastry filled with spiced vegetables · 2 pieces
+                - listitem [ref=f2e577]:
+                  - generic [ref=f2e578]:
+                    - generic [ref=f2e579]:
+                      - text: Onion bhaji
+                      - img "Vegetarian" [ref=f2e580]
+                    - generic [ref=f2e582]: 28 lei
+                    - generic [ref=f2e583]:
+                      - button "Add Onion bhaji" [ref=f2e584] [cursor=pointer]
+                      - generic:
+                        - button "One less Onion bhaji"
+                        - status: "0"
+                        - button "One more Onion bhaji"
+                  - paragraph [ref=f2e588]: Onion in spiced gram-flour batter, fried crisp · 150 g
+                - listitem [ref=f2e589]:
+                  - generic [ref=f2e590]:
+                    - generic [ref=f2e591]:
+                      - text: Paneer tikka
+                      - img "Vegetarian" [ref=f2e592]
+                    - generic [ref=f2e594]: 45 lei
+                    - generic [ref=f2e595]:
+                      - button "Add Paneer tikka" [ref=f2e596] [cursor=pointer]
+                      - generic:
+                        - button "One less Paneer tikka"
+                        - status: "0"
+                        - button "One more Paneer tikka"
+                  - paragraph [ref=f2e600]: Cottage cheese with onion, tomato and paprika from the tandoor · 200 g
+                - listitem [ref=f2e601]:
+                  - generic [ref=f2e602]:
+                    - generic [ref=f2e603]: Chicken tikka
+                    - generic [ref=f2e605]: 48 lei
+                    - generic [ref=f2e606]:
+                      - button "Add Chicken tikka" [ref=f2e607] [cursor=pointer]
+                      - generic:
+                        - button "One less Chicken tikka"
+                        - status: "0"
+                        - button "One more Chicken tikka"
+                  - paragraph [ref=f2e611]: Marinated boneless chicken cooked in the tandoor · 200 g
+                - listitem [ref=f2e612]:
+                  - generic [ref=f2e613]:
+                    - generic [ref=f2e614]: Garlic tikka
+                    - generic [ref=f2e616]: 48 lei
+                    - generic [ref=f2e617]:
+                      - button "Add Garlic tikka" [ref=f2e618] [cursor=pointer]
+                      - generic:
+                        - button "One less Garlic tikka"
+                        - status: "0"
+                        - button "One more Garlic tikka"
+                  - paragraph [ref=f2e622]: Chicken in cream, cashew paste and garlic · 200 g
+                - listitem [ref=f2e623]:
+                  - generic [ref=f2e624]:
+                    - generic [ref=f2e625]: Tandoori chicken
+                    - generic [ref=f2e627]: 48 lei
+                    - generic [ref=f2e628]:
+                      - button "Add Tandoori chicken" [ref=f2e629] [cursor=pointer]
+                      - generic:
+                        - button "One less Tandoori chicken"
+                        - status: "0"
+                        - button "One more Tandoori chicken"
+                  - paragraph [ref=f2e633]: Marinated spring chicken grilled in the tandoor · 200 g
+                - listitem [ref=f2e634]:
+                  - generic [ref=f2e635]:
+                    - generic [ref=f2e636]: Malai tikka
+                    - generic [ref=f2e638]: 48 lei
+                    - generic [ref=f2e639]:
+                      - button "Add Malai tikka" [ref=f2e640] [cursor=pointer]
+                      - generic:
+                        - button "One less Malai tikka"
+                        - status: "0"
+                        - button "One more Malai tikka"
+                  - paragraph [ref=f2e644]: Boneless chicken marinated in cream, cooked in the tandoor · 200 g
+                - listitem [ref=f2e645]:
+                  - generic [ref=f2e646]:
+                    - generic [ref=f2e647]:
+                      - text: Tandoori mix grill
+                      - img "House favourite" [ref=f2e648]
+                    - generic [ref=f2e653]: 75 lei
+                    - generic [ref=f2e654]:
+                      - button "Add Tandoori mix grill" [ref=f2e655] [cursor=pointer]
+                      - generic:
+                        - button "One less Tandoori mix grill"
+                        - status: "0"
+                        - button "One more Tandoori mix grill"
+                  - paragraph [ref=f2e659]: A platter of assorted kebabs from the tandoor · 350 g
+                - listitem [ref=f2e660]:
+                  - generic [ref=f2e661]:
+                    - generic [ref=f2e662]:
+                      - text: Seekh kebab
+                      - img "House favourite" [ref=f2e663]
+                    - generic [ref=f2e668]: 48 lei
+                    - generic [ref=f2e669]:
+                      - button "Add Seekh kebab" [ref=f2e670] [cursor=pointer]
+                      - generic:
+                        - button "One less Seekh kebab"
+                        - status: "0"
+                        - button "One more Seekh kebab"
+                  - paragraph [ref=f2e674]: Minced lamb skewers cooked in the tandoor · 150 g
+                - listitem [ref=f2e675]:
+                  - generic [ref=f2e676]:
+                    - generic [ref=f2e677]:
+                      - text: Tandoori aloo
+                      - img "Vegetarian" [ref=f2e678]
+                    - generic [ref=f2e680]: 35 lei
+                    - generic [ref=f2e681]:
+                      - button "Add Tandoori aloo" [ref=f2e682] [cursor=pointer]
+                      - generic:
+                        - button "One less Tandoori aloo"
+                        - status: "0"
+                        - button "One more Tandoori aloo"
+                  - paragraph [ref=f2e686]: Stuffed potatoes marinated in yoghurt and baked in the tandoor · 200 g
+                - listitem [ref=f2e687]:
+                  - generic [ref=f2e688]:
+                    - generic [ref=f2e689]:
+                      - text: Papadoms
+                      - img "Vegetarian" [ref=f2e690]
+                    - generic [ref=f2e692]: 18 lei
+                    - generic [ref=f2e693]:
+                      - button "Add Papadoms" [ref=f2e694] [cursor=pointer]
+                      - generic:
+                        - button "One less Papadoms"
+                        - status: "0"
+                        - button "One more Papadoms"
+                  - paragraph [ref=f2e698]: Crisp lentil wafers · 2 pieces
+          - generic [ref=f2e699]:
+            - generic [ref=f2e700]: House favourite
+            - generic [ref=f2e705]: Vegetarian
+            - generic [ref=f2e707]: "Allergies: ask your server and we’ll walk you through every dish."
+      - region "From the clay tandoor to your table" [ref=f2e708]:
+        - generic [ref=f2e711]:
+          - heading "From the clay tandoor to your table" [level=2] [ref=f2e712]:
+            - generic [ref=f2e714]: From
+            - generic [ref=f2e716]: the
+            - generic [ref=f2e718]: clay
+            - generic [ref=f2e720]: tandoor
+            - generic [ref=f2e722]: to
+            - generic [ref=f2e724]: your
+            - generic [ref=f2e726]: table
+          - list [ref=f2e727]:
+            - listitem [ref=f2e728]:
+              - generic [aria-hidden] [ref=f2e729]: "1"
+              - generic [ref=f2e730]:
+                - heading "Marinated in yoghurt and spice" [level=3] [ref=f2e731]
+                - paragraph [ref=f2e734]: Chicken, lamb and paneer rest in yoghurt, ginger, garlic and ground spice before they meet the fire.
+            - listitem [ref=f2e735]:
+              - generic [aria-hidden] [ref=f2e736]: "2"
+              - generic [ref=f2e737]:
+                - heading "Into the clay tandoor" [level=3] [ref=f2e738]
+                - paragraph [ref=f2e741]: Skewers drop into the heat, and naan is slapped onto the clay walls until it blisters.
+            - listitem [ref=f2e742]:
+              - generic [aria-hidden] [ref=f2e743]: "3"
+              - generic [ref=f2e744]:
+                - heading "Straight to your table" [level=3] [ref=f2e745]
+                - paragraph [ref=f2e748]: Brushed with butter, finished at the pass and carried out still sizzling.
+          - list [ref=f2e749]:
+            - listitem [ref=f2e750]: Pakistani-owned
+            - listitem [ref=f2e751]: Three Indian chefs
+            - listitem [ref=f2e752]: No alcohol served
+            - listitem [ref=f2e753]: Delivery and take-away
+      - region "A look through the windows" [ref=f2e754]:
+        - generic [ref=f2e755]:
+          - generic "A look through the windows" [ref=f2e756]:
+            - heading "A look through the windows" [level=2] [ref=f2e757]:
+              - generic [ref=f2e759]: A
+              - generic [ref=f2e761]: look
+              - generic [ref=f2e763]: through
+              - generic [ref=f2e765]: the
+              - generic [ref=f2e767]: windows
+            - paragraph [ref=f2e768]: Twelve windows onto the kitchen, the dining room and the table. Open any one for a closer look.
+          - generic [ref=f2e769]:
+            - generic [ref=f2e770]:
+              - 'button "Open photo 1: A platter of tandoori chicken on lettuce" [ref=f2e772]':
+                - generic [aria-hidden] [ref=f2e773]: "01"
+              - 'button "Open photo 2: Rice dishes beside a brass jug and a lit candle" [ref=f2e775]':
+                - generic [aria-hidden] [ref=f2e776]: "02"
+              - 'button "Open photo 3: A carved arch opening onto tables laid with orange cloths" [ref=f2e778]':
+                - generic [aria-hidden] [ref=f2e779]: "03"
+              - 'button "Open photo 4: Samosas and salad by candlelight, a garden fountain behind" [ref=f2e781]':
+                - generic [aria-hidden] [ref=f2e782]: "04"
+            - generic [ref=f2e783]:
+              - 'button "Open photo 5: Tandoori chicken and two rice dishes by lantern light" [ref=f2e785]':
+                - generic [aria-hidden] [ref=f2e786]: "05"
+              - 'button "Open photo 6: The dark wood bar counter under a warm pendant lamp" [ref=f2e788]':
+                - generic [aria-hidden] [ref=f2e789]: "06"
+              - 'button "Open photo 7: Vegetable pulao with peas, carrot and fresh mint" [ref=f2e791]':
+                - generic [aria-hidden] [ref=f2e792]: "07"
+              - 'button "Open photo 8: A carved wooden screen beside a table against floral wallpaper" [ref=f2e794]':
+                - generic [aria-hidden] [ref=f2e795]: "08"
+            - generic [ref=f2e796]:
+              - 'button "Open photo 9: Tables laid for dinner along a gold floral wall" [ref=f2e798]':
+                - generic [aria-hidden] [ref=f2e799]: "09"
+              - 'button "Open photo 10: A platter of onion bhaji on lettuce" [ref=f2e801]':
+                - generic [aria-hidden] [ref=f2e802]: "10"
+              - 'button "Open photo 11: A bright dining room with tall windows and coral tablecloths" [ref=f2e804]':
+                - generic [aria-hidden] [ref=f2e805]: "11"
+              - 'button "Open photo 12: A table for two beside a tall brass vase" [ref=f2e807]':
+                - generic [aria-hidden] [ref=f2e808]: "12"
+        - generic [aria-hidden]:
+          - generic: Open
+      - region "Find us" [ref=f2e809]:
+        - generic [ref=f2e810]:
+          - generic [ref=f2e811]:
+            - heading "Find us" [level=2] [ref=f2e812]:
+              - generic [ref=f2e814]: Find
+              - generic [ref=f2e816]: us
+            - paragraph [ref=f2e817]:
+              - link "Strada Episcopul Radu 3" [ref=f2e818] [cursor=pointer]:
+                - /url: https://www.google.com/maps/search/?api=1&query=Haveli%2C%20Strada%20Episcopul%20Radu%203%2C%20Bucure%C8%99ti
+            - paragraph [ref=f2e819]: Mihai Eminescu area, Sector 2, Bucharest
+            - generic [ref=f2e820]:
+              - generic [ref=f2e821]:
+                - generic [ref=f2e822]: Open now, until 23:00
+                - generic [ref=f2e825]:
+                  - term [ref=f2e826]: Monday to Sunday
+                  - definition [ref=f2e827]: 12:00 to 23:00
+              - generic [ref=f2e828]:
+                - heading "Call or order" [level=3] [ref=f2e829]
+                - paragraph [ref=f2e830]:
+                  - link "021 211 03 90" [ref=f2e831] [cursor=pointer]:
+                    - /url: tel:+40212110390
+                - paragraph [ref=f2e832]:
+                  - link "0721 721 640" [ref=f2e833] [cursor=pointer]:
+                    - /url: tel:+40721721640
+                - paragraph [ref=f2e834]: Delivery and take-away, every day.
+            - link "Get directions" [ref=f2e836] [cursor=pointer]:
+              - /url: https://www.google.com/maps/dir/?api=1&destination=44.4450201,26.1177603
+              - generic [ref=f2e837]:
+                - generic [aria-hidden] [ref=f2e838]:
+                  - generic [ref=f2e839]:
+                    - generic [ref=f2e840]: G
+                    - generic [ref=f2e841]: e
+                    - generic [ref=f2e842]: t
+                    - generic [ref=f2e844]: d
+                    - generic [ref=f2e845]: i
+                    - generic [ref=f2e846]: r
+                    - generic [ref=f2e847]: e
+                    - generic [ref=f2e848]: c
+                    - generic [ref=f2e849]: t
+                    - generic [ref=f2e850]: i
+                    - generic [ref=f2e851]: o
+                    - generic [ref=f2e852]: "n"
+                    - generic [ref=f2e853]: s
+                  - generic [ref=f2e854]:
+                    - generic [ref=f2e855]: G
+                    - generic [ref=f2e856]: e
+                    - generic [ref=f2e857]: t
+                    - generic [ref=f2e859]: d
+                    - generic [ref=f2e860]: i
+                    - generic [ref=f2e861]: r
+                    - generic [ref=f2e862]: e
+                    - generic [ref=f2e863]: c
+                    - generic [ref=f2e864]: t
+                    - generic [ref=f2e865]: i
+                    - generic [ref=f2e866]: o
+                    - generic [ref=f2e867]: "n"
+                    - generic [ref=f2e868]: s
+                - generic [ref=f2e869]: Get directions
+          - generic [ref=f2e878]:
+            - region "Map of the streets around Haveli. Drag to move; use the buttons to zoom." [ref=f2e879]
+            - generic [ref=f2e880]:
+              - button "Zoom in" [ref=f2e881] [cursor=pointer]
+              - button "Zoom out" [ref=f2e885] [cursor=pointer]
+              - button "Back to Haveli" [ref=f2e888] [cursor=pointer]
+            - generic:
+              - generic:
+                - paragraph: Haveli
+                - paragraph: Strada Episcopul Radu 3, Sector 2
+                - link "Open in OpenStreetMap":
+                  - /url: https://www.openstreetmap.org/node/2994961690#map=18/44.4450201/26.1177603
+      - region "Haveli, at your door" [ref=f2e894]:
+        - generic [ref=f2e895]:
+          - generic [ref=f2e896]:
+            - paragraph [ref=f2e897]: Delivery
+            - heading "Haveli, at your door" [level=2] [ref=f2e898]:
+              - generic [ref=f2e900]: Haveli,
+              - generic [ref=f2e902]: at
+              - generic [ref=f2e904]: your
+              - generic [ref=f2e906]: door
+            - paragraph [ref=f2e907]: Free delivery in Bucharest across the shaded zone. The delivery cost depends on your order and your area, and we tell you when we call to confirm.
+            - generic [ref=f2e908]:
+              - generic [ref=f2e909]:
+                - term [ref=f2e910]: Minimum order
+                - definition [ref=f2e911]: 70lei
+              - generic [ref=f2e912]:
+                - term [ref=f2e913]: Tuesday to Sunday
+                - definition [ref=f2e914]: 12–22h
+              - generic [ref=f2e915]:
+                - term [ref=f2e916]: Inside the zone
+                - definition [ref=f2e917]: Free
+            - paragraph [ref=f2e918]: We deliver to
+            - list "We deliver to" [ref=f2e919]:
+              - listitem [ref=f2e920]:
+                - button "Victoriei" [ref=f2e921] [cursor=pointer]
+              - listitem [ref=f2e922]:
+                - button "Ștefan cel Mare" [ref=f2e923] [cursor=pointer]
+              - listitem [ref=f2e924]:
+                - button "Colentina" [ref=f2e925] [cursor=pointer]
+              - listitem [ref=f2e926]:
+                - button "Obor" [ref=f2e927] [cursor=pointer]
+              - listitem [ref=f2e928]:
+                - button "Moșilor" [ref=f2e929] [cursor=pointer]
+              - listitem [ref=f2e930]:
+                - button "Iancului" [ref=f2e931] [cursor=pointer]
+              - listitem [ref=f2e932]:
+                - button "Piața Muncii" [ref=f2e933] [cursor=pointer]
+              - listitem [ref=f2e934]:
+                - button "Piața Alba Iulia" [ref=f2e935] [cursor=pointer]
+              - listitem [ref=f2e936]:
+                - button "Mihai Bravu" [ref=f2e937] [cursor=pointer]
+              - listitem [ref=f2e938]:
+                - button "Unirii" [ref=f2e939] [cursor=pointer]
+            - generic [ref=f2e940]:
+              - link "Order online" [ref=f2e941] [cursor=pointer]:
+                - /url: "#menu"
+                - generic [ref=f2e942]:
+                  - generic [aria-hidden] [ref=f2e943]:
+                    - generic [ref=f2e944]:
+                      - generic [ref=f2e945]: O
+                      - generic [ref=f2e946]: r
+                      - generic [ref=f2e947]: d
+                      - generic [ref=f2e948]: e
+                      - generic [ref=f2e949]: r
+                      - generic [ref=f2e951]: o
+                      - generic [ref=f2e952]: "n"
+                      - generic [ref=f2e953]: l
+                      - generic [ref=f2e954]: i
+                      - generic [ref=f2e955]: "n"
+                      - generic [ref=f2e956]: e
+                    - generic [ref=f2e957]:
+                      - generic [ref=f2e958]: O
+                      - generic [ref=f2e959]: r
+                      - generic [ref=f2e960]: d
+                      - generic [ref=f2e961]: e
+                      - generic [ref=f2e962]: r
+                      - generic [ref=f2e964]: o
+                      - generic [ref=f2e965]: "n"
+                      - generic [ref=f2e966]: l
+                      - generic [ref=f2e967]: i
+                      - generic [ref=f2e968]: "n"
+                      - generic [ref=f2e969]: e
+                  - generic [ref=f2e970]: Order online
+              - link "Or call 021 211 03 90" [ref=f2e994] [cursor=pointer]:
+                - /url: tel:+40212110390
+          - generic [ref=f2e998]:
+            - img "Map of the free delivery zone in central and eastern Bucharest, from Victoriei and Unirii in the west to Colentina and Iancului in the east, with Haveli on Strada Episcopul Radu in the middle." [ref=f2e999]:
+              - paragraph [aria-hidden] [ref=f2e1001]: Free delivery zone
+              - img [aria-hidden] [ref=f2e1003]:
+                - generic [ref=f2e1005]: "N"
+            - link "Open the area in OpenStreetMap" [ref=f2e1006] [cursor=pointer]:
+              - /url: https://www.openstreetmap.org/#map=14/44.4400/26.1150
+      - region "Your table at Haveli" [ref=f2e1010]:
+        - generic [ref=f2e1013]:
+          - heading "Your table at Haveli" [level=2] [ref=f2e1014]:
+            - generic [ref=f2e1016]: Your
+            - generic [ref=f2e1018]: table
+            - generic [ref=f2e1020]: at
+            - generic [ref=f2e1022]: Haveli
+          - paragraph [ref=f2e1023]: Reserve online through ialoc in a few taps, or call us and we’ll keep a table warm.
+          - generic [ref=f2e1024]:
+            - link "Reserve on ialoc" [ref=f2e1025] [cursor=pointer]:
+              - /url: https://www.ialoc.ro/
+              - generic [ref=f2e1026]:
+                - generic [aria-hidden] [ref=f2e1027]:
+                  - generic [ref=f2e1028]:
+                    - generic [ref=f2e1029]: R
+                    - generic [ref=f2e1030]: e
+                    - generic [ref=f2e1031]: s
+                    - generic [ref=f2e1032]: e
+                    - generic [ref=f2e1033]: r
+                    - generic [ref=f2e1034]: v
+                    - generic [ref=f2e1035]: e
+                    - generic [ref=f2e1037]: o
+                    - generic [ref=f2e1038]: "n"
+                    - generic [ref=f2e1040]: i
+                    - generic [ref=f2e1041]: a
+                    - generic [ref=f2e1042]: l
+                    - generic [ref=f2e1043]: o
+                    - generic [ref=f2e1044]: c
+                  - generic [ref=f2e1045]:
+                    - generic [ref=f2e1046]: R
+                    - generic [ref=f2e1047]: e
+                    - generic [ref=f2e1048]: s
+                    - generic [ref=f2e1049]: e
+                    - generic [ref=f2e1050]: r
+                    - generic [ref=f2e1051]: v
+                    - generic [ref=f2e1052]: e
+                    - generic [ref=f2e1054]: o
+                    - generic [ref=f2e1055]: "n"
+                    - generic [ref=f2e1057]: i
+                    - generic [ref=f2e1058]: a
+                    - generic [ref=f2e1059]: l
+                    - generic [ref=f2e1060]: o
+                    - generic [ref=f2e1061]: c
+                - generic [ref=f2e1062]: Reserve on ialoc
+            - link "021 211 03 90" [ref=f2e1070] [cursor=pointer]:
+              - /url: tel:+40212110390
+  - contentinfo [ref=f2e1073]:
+    - generic [ref=f2e1074]:
+      - generic [ref=f2e1075]:
+        - img "Haveli" [ref=f2e1078]
+        - generic [ref=f2e1079]:
+          - heading "Visit" [level=2] [ref=f2e1080]
+          - list [ref=f2e1081]:
+            - listitem [ref=f2e1082]: Strada Episcopul Radu 3, Bucharest
+            - listitem [ref=f2e1083]: Open daily, 12:00 to 23:00
+        - navigation "On this page" [ref=f2e1084]:
+          - heading "On this page" [level=2] [ref=f2e1085]
+          - list [ref=f2e1086]:
+            - listitem [ref=f2e1087]:
+              - link "Menu" [ref=f2e1088] [cursor=pointer]:
+                - /url: "#menu"
+            - listitem [ref=f2e1089]:
+              - link "Kitchen" [ref=f2e1090] [cursor=pointer]:
+                - /url: "#kitchen"
+            - listitem [ref=f2e1091]:
+              - link "Gallery" [ref=f2e1092] [cursor=pointer]:
+                - /url: "#gallery"
+            - listitem [ref=f2e1093]:
+              - link "Find us" [ref=f2e1094] [cursor=pointer]:
+                - /url: "#find-us"
+            - listitem [ref=f2e1095]:
+              - link "Delivery" [ref=f2e1096] [cursor=pointer]:
+                - /url: "#delivery"
+        - generic [ref=f2e1097]:
+          - heading "Get in touch" [level=2] [ref=f2e1098]
+          - list [ref=f2e1099]:
+            - listitem [ref=f2e1100]:
+              - link "Book a table" [ref=f2e1101] [cursor=pointer]:
+                - /url: "#book"
+            - listitem [ref=f2e1102]:
+              - link "021 211 03 90" [ref=f2e1103] [cursor=pointer]:
+                - /url: tel:+40212110390
+            - listitem [ref=f2e1104]:
+              - link "0721 721 640" [ref=f2e1105] [cursor=pointer]:
+                - /url: tel:+40721721640
+      - generic [ref=f2e1106]:
+        - paragraph [ref=f2e1107]: © 2026 Haveli Indian Restaurant
+        - paragraph [ref=f2e1108]: Strada Episcopul Radu 3 · Bucharest
+  - button [aria-hidden]:
+    - generic:
+      - generic: "0"
+      - text: items
+      - generic: 0 lei
