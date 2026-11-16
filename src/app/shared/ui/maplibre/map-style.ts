@@ -73,7 +73,15 @@ const PALETTES: Record<MapTheme, Palette> = {
 };
 
 /** [layer id, paint property, palette key]. Layers missing from the style are skipped. */
-const PAINT: readonly [string, string, keyof Palette][] = [
+type ColorPaintProperty =
+  | 'background-color'
+  | 'fill-color'
+  | 'fill-outline-color'
+  | 'line-color'
+  | 'text-color'
+  | 'text-halo-color';
+
+const PAINT: readonly [string, ColorPaintProperty, keyof Palette][] = [
   ['background', 'background-color', 'ground'],
   ['landuse_residential', 'fill-color', 'residential'],
   ['park', 'fill-color', 'park'],

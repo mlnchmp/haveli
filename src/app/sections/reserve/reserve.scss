@@ -1,0 +1,259 @@
+@use 'breakpoints' as bp;
+
+:host {
+  position: relative;
+  display: block;
+  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+  background: var(--night);
+  color: var(--yogurt);
+}
+
+// ---------- Card ----------
+.card {
+  --seal: clamp(200px, 21vw, 280px);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-88) 72px;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--crimson);
+
+  // Brass line inset 14px.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    z-index: 0;
+    border: 1px solid rgb(190 156 99 / 0.55);
+    pointer-events: none;
+  }
+}
+
+// Warm lattice, exported per breakpoint. Kept at its own proportions and pinned to
+// the right; its left side fades to nothing, so wider cards simply show more crimson.
+.jaali {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('/assets/images/reserve/jaali-desktop.svg') right top / auto 100% no-repeat;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  top: calc(50% + 91.82px);
+  right: -240px;
+  z-index: 0;
+  width: 840px;
+  height: 740px;
+  max-width: none;
+  translate: 0 -50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+// ---------- Copy ----------
+.copy {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 640px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-20);
+}
+
+.title {
+  font-size: clamp(56px, 3vw + 34px, 78px);
+  line-height: 1;
+  letter-spacing: -0.008em;
+  text-wrap: wrap;
+}
+
+.lead {
+  font-size: 19px;
+  line-height: 1.55;
+  color: rgb(245 239 230 / 0.86);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16) var(--space-28);
+  padding-top: var(--space-16);
+  font-size: 17px;
+  line-height: 1;
+}
+
+// ---------- Seal ----------
+// The box is the rotated seal's footprint (cos 10° + sin 10° ≈ 1.1585).
+.card .seal {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--seal) * 1.1585);
+  height: calc(var(--seal) * 1.1585);
+  margin-left: auto;
+  margin-right: auto;
+  // The plain appReveal fade is replaced by the stamp below.
+  opacity: 1;
+  transform: none;
+  transition: none;
+
+  app-logo {
+    --logo-size: var(--seal);
+
+    rotate: 10deg;
+    filter: drop-shadow(var(--shadow-seal));
+    opacity: 0;
+  }
+
+  // Gold dust ring, thrown out on impact.
+  &::after {
+    content: '';
+    position: absolute;
+    width: var(--seal);
+    height: var(--seal);
+    border: 2px dotted var(--gold-hi);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &.is-in {
+    app-logo {
+      animation: stamp 640ms cubic-bezier(0.55, 0, 0.75, 0.2) both;
+    }
+
+    &::after {
+      animation: dust 900ms var(--ease-out) 380ms both;
+    }
+  }
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    scale: 1.9;
+    rotate: 2deg;
+  }
+  30% {
+    opacity: 1;
+  }
+  60% {
+    scale: 0.94;
+    rotate: 10deg;
+    animation-timing-function: var(--ease-out);
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 10deg;
+  }
+}
+
+@keyframes dust {
+  0% {
+    opacity: 0.9;
+    scale: 0.9;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.45;
+  }
+}
+
+// ---------- Tablet: the seal on top, then the copy ----------
+@include bp.tablet {
+  .card {
+    --seal: 150px;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-28);
+    padding: var(--space-56) var(--space-48);
+  }
+
+  .jaali {
+    background-image: url('/assets/images/reserve/jaali-tablet.svg');
+  }
+
+  .glow {
+    top: calc(50% + 53.34px);
+    right: -461.6px;
+  }
+
+  .card .seal {
+    order: -1;
+    margin: 0;
+  }
+
+  .copy {
+    flex: none;
+    width: 100%;
+  }
+
+  .title {
+    font-size: 42px;
+  }
+
+  .lead {
+    color: var(--yogurt);
+  }
+}
+
+// ---------- Phone: stacked actions, full-width button ----------
+@include bp.phone {
+  .card {
+    --seal: 120px;
+
+    gap: var(--space-24);
+    padding: var(--space-48) var(--space-24);
+  }
+
+  .jaali {
+    background-image: url('/assets/images/reserve/jaali-phone.svg');
+  }
+
+  .glow {
+    top: calc(50% + 41.79px);
+    right: -595px;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-self: stretch;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .cta {
+    width: 100%;
+  }
+}
+
+@include bp.reduced-motion {
+  .card .seal {
+    app-logo {
+      opacity: 1;
+    }
+
+    &.is-in {
+      app-logo,
+      &::after {
+        animation: none;
+      }
+    }
+  }
+}

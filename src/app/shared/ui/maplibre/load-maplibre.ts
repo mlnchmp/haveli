@@ -14,8 +14,12 @@ let pending: Promise<MapLibreLib> | null = null;
  */
 export function loadMapLibre(doc: Document): Promise<MapLibreLib> {
   pending ??= Promise.all([import('maplibre-gl'), loadStylesheet(doc, 'maplibre-gl.css')]).then(
-    // UMD bundle: the API sits on `default` once bundled.
-    ([mod]) => (mod.default ?? mod) as MapLibreLib,
+    ([mod]) => {
+      // v6 resolves its worker next to its own module, which the dev server's
+      // pre-bundled copy breaks. The worker is copied to the app root (see angular.json).
+      mod.setWorkerUrl(new URL('maplibre-gl-worker.mjs', doc.baseURI).href);
+      return mod;
+    },
   );
   pending.catch(() => (pending = null));
   return pending;

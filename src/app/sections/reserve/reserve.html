@@ -1,0 +1,31 @@
+<div class="wrap">
+  <div class="card">
+    <div class="jaali" aria-hidden="true"></div>
+    <img class="glow" src="assets/images/reserve/glow.svg" alt="" width="840" height="740" />
+
+    <div class="copy">
+      <h2 app-split-title id="reserve-title" class="title" text="Your table at Haveli"></h2>
+      <p class="lead" appReveal>
+        Reserve online through ialoc in a few taps, or call us and we’ll keep a table warm.
+      </p>
+
+      <div class="actions" appReveal style="--d: 120ms">
+        <a
+          app-button
+          class="cta"
+          variant="cream"
+          label="Reserve on ialoc"
+          [magnetic]="true"
+          [href]="ialocUrl"
+          target="_blank"
+          rel="noopener"
+        ></a>
+        <a app-link tone="cream" [arrow]="false" href="tel:+40212110390">021 211 03 90</a>
+      </div>
+    </div>
+
+    <div class="seal" appReveal>
+      <app-logo variant="yogurt" />
+    </div>
+  </div>
+</div>

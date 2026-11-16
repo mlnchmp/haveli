@@ -6,11 +6,12 @@ import { Gallery } from '../../sections/gallery/gallery';
 import { Hero } from '../../sections/hero/hero';
 import { Kitchen } from '../../sections/kitchen/kitchen';
 import { Menu } from '../../sections/menu/menu';
+import { Reserve } from '../../sections/reserve/reserve';
 
 /** The one-page site, section by section. */
 @Component({
   selector: 'app-home',
-  imports: [Hero, Bands, Menu, Kitchen, Gallery, FindUs, Delivery],
+  imports: [Hero, Bands, Menu, Kitchen, Gallery, FindUs, Delivery, Reserve],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -25,6 +26,7 @@ import { Menu } from '../../sections/menu/menu';
     <section app-gallery></section>
     <section app-find-us></section>
     <section app-delivery></section>
+    <section app-reserve></section>
   `,
 })
 export class Home {}
