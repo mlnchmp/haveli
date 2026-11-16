@@ -1,9 +1,11 @@
-import { MenuCategory, MenuItem } from './menu.model';
+import { MenuCategory, MenuItem, Translation } from './menu.model';
 
 const MENU_REQUIRED = ['category', 'item', 'price_ron'] as const;
 const MENU_OPTIONAL = [
   'name',
   'description',
+  'name_ro',
+  'description_ro',
   'pieces',
   'weight_g',
   'volume_ml',
@@ -14,7 +16,22 @@ const MENU_OPTIONAL = [
 type MenuColumn = (typeof MENU_REQUIRED)[number] | (typeof MENU_OPTIONAL)[number];
 
 const CATEGORY_REQUIRED = ['id', 'name'] as const;
-type CategoryColumn = (typeof CATEGORY_REQUIRED)[number] | 'description' | 'kind';
+type CategoryColumn =
+  | (typeof CATEGORY_REQUIRED)[number]
+  | 'description'
+  | 'name_ro'
+  | 'description_ro'
+  | 'kind';
+
+/**
+ * The Romanian text from the `name_ro` / `description_ro` columns, or undefined when
+ * the row has none (the English text is used then).
+ */
+function romanian(get: (column: 'name_ro' | 'description_ro') => string): Translation | undefined {
+  const name = get('name_ro');
+  const description = get('description_ro');
+  return name || description ? { name, description } : undefined;
+}
 
 /** `chicken-tikka` → `Chicken tikka`. */
 export function nameFromSlug(slug: string): string {
@@ -47,6 +64,7 @@ export function parseMenuCsv(csv: string): MenuItem[] {
       category,
       name: get('name') || nameFromSlug(id),
       description: get('description'),
+      ro: romanian(get),
       priceRon,
       pieces: toNumber(get('pieces'), 'pieces', 'menu.csv', line),
       weightG: toNumber(get('weight_g'), 'weight_g', 'menu.csv', line),
@@ -58,7 +76,7 @@ export function parseMenuCsv(csv: string): MenuItem[] {
   });
 }
 
-/** Parses categories.csv (`id,name,description,kind`). Kind defaults to food. */
+/** Parses categories.csv (`id,name,description,name_ro,description_ro,kind`). Kind defaults to food. */
 export function parseCategoriesCsv(csv: string): MenuCategory[] {
   return parseTable<CategoryColumn, MenuCategory>(csv, 'categories.csv', CATEGORY_REQUIRED, (get, line) => {
     const id = get('id');
@@ -69,6 +87,7 @@ export function parseCategoriesCsv(csv: string): MenuCategory[] {
       id,
       name: get('name') || nameFromSlug(id),
       description: get('description'),
+      ro: romanian(get),
       kind: get('kind').toLowerCase() === 'drinks' ? 'drinks' : 'food',
     };
   });

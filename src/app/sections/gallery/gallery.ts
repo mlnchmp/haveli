@@ -2,6 +2,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   DOCUMENT,
   effect,
@@ -11,6 +12,7 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
+import type { Messages } from '../../core/i18n/en';
 import { matches, REDUCED_MOTION } from '../../core/media';
 import { ScrollService } from '../../core/scroll.service';
 import { GalleryWindow, WindowSize } from '../../shared/ui/gallery-window/gallery-window';
@@ -18,41 +20,37 @@ import { Lightbox } from '../../shared/ui/lightbox/lightbox';
 import { OpenCursor } from '../../shared/ui/open-cursor/open-cursor';
 import { Photo } from '../../shared/ui/photo';
 import { SectionHead } from '../../shared/ui/section-head/section-head';
+import { I18n } from '../../core/i18n/i18n.service';
 
-const photo = (file: string, alt: string, px: number): Photo => ({
-  src: `/assets/images/gallery/${file}.jpg`,
-  alt,
-  width: px,
-  height: px,
-});
+type PhotoFile = keyof Messages['gallery']['photos'];
 
-/** Columns of the wall, top to bottom. Speed sets the column's parallax direction. */
-const WALL: readonly { speed: number; items: readonly [Photo, WindowSize][] }[] = [
+/** Columns of the wall, top to bottom: [file, size in px, window]. Speed sets the parallax direction. */
+const WALL: readonly { speed: number; items: readonly [PhotoFile, number, WindowSize][] }[] = [
   {
     speed: 0,
     items: [
-      [photo('tandoori-chicken-platter', 'A platter of tandoori chicken on lettuce', 364), 'full'],
-      [photo('candlelit-table', 'Rice dishes beside a brass jug and a lit candle', 260), 'in-r'],
-      [photo('dining-room-arch', 'A carved arch opening onto tables laid with orange cloths', 364), 'full'],
-      [photo('samosas-by-candlelight', 'Samosas and salad by candlelight, a garden fountain behind', 260), 'in-l'],
+      ['tandoori-chicken-platter', 364, 'full'],
+      ['candlelit-table', 260, 'in-r'],
+      ['dining-room-arch', 364, 'full'],
+      ['samosas-by-candlelight', 260, 'in-l'],
     ],
   },
   {
     speed: -1,
     items: [
-      [photo('rice-and-tandoori-spread', 'Tandoori chicken and two rice dishes by lantern light', 260), 'in-l'],
-      [photo('bar-counter', 'The dark wood bar counter under a warm pendant lamp', 364), 'full'],
-      [photo('vegetable-pulao', 'Vegetable pulao with peas, carrot and fresh mint', 260), 'in-r'],
-      [photo('carved-wooden-screen', 'A carved wooden screen beside a table against floral wallpaper', 364), 'full'],
+      ['rice-and-tandoori-spread', 260, 'in-l'],
+      ['bar-counter', 364, 'full'],
+      ['vegetable-pulao', 260, 'in-r'],
+      ['carved-wooden-screen', 364, 'full'],
     ],
   },
   {
     speed: 1,
     items: [
-      [photo('dining-room-floral-wall', 'Tables laid for dinner along a gold floral wall', 364), 'full'],
-      [photo('onion-bhaji-platter', 'A platter of onion bhaji on lettuce', 260), 'in-r'],
-      [photo('dining-room-garden-windows', 'A bright dining room with tall windows and coral tablecloths', 364), 'full'],
-      [photo('table-with-brass-vase', 'A table for two beside a tall brass vase', 260), 'in-l'],
+      ['dining-room-floral-wall', 364, 'full'],
+      ['onion-bhaji-platter', 260, 'in-r'],
+      ['dining-room-garden-windows', 364, 'full'],
+      ['table-with-brass-vase', 260, 'in-l'],
     ],
   },
 ];
@@ -81,14 +79,28 @@ const STAGGER = 110;
   },
 })
 export class Gallery {
-  protected readonly columns = (() => {
+  protected readonly t = inject(I18n).t;
+  /** The wall, with each photo described in the current language. */
+  protected readonly columns = computed(() => {
+    const alts = this.t().gallery.photos;
     let index = 0;
     return WALL.map((col) => ({
       speed: col.speed,
-      items: col.items.map(([photo, size]) => ({ photo, size, index: index++ })),
+      items: col.items.map(([file, px, size]) => ({
+        photo: {
+          src: `/assets/images/gallery/${file}.jpg`,
+          alt: alts[file],
+          width: px,
+          height: px,
+        } satisfies Photo,
+        size,
+        index: index++,
+      })),
     }));
-  })();
-  protected readonly photos = this.columns.flatMap((col) => col.items.map((item) => item.photo));
+  });
+  protected readonly photos = computed(() =>
+    this.columns().flatMap((col) => col.items.map((item) => item.photo)),
+  );
   /** True once windows wait to be revealed (not under reduced motion). */
   protected readonly armed = signal(false);
   /** Windows are in template order, which is photo order. */
@@ -142,7 +154,7 @@ export class Gallery {
       const vh = this.win.innerHeight;
       const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))) - 0.5;
       this.cols().forEach((col, i) => {
-        const speed = this.columns[i].speed;
+        const speed = WALL[i].speed;
         col.nativeElement.style.transform = desktop
           ? `translate3d(0, ${(p * -DRIFT * speed).toFixed(1)}px, 0)`
           : '';

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { lei, OrderMode } from '../../order/order.model';
+import { I18n } from '../../core/i18n/i18n.service';
 
 /**
  * The dark receipt at the foot of the drawer: subtotal, delivery or collection,
@@ -11,20 +12,21 @@ import { lei, OrderMode } from '../../order/order.model';
   styleUrl: './order-receipt.scss',
   template: `
     <div>
-      <dt>Subtotal</dt>
+      <dt>{{ t().basket.subtotal }}</dt>
       <dd>{{ amount() }}</dd>
     </div>
     <div>
-      <dt>{{ mode() === 'delivery' ? 'Delivery' : 'Collection' }}</dt>
-      <dd>{{ mode() === 'delivery' ? 'free in zone' : 'free' }}</dd>
+      <dt>{{ mode() === 'delivery' ? t().basket.delivery : t().basket.collection }}</dt>
+      <dd>{{ mode() === 'delivery' ? t().basket.freeInZone : t().basket.freeLower }}</dd>
     </div>
     <div class="total">
-      <dt>To pay</dt>
+      <dt>{{ t().basket.toPay }}</dt>
       <dd>{{ amount() }}</dd>
     </div>
   `,
 })
 export class OrderReceipt {
+  protected readonly t = inject(I18n).t;
   /** Subtotal in lei. */
   readonly total = input.required<number>();
   readonly mode = input.required<OrderMode>();

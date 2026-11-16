@@ -15,33 +15,7 @@ import { Jaali } from '../../shared/ui/jaali/jaali';
 import { SplitTitle } from '../../shared/ui/split-title/split-title';
 import { StoryStep } from '../../shared/ui/story-step/story-step';
 import { Tandoor } from '../../shared/ui/tandoor/tandoor';
-
-interface Step {
-  title: string;
-  text: string;
-}
-
-const STEPS: readonly Step[] = [
-  {
-    title: 'Marinated in yoghurt and spice',
-    text: 'Chicken, lamb and paneer rest in yoghurt, ginger, garlic and ground spice before they meet the fire.',
-  },
-  {
-    title: 'Into the clay tandoor',
-    text: 'Skewers drop into the heat, and naan is slapped onto the clay walls until it blisters.',
-  },
-  {
-    title: 'Straight to your table',
-    text: 'Brushed with butter, finished at the pass and carried out still sizzling.',
-  },
-];
-
-const FACTS: readonly string[] = [
-  'Pakistani-owned',
-  'Three Indian chefs',
-  'No alcohol served',
-  'Delivery and take-away',
-];
+import { I18n } from '../../core/i18n/i18n.service';
 
 /**
  * The kitchen story. The section is three screens tall and its content sticks to
@@ -63,8 +37,7 @@ const FACTS: readonly string[] = [
   },
 })
 export class Kitchen {
-  protected readonly steps = STEPS;
-  protected readonly facts = FACTS;
+  protected readonly t = inject(I18n).t;
   /** Index of the lit step, or null when every step is shown (reduced motion). */
   protected readonly active = signal<number | null>(null);
 

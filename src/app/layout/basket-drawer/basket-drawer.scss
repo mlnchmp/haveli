@@ -262,6 +262,29 @@
   padding-top: var(--space-16);
 }
 
+// Under the email field: where the confirmation goes.
+.hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+// Honeypot: off-screen for people, still in the form for bots.
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+// Shows only if Cloudflare needs the guest to tick a box.
+.turnstile:not(:empty) {
+  margin-top: var(--space-4);
+}
+
 .error {
   min-height: 1px;
   color: var(--crimson);
@@ -290,6 +313,11 @@
 
 .done__text {
   color: var(--ink-2);
+}
+
+.done__email {
+  margin-top: var(--space-8);
+  font-size: 15px;
 }
 
 .done__list {
@@ -334,6 +362,24 @@
 
 .cta {
   width: 100%;
+}
+
+// "What's a tiffin?" under the action.
+.tiffin-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px var(--space-8);
+  margin-top: var(--space-14);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  color: rgb(245 239 230 / 0.58);
+
+  a {
+    color: var(--gold-hi);
+  }
 }
 
 :host([data-empty='true']) .foot,

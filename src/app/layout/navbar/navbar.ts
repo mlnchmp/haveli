@@ -19,6 +19,7 @@ import { MenuButton } from '../../shared/ui/menu-button/menu-button';
 import { NavLink } from '../../shared/ui/nav-link/nav-link';
 import { NavSheet } from '../nav-sheet/nav-sheet';
 import { BOOK_ITEM, NAV_ITEMS } from './nav-items';
+import { I18n } from '../../core/i18n/i18n.service';
 
 /** Above this width the inline links show and the phone sheet is not used. */
 const DESKTOP_MIN = 1024;
@@ -41,6 +42,7 @@ const DESKTOP_MIN = 1024;
   },
 })
 export class Navbar {
+  protected readonly t = inject(I18n).t;
   /** Items in the basket, shown on the basket button. */
   readonly basketCount = input(0);
   /** The basket button was pressed. */

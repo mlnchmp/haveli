@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Button } from '../../shared/ui/button/button';
 import { Link } from '../../shared/ui/link/link';
 import { LngLat, LocationMap } from '../../shared/ui/location-map/location-map';
 import { OpenStatus } from '../../shared/ui/open-status/open-status';
 import { Reveal } from '../../shared/ui/reveal/reveal.directive';
 import { SplitTitle } from '../../shared/ui/split-title/split-title';
+import { I18n } from '../../core/i18n/i18n.service';
 
 /** Haveli on OpenStreetMap (node 2994961690): Strada Episcopul Radu 3, Sector 2. */
 const HAVELI: LngLat = [26.1177603, 44.4450201];
@@ -46,6 +47,7 @@ const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${LAT
   },
 })
 export class FindUs {
+  protected readonly t = inject(I18n).t;
   protected readonly at = HAVELI;
   protected readonly street = EPISCOPUL_RADU;
   protected readonly osmUrl = OSM_URL;

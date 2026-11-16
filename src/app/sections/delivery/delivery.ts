@@ -9,6 +9,7 @@ import { LngLat } from '../../shared/ui/maplibre/load-maplibre';
 import { Reveal } from '../../shared/ui/reveal/reveal.directive';
 import { SplitTitle } from '../../shared/ui/split-title/split-title';
 import { ZoneArea, ZoneMap } from '../../shared/ui/zone-map/zone-map';
+import { I18n } from '../../core/i18n/i18n.service';
 
 /** The kitchen: Strada Episcopul Radu 3 (OpenStreetMap node 2994961690). */
 const HAVELI: LngLat = [26.1177603, 44.4450201];
@@ -74,6 +75,7 @@ const AREA_URL = 'https://www.openstreetmap.org/#map=14/44.4400/26.1150';
   },
 })
 export class Delivery {
+  protected readonly t = inject(I18n).t;
   protected readonly minimum = inject(ORDER_CONFIG).minimum;
   protected readonly home = HAVELI;
   protected readonly areas = AREAS;

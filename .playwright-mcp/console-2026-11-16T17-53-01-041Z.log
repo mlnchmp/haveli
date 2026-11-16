@@ -3,3 +3,48 @@
 [    9229ms] [WARNING] layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
 [    9229ms] [WARNING] layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
 [   35365ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4311/@vite/client:1090
+[  420879ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[  422323ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[  428975ms] [WARNING] layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  428975ms] [WARNING] layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  428976ms] [WARNING] layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  435945ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4311/@vite/client:1090
+[  625587ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[  626416ms] [WARNING] layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  626417ms] [WARNING] layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  626417ms] [WARNING] layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  628378ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[  635019ms] [WARNING] layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  635019ms] [WARNING] layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  635019ms] [WARNING] layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  642664ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4311/@vite/client:1090
+[  854463ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[  855107ms] [WARNING] layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  855108ms] [WARNING] layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  855108ms] [WARNING] layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  860042ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[  869563ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[  876045ms] [WARNING] layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  876047ms] [WARNING] layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  879207ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[  885753ms] [WARNING] layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  885755ms] [WARNING] layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  885756ms] [WARNING] layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  885846ms] [WARNING] layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  885847ms] [WARNING] layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  885847ms] [WARNING] layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  933874ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[  935882ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[  941429ms] [WARNING] layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  941432ms] [WARNING] layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  941433ms] [WARNING] layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[  957568ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4311/@vite/client:1090
+[ 4741877ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[ 4742387ms] [WARNING] layers[highway-shield-non-us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[ 4742388ms] [WARNING] layers[highway-shield-us-interstate].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[ 4742388ms] [WARNING] layers[road_shield_us].filter[1]: Expected value to be of type number, but found null instead. Falling back to false. @ http://localhost:4311/maplibre-gl-worker.mjs:5
+[ 4743392ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[ 4765342ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[ 4766503ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[ 4797420ms] [LOG] Angular is running in development mode. @ http://localhost:4311/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=9343fc56:12494
+[ 4808150ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4311/@vite/client:1090

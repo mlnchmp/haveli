@@ -13,7 +13,7 @@ async function renderAt(isoUtc: string) {
 
 describe('OpenStatus', () => {
   it('is open between 12:00 and 23:00 Bucharest time', async () => {
-    const el = await renderAt('2026-11-11T13:30:00Z'); // 15:30 in Bucharest
+    const el = await renderAt('2026-11-11T13:30:00Z'); // Wednesday 15:30 in Bucharest
     expect(el.dataset['state']).toBe('open');
     expect(el.textContent).toContain('Open now, until 23:00');
   });
@@ -28,5 +28,17 @@ describe('OpenStatus', () => {
     const el = await renderAt('2026-11-11T21:30:00Z'); // 23:30
     expect(el.dataset['state']).toBe('closed');
     expect(el.textContent).toContain('opens tomorrow at 12:00');
+  });
+
+  it('is closed all day on Monday', async () => {
+    const el = await renderAt('2026-11-16T13:30:00Z'); // Monday 15:30
+    expect(el.dataset['state']).toBe('closed');
+    expect(el.textContent).toContain('Closed on Mondays, opens Tuesday at 12:00');
+  });
+
+  it('points to Tuesday after closing on Sunday', async () => {
+    const el = await renderAt('2026-11-15T21:30:00Z'); // Sunday 23:30
+    expect(el.dataset['state']).toBe('closed');
+    expect(el.textContent).toContain('opens Tuesday at 12:00');
   });
 });

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Tone } from '../tone';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 /**
  * Two-line menu toggle for tablet and phone; the lines cross into an X when open.
@@ -13,12 +14,13 @@ import { Tone } from '../tone';
   host: {
     type: 'button',
     '[attr.aria-expanded]': 'expanded()',
-    '[attr.aria-label]': 'expanded() ? "Close menu" : "Open menu"',
+    '[attr.aria-label]': 'expanded() ? t().navbar.closeMenu : t().navbar.openMenu',
     '[attr.data-tone]': 'tone()',
   },
   template: `<span></span><span></span>`,
 })
 export class MenuButton {
+  protected readonly t = inject(I18n).t;
   readonly expanded = input(false);
   readonly tone = input<Tone>('dark');
 }

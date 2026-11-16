@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 
-export const routes: Routes = [{ path: '', component: Home, title: 'Haveli Indian Restaurant' }];
+/** The page title follows the language (see `I18n`), so the route doesn't set one. */
+export const routes: Routes = [{ path: '', component: Home }];

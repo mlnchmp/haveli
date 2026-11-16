@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { BasketService } from '../../order/basket.service';
 import { lei } from '../../order/order.model';
 import { Tiffin } from '../../shared/ui/tiffin/tiffin';
+import { I18n } from '../../core/i18n/i18n.service';
 
 /**
  * The floating basket (tablet and desktop): a crimson pill in the lower right with
@@ -31,10 +32,11 @@ import { Tiffin } from '../../shared/ui/tiffin/tiffin';
   `,
 })
 export class BasketFab {
+  private readonly t = inject(I18n).t;
   protected readonly basket = inject(BasketService);
-  protected readonly word = computed(() => (this.basket.count() === 1 ? 'item' : 'items'));
+  protected readonly word = computed(() => this.t().basket.items(this.basket.count()));
   protected readonly total = computed(() => lei(this.basket.total()));
-  protected readonly label = computed(
-    () => `Your order, ${this.basket.count()} ${this.word()}, ${this.total()}`,
+  protected readonly label = computed(() =>
+    this.t().basket.yourOrder(this.basket.count(), this.total()),
   );
 }

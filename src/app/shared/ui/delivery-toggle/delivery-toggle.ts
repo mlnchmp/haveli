@@ -1,10 +1,8 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, model } from '@angular/core';
 import type { OrderMode } from '../../../order/order.model';
+import { I18n } from '../../../core/i18n/i18n.service';
 
-const OPTIONS: { value: OrderMode; label: string }[] = [
-  { value: 'delivery', label: 'Delivery' },
-  { value: 'collection', label: 'Collection' },
-];
+const OPTIONS: readonly OrderMode[] = ['delivery', 'collection'];
 
 /**
  * Delivery or collection: a two-way segmented control with a crimson pill that
@@ -18,7 +16,7 @@ const OPTIONS: { value: OrderMode; label: string }[] = [
   styleUrl: './delivery-toggle.scss',
   host: {
     role: 'radiogroup',
-    'aria-label': 'How you get it',
+    '[attr.aria-label]': 't().basket.mode',
     '[attr.data-value]': 'value()',
     '(keydown.arrowleft)': 'move($event)',
     '(keydown.arrowright)': 'move($event)',
@@ -27,20 +25,21 @@ const OPTIONS: { value: OrderMode; label: string }[] = [
   },
   template: `
     <span class="pill" aria-hidden="true"></span>
-    @for (option of options; track option.value) {
+    @for (option of options; track option) {
       <button
         type="button"
         role="radio"
-        [attr.aria-checked]="value() === option.value"
-        [attr.tabindex]="value() === option.value ? 0 : -1"
-        (click)="value.set(option.value)"
+        [attr.aria-checked]="value() === option"
+        [attr.tabindex]="value() === option ? 0 : -1"
+        (click)="value.set(option)"
       >
-        {{ option.label }}
+        {{ t().basket[option] }}
       </button>
     }
   `,
 })
 export class DeliveryToggle {
+  protected readonly t = inject(I18n).t;
   readonly value = model<OrderMode>('delivery');
   protected readonly options = OPTIONS;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -49,7 +48,7 @@ export class DeliveryToggle {
     event.preventDefault();
     const next = this.value() === 'delivery' ? 'collection' : 'delivery';
     this.value.set(next);
-    const index = OPTIONS.findIndex((o) => o.value === next);
+    const index = OPTIONS.indexOf(next);
     this.host.querySelectorAll<HTMLButtonElement>('button')[index]?.focus();
   }
 }

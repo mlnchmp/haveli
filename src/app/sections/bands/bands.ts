@@ -1,18 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { I18n } from '../../core/i18n/i18n.service';
 import { Ribbon } from '../../shared/ui/ribbon/ribbon';
-
-const DISHES = [
-  'Seekh kebab',
-  'Butter chicken',
-  'Lamb roganjosh',
-  'Garlic naan',
-  'Chicken biryani',
-  'Palak paneer',
-  'Tandoori mix grill',
-  'Gajar ka halwa',
-  'Kadai lamb',
-  'Mango kulfi',
-];
 
 /**
  * Two ribbons of dish names crossing between the hero and the menu: gold over
@@ -25,17 +13,21 @@ const DISHES = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './bands.scss',
   host: {
-    'aria-label': 'Some of our dishes',
+    '[attr.aria-label]': 't().bands.label',
     'data-theme': 'dark',
   },
   template: `
-    <app-ribbon class="band" tone="gold" [items]="dishes" [direction]="1" [tilt]="3.2" />
-    <app-ribbon class="band" tone="crimson" [items]="reversed" [direction]="-1" [tilt]="-3.2" />
-    <p class="sr-only">{{ summary }}</p>
+    <app-ribbon class="band" tone="gold" [items]="dishes()" [direction]="1" [tilt]="3.2" />
+    <app-ribbon class="band" tone="crimson" [items]="reversed()" [direction]="-1" [tilt]="-3.2" />
+    <p class="sr-only">{{ summary() }}</p>
   `,
 })
 export class Bands {
-  protected readonly dishes = DISHES;
-  protected readonly reversed = [...DISHES].reverse();
-  protected readonly summary = `${DISHES.slice(0, -1).join(', ')} and ${DISHES.at(-1)}.`;
+  protected readonly t = inject(I18n).t;
+  protected readonly dishes = computed(() => this.t().bands.dishes);
+  protected readonly reversed = computed(() => [...this.dishes()].reverse());
+  protected readonly summary = computed(() => {
+    const dishes = this.dishes();
+    return `${dishes.slice(0, -1).join(', ')} ${this.t().bands.and} ${dishes.at(-1)}.`;
+  });
 }

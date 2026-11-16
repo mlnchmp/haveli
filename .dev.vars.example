@@ -1,0 +1,22 @@
+# Local secrets for `npm run dev:api` (wrangler dev). Copy to .dev.vars and fill in.
+# .dev.vars is git-ignored. In production set each with `npx wrangler secret put NAME`.
+
+# Resend API key: https://resend.com/api-keys (Sending access is enough).
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
+
+# The inbox that receives orders. Never sent to the browser.
+ORDER_TO=you@example.com
+
+# Sender. Until you verify a domain in Resend, use onboarding@resend.dev, which can
+# only deliver to the email address of your Resend account.
+ORDER_FROM=Haveli <onboarding@resend.dev>
+
+# Cloudflare Turnstile secret. This is Cloudflare's always-pass TEST secret: it only
+# works with DEV_MODE=true and is refused in production.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+
+# Let the Angular dev server (ng serve) post orders through its /api proxy.
+ALLOWED_ORIGINS=http://localhost:4200
+
+# Local development only: test keys allowed, email previews at /api/email-preview.
+DEV_MODE=true

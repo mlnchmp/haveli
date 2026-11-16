@@ -1,0 +1,4 @@
+[  289001ms] [LOG] Angular is running in development mode. @ http://localhost:4312/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=6bc7a97a:12494
+[  289485ms] [LOG] Angular is running in development mode. @ http://localhost:4312/@fs/home/mln/workspace/haveli/.angular/cache/22.2.6/haveli/vite/deps/core-D985QwfH.js?v=6bc7a97a:12494
+[  302470ms] [ERROR] Failed to load resource: the server responded with a status of 502 (Bad Gateway) @ http://localhost:4312/api/order:1
+[  348040ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4312/@vite/client:1090

@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { matches, REDUCED_MOTION } from '../../../core/media';
 import { Icon } from '../icon/icon';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 const EASE_OUT = 'cubic-bezier(.23, 1, .32, 1)';
 
@@ -41,7 +42,7 @@ export interface QtyStep {
       #add
       type="button"
       class="add"
-      [attr.aria-label]="'Add ' + name()"
+      [attr.aria-label]="t().dish.add(name())"
       [attr.tabindex]="qty() ? -1 : null"
       [attr.aria-hidden]="qty() ? 'true' : null"
       (click)="press(1, $event)"
@@ -49,17 +50,18 @@ export interface QtyStep {
       <app-icon name="plus" />
     </button>
     <span class="step" [attr.inert]="qty() ? null : ''">
-      <button type="button" [attr.aria-label]="'One less ' + name()" (click)="press(-1, $event)">
+      <button type="button" [attr.aria-label]="t().dish.less(name())" (click)="press(-1, $event)">
         <app-icon name="minus" />
       </button>
       <output #out aria-live="polite">{{ qty() }}</output>
-      <button #more type="button" [attr.aria-label]="'One more ' + name()" (click)="press(1, $event)">
+      <button #more type="button" [attr.aria-label]="t().dish.more(name())" (click)="press(1, $event)">
         <app-icon name="plus" />
       </button>
     </span>
   `,
 })
 export class Qty {
+  protected readonly t = inject(I18n).t;
   readonly qty = input(0);
   /** Dish name, for the button labels. */
   readonly name = input.required<string>();

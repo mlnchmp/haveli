@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Icon } from '../icon/icon';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 /**
  * Small marks that sit after a dish name: the pista vegetarian square and the
@@ -23,9 +24,10 @@ import { Icon } from '../icon/icon';
   `,
 })
 export class DishMark {
+  private readonly t = inject(I18n).t;
   readonly kind = input.required<'vegetarian' | 'favourite'>();
 
   protected readonly label = computed(() =>
-    this.kind() === 'vegetarian' ? 'Vegetarian' : 'House favourite',
+    this.kind() === 'vegetarian' ? this.t().menu.vegetarian : this.t().menu.favourite,
   );
 }

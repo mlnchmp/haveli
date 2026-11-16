@@ -2,6 +2,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DOCUMENT,
   effect,
   inject,
@@ -16,6 +17,7 @@ import { Jaali } from '../../shared/ui/jaali/jaali';
 import { Link } from '../../shared/ui/link/link';
 import { OpenStatus } from '../../shared/ui/open-status/open-status';
 import { PhotoFrame } from '../../shared/ui/photo-frame/photo-frame';
+import { I18n } from '../../core/i18n/i18n.service';
 
 interface TitleWord {
   text: string;
@@ -25,20 +27,24 @@ interface TitleWord {
   swash?: boolean;
 }
 
-/** The headline, line by line. Each word rises out of its line's mask in turn. */
-const TITLE: TitleWord[][] = (() => {
+/**
+ * The headline, line by line, from the copy (`hero.title`): `*word` is gold and
+ * `~word` gets the swash. Each word rises out of its line's mask in turn.
+ */
+function titleWords(lines: readonly (readonly string[])[]): TitleWord[][] {
   let i = 0;
-  const w = (text: string, extra: Partial<TitleWord> = {}): TitleWord => ({ text, i: i++, ...extra });
-  return [
-    [w('Tandoor,'), w('karahi')],
-    [w('and'), w('biryani', { gold: true }), w('in')],
-    [w('the'), w('heart'), w('of')],
-    [w('Bucharest', { swash: true })],
-  ];
-})();
+  return lines.map((line) =>
+    line.map((word) => ({
+      text: word.replace(/^[*~]/, ''),
+      i: i++,
+      gold: word.startsWith('*'),
+      swash: word.startsWith('~'),
+    })),
+  );
+}
 
 /**
- * The opening section: open status, headline with a crimson swash under "Bucharest",
+ * The opening section: open status, headline with a crimson swash under the city,
  * lead, actions, and the framed hero photo with its badge, over the brass jaali
  * lamp. The entrance plays once the page is revealed (after the gate intro, or on load).
  * The photo's brass outline drifts gently against the pointer.
@@ -58,7 +64,8 @@ const TITLE: TitleWord[][] = (() => {
   },
 })
 export class Hero {
-  protected readonly title = TITLE;
+  protected readonly t = inject(I18n).t;
+  protected readonly title = computed(() => titleWords(this.t().hero.title));
   protected readonly entered = signal(false);
   protected readonly frameX = signal(20);
   protected readonly frameY = signal(20);

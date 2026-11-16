@@ -1,12 +1,12 @@
 <div class="wrap">
   <app-section-head
     headingId="gallery-title"
-    title="A look through the windows"
-    intro="Twelve windows onto the kitchen, the dining room and the table. Open any one for a closer look."
+    [title]="t().gallery.title"
+    [intro]="t().gallery.intro"
   />
 
   <div class="wall">
-    @for (col of columns; track $index) {
+    @for (col of columns(); track $index) {
       <div class="col" #col>
         @for (item of col.items; track item.index) {
           <app-gallery-window
@@ -22,5 +22,5 @@
   </div>
 </div>
 
-<app-open-cursor />
-<dialog app-lightbox [photos]="photos" [origin]="originFor"></dialog>
+<app-open-cursor [label]="t().gallery.open" />
+<dialog app-lightbox [photos]="photos()" [origin]="originFor"></dialog>

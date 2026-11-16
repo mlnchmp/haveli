@@ -6,7 +6,11 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "dev:api": "ng build --configuration development && wrangler dev --port 8787",
+    "typecheck:worker": "tsc -p worker/tsconfig.json",
+    "deploy": "ng build && wrangler deploy",
+    "test:worker": "vitest run --config worker/vitest.config.ts"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
@@ -25,9 +29,11 @@
     "@angular/build": "^22.2.3",
     "@angular/cli": "^22.2.3",
     "@angular/compiler-cli": "^22.2.0",
+    "@cloudflare/workers-types": "^5.20261116.1",
     "jsdom": "^30.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.0",
+    "wrangler": "^4.163.0"
   }
 }

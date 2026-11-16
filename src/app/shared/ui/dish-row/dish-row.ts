@@ -8,11 +8,13 @@ import {
   input,
   viewChild,
 } from '@angular/core';
+import { en } from '../../../core/i18n/en';
 import { matches, REDUCED_MOTION } from '../../../core/media';
 import type { MenuItem } from '../../../menu/menu.model';
 import { BasketService } from '../../../order/basket.service';
 import { DishMark } from '../dish-mark/dish-mark';
 import { Qty, QtyStep } from '../qty/qty';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 const EASE_OUT = 'cubic-bezier(.23, 1, .32, 1)';
 const BURST_COLOURS = ['var(--crimson)', 'var(--saffron)', 'var(--gold)'];
@@ -23,9 +25,12 @@ export function formatPrice(lei: number): string {
 }
 
 /** "150 g", "2 pieces", "330 ml" — whichever the item has, joined with " · ". */
-export function servingText(item: Pick<MenuItem, 'pieces' | 'weightG' | 'volumeMl'>): string {
+export function servingText(
+  item: Pick<MenuItem, 'pieces' | 'weightG' | 'volumeMl'>,
+  pieces: (n: number) => string = en.dish.pieces,
+): string {
   return [
-    item.pieces ? `${item.pieces} ${item.pieces === 1 ? 'piece' : 'pieces'}` : '',
+    item.pieces ? pieces(item.pieces) : '',
     item.weightG ? `${item.weightG} g` : '',
     item.volumeMl ? `${item.volumeMl} ml` : '',
   ]
@@ -55,13 +60,17 @@ export function servingText(item: Pick<MenuItem, 'pieces' | 'weightG' | 'volumeM
   template: `
     <div class="top">
       <span class="name" #name>
-        {{ item().name }}
-        @if (item().vegetarian) {
-          <app-dish-mark kind="vegetarian" />
-        }
-        @if (item().favourite) {
-          <app-dish-mark kind="favourite" />
-        }
+        {{ nameParts().head }}
+        <!-- the last word and the marks never part across a line break -->
+        <span class="tail"
+          >{{ nameParts().last }}
+          @if (item().vegetarian) {
+            <app-dish-mark kind="vegetarian" />
+          }
+          @if (item().favourite) {
+            <app-dish-mark kind="favourite" />
+          }
+        </span>
       </span>
       <span class="lead" aria-hidden="true"></span>
       <span class="price">{{ price() }}<small> lei</small></span>
@@ -73,6 +82,7 @@ export function servingText(item: Pick<MenuItem, 'pieces' | 'weightG' | 'volumeM
   `,
 })
 export class DishRow {
+  private readonly t = inject(I18n).t;
   readonly item = input.required<MenuItem>();
   readonly dim = input(false);
   readonly picked = input(false);
@@ -80,8 +90,15 @@ export class DishRow {
   private readonly basket = inject(BasketService);
   protected readonly qty = computed(() => this.basket.qty(this.item().id));
   protected readonly price = computed(() => formatPrice(this.item().priceRon));
+  /** "Samosa cu legume" → head "Samosa cu", last "legume". */
+  protected readonly nameParts = computed(() => {
+    const words = this.item().name.trim().split(/\s+/);
+    return { head: words.slice(0, -1).join(' '), last: words.at(-1) ?? '' };
+  });
   protected readonly details = computed(() =>
-    [this.item().description, servingText(this.item())].filter(Boolean).join(' · '),
+    [this.item().description, servingText(this.item(), this.t().dish.pieces)]
+      .filter(Boolean)
+      .join(' · '),
   );
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

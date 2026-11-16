@@ -21,6 +21,7 @@ import { Reveal } from '../../shared/ui/reveal/reveal.directive';
 import { SectionHead } from '../../shared/ui/section-head/section-head';
 import { SpinButton } from '../../shared/ui/spin-button/spin-button';
 import { Toggle } from '../../shared/ui/toggle/toggle';
+import { I18n } from '../../core/i18n/i18n.service';
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -48,6 +49,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 })
 export class Menu {
   protected readonly menu = inject(MenuService);
+  protected readonly t = inject(I18n).t;
   private readonly doc = inject(DOCUMENT);
 
   protected readonly sections = this.menu.sections;
@@ -82,8 +84,7 @@ export class Menu {
     const dishes = this.sections()
       .filter((s) => s.kind === 'food')
       .reduce((n, s) => n + s.items.length, 0);
-    const lead = dishes ? `${dishes} dishes, cooked to order.` : 'Every dish is cooked to order.';
-    return `${lead} Tell us how hot you like it and the kitchen will season to match. Prices in lei.`;
+    return this.t().menu.intro(dishes);
   });
 
   private readonly body = viewChild<ElementRef<HTMLElement>>('body');

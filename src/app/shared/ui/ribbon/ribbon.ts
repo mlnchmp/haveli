@@ -1,5 +1,6 @@
 import {
   afterNextRender,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
@@ -61,9 +62,17 @@ export class Ribbon {
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
   private readonly scroll = inject(ScrollService);
   private readonly doc = inject(DOCUMENT);
+  /** Re-reads the loop width; set once the loop is running. */
+  private measure: (() => void) | null = null;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+
+    // New words (e.g. after a language switch) change the loop's width.
+    afterRenderEffect(() => {
+      this.items();
+      this.measure?.();
+    });
 
     afterNextRender(() => {
       const win = this.doc.defaultView;
@@ -80,6 +89,7 @@ export class Ribbon {
       let frame = 0;
 
       const measure = () => (width = track.scrollWidth / this.copies.length);
+      this.measure = measure;
       measure();
       this.doc.fonts?.ready.then(measure);
       win.addEventListener('resize', measure);

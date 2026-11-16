@@ -13,6 +13,7 @@ import { BOOK_ITEM } from '../navbar/nav-items';
 import { BasketService } from '../../order/basket.service';
 import { lei } from '../../order/order.model';
 import { Button } from '../../shared/ui/button/button';
+import { I18n } from '../../core/i18n/i18n.service';
 
 /**
  * Phone only: a bar fixed to the bottom with "Book" and the basket. The basket
@@ -25,12 +26,12 @@ import { Button } from '../../shared/ui/button/button';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './action-bar.scss',
   host: {
-    'aria-label': 'Quick actions',
+    '[attr.aria-label]': 't().navbar.quickActions',
     'data-nav-chrome': '',
     '[class.is-hidden]': 'hidden()',
   },
   template: `
-    <a app-button class="book" variant="ghost" label="Book" [icon]="null" [href]="'#' + book.id" (click)="go($event)"></a>
+    <a app-button class="book" variant="ghost" [label]="t().navbar.book" [icon]="null" [href]="'#' + book.id" (click)="go($event)"></a>
     <button
       app-button
       class="order"
@@ -43,12 +44,13 @@ import { Button } from '../../shared/ui/button/button';
   `,
 })
 export class ActionBar {
+  protected readonly t = inject(I18n).t;
   protected readonly basket = inject(BasketService);
   private readonly scroll = inject(ScrollService);
   protected readonly book = BOOK_ITEM;
   protected readonly hidden = signal(false);
   protected readonly label = computed(() =>
-    this.basket.isEmpty() ? 'Order online' : `${this.basket.count()} · ${lei(this.basket.total())}`,
+    this.basket.isEmpty() ? this.t().common.orderOnline : `${this.basket.count()} · ${lei(this.basket.total())}`,
   );
 
   constructor() {

@@ -19,6 +19,7 @@ import type { GeoJSONSource, LngLatBoundsLike, Map as MapLibreMap } from 'maplib
 import { matches, REDUCED_MOTION } from '../../../core/media';
 import { drawnLine, easeInOut, LngLat, loadMapLibre, tween } from '../maplibre/load-maplibre';
 import { applyMapTheme, MAP_STYLE_URL } from '../maplibre/map-style';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 /** A named place inside the zone, with where its label sits beside its dot. */
 export interface ZoneArea {
@@ -131,7 +132,7 @@ const line = (coordinates: [number, number][]) => ({
         </span>
       </span>
       <span #distance class="distance" [class.is-on]="!!hotArea()">
-        <span class="distance__in"><b>{{ distanceText() }}</b> from our kitchen</span>
+        <span class="distance__in"><b>{{ distanceText() }}</b> {{ t().map.fromKitchen }}</span>
       </span>
     </div>
 
@@ -143,6 +144,7 @@ const line = (coordinates: [number, number][]) => ({
   `,
 })
 export class ZoneMap {
+  protected readonly t = inject(I18n).t;
   /** Where deliveries start from (the kitchen). */
   readonly home = input.required<LngLat>();
   /** The zone's outline; corners are rounded off. */
@@ -348,7 +350,7 @@ export class ZoneMap {
     source.setData(line(path));
     this.distanceMarker?.setLngLat(path[Math.floor(path.length / 2)]);
     const km = distanceKm(this.home(), area.at);
-    this.distanceText.set(km < 0.5 ? 'Around the corner' : `${km.toFixed(1)} km`);
+    this.distanceText.set(km < 0.5 ? this.t().map.nearby : `${km.toFixed(1)} km`);
 
     const draw = (t: number) => {
       map.setPaintProperty(ROUTE, 'line-gradient', drawnLine('#d8bd8a', t));

@@ -1,0 +1,265 @@
+/**
+ * English copy: the source of truth. `ro.ts` must match this shape exactly
+ * (the `Messages` type enforces it), so a missing translation is a build error.
+ *
+ * Plain strings for fixed copy; functions where a value goes into the sentence.
+ * Dish names and descriptions live in `public/data/*.csv` (`name_ro`, `description_ro`).
+ */
+export const en = {
+  meta: {
+    title: 'Haveli Indian Restaurant',
+    description:
+      'Haveli is a Pakistani and Indian restaurant in Bucharest. Tandoor kebabs, karahi, biryani and fresh naan. Dine in, delivery and take-away.',
+  },
+
+  /** Section names, by section id. */
+  nav: {
+    menu: 'Menu',
+    kitchen: 'Kitchen',
+    gallery: 'Gallery',
+    'find-us': 'Find us',
+    delivery: 'Delivery',
+    book: 'Book a table',
+  },
+
+  common: {
+    address: 'Strada Episcopul Radu 3, Bucharest',
+    orderOnline: 'Order online',
+    close: 'Close',
+    hours: 'Tuesday to Sunday',
+    hoursTime: '12:00 to 23:00',
+  },
+
+  navbar: {
+    skip: 'Skip to content',
+    home: 'Haveli, back to top',
+    sections: 'Sections',
+    language: 'Language',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    quickActions: 'Quick actions',
+    book: 'Book',
+  },
+
+  intro: {
+    kitchen: 'Pakistani and Indian kitchen',
+    city: 'Bucharest',
+    skip: 'Skip',
+  },
+
+  status: {
+    open: 'Open now, until 23:00',
+    later: 'Opens today at 12:00',
+    monday: 'Closed on Mondays, opens Tuesday at 12:00',
+    tuesday: 'Closed now, opens Tuesday at 12:00',
+    tomorrow: 'Closed now, opens tomorrow at 12:00',
+  },
+
+  hero: {
+    /** The headline, line by line. `*word` is set in gold, `~word` gets the crimson swash. */
+    title: [['Tandoor,', 'karahi'], ['and', '*biryani', 'in'], ['the', 'heart', 'of'], ['~Bucharest']],
+    lead: 'A Pakistani-owned kitchen with three Indian chefs, cooking over a clay tandoor on Strada Episcopul Radu. No alcohol, just very good naan.',
+    seeAll: 'See all 80 dishes',
+    photo: 'A copper karahi of butter chicken beside torn naan',
+    badge: 'Fresh from the tandoor ✦ Haveli Bucharest ✦',
+  },
+
+  bands: {
+    label: 'Some of our dishes',
+    dishes: [
+      'Seekh kebab',
+      'Butter chicken',
+      'Lamb roganjosh',
+      'Garlic naan',
+      'Chicken biryani',
+      'Palak paneer',
+      'Tandoori mix grill',
+      'Gajar ka halwa',
+      'Kadai lamb',
+      'Mango kulfi',
+    ],
+    and: 'and',
+  },
+
+  menu: {
+    title: 'The menu, with prices',
+    intro: (dishes: number) =>
+      `${dishes ? `${dishes} dishes, cooked to order.` : 'Every dish is cooked to order.'} Tell us how hot you like it and the kitchen will season to match. Prices in lei.`,
+    vegOnly: 'Vegetarian only',
+    pick: 'Pick a dish for me',
+    errorBefore: 'The menu didn’t load. Refresh the page, or call us on',
+    errorAfter: 'and we’ll read it to you.',
+    sections: 'Menu sections',
+    drinks: 'Drinks',
+    noneVegetarian: (category: string) => `Nothing in ${category.toLowerCase()} is vegetarian.`,
+    showAll: 'Show everything',
+    favourite: 'House favourite',
+    vegetarian: 'Vegetarian',
+    allergies: 'Allergies: ask your server and we’ll walk you through every dish.',
+  },
+
+  dish: {
+    pieces: (n: number) => `${n} ${n === 1 ? 'piece' : 'pieces'}`,
+    add: (name: string) => `Add ${name}`,
+    less: (name: string) => `One less ${name}`,
+    more: (name: string) => `One more ${name}`,
+  },
+
+  kitchen: {
+    title: 'From the clay tandoor to your table',
+    steps: [
+      {
+        title: 'Marinated in yoghurt and spice',
+        text: 'Chicken, lamb and paneer rest in yoghurt, ginger, garlic and ground spice before they meet the fire.',
+      },
+      {
+        title: 'Into the clay tandoor',
+        text: 'Skewers drop into the heat, and naan is slapped onto the clay walls until it blisters.',
+      },
+      {
+        title: 'Straight to your table',
+        text: 'Brushed with butter, finished at the pass and carried out still sizzling.',
+      },
+    ],
+    facts: ['Pakistani-owned', 'Three Indian chefs', 'No alcohol served', 'Delivery and take-away'],
+  },
+
+  gallery: {
+    title: 'A look through the windows',
+    intro: 'Twelve windows onto the kitchen, the dining room and the table. Open any one for a closer look.',
+    open: 'Open',
+    openPhoto: (n: number, alt: string) => `Open photo ${n}: ${alt}`,
+    viewer: 'Gallery',
+    previous: 'Previous photo',
+    next: 'Next photo',
+    /** Photo descriptions, by file name. */
+    photos: {
+      'tandoori-chicken-platter': 'A platter of tandoori chicken on lettuce',
+      'candlelit-table': 'Rice dishes beside a brass jug and a lit candle',
+      'dining-room-arch': 'A carved arch opening onto tables laid with orange cloths',
+      'samosas-by-candlelight': 'Samosas and salad by candlelight, a garden fountain behind',
+      'rice-and-tandoori-spread': 'Tandoori chicken and two rice dishes by lantern light',
+      'bar-counter': 'The dark wood bar counter under a warm pendant lamp',
+      'vegetable-pulao': 'Vegetable pulao with peas, carrot and fresh mint',
+      'carved-wooden-screen': 'A carved wooden screen beside a table against floral wallpaper',
+      'dining-room-floral-wall': 'Tables laid for dinner along a gold floral wall',
+      'onion-bhaji-platter': 'A platter of onion bhaji on lettuce',
+      'dining-room-garden-windows': 'A bright dining room with tall windows and coral tablecloths',
+      'table-with-brass-vase': 'A table for two beside a tall brass vase',
+    },
+  },
+
+  findUs: {
+    title: 'Find us',
+    area: 'Mihai Eminescu area, Sector 2, Bucharest',
+    call: 'Call or order',
+    takeaway: 'Delivery and take-away, Tuesday to Sunday.',
+    directions: 'Get directions',
+  },
+
+  map: {
+    streets: (name: string) => `Map of the streets around ${name}. Drag to move; use the buttons to zoom.`,
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    backTo: (name: string) => `Back to ${name}`,
+    openOsm: 'Open in OpenStreetMap',
+    zone: 'Map of the delivery zone',
+    key: 'Free delivery zone',
+    fromKitchen: 'from our kitchen',
+    nearby: 'Around the corner',
+  },
+
+  delivery: {
+    eyebrow: 'Delivery',
+    title: 'Haveli, at your door',
+    lead: 'Free delivery in Bucharest across the shaded zone. The delivery cost depends on your order and your area, and we tell you when we call to confirm.',
+    minimum: 'Minimum order',
+    days: 'Tuesday to Sunday',
+    inZone: 'Inside the zone',
+    free: 'Free',
+    areas: 'We deliver to',
+    call: 'Or call 021 211 03 90',
+    map: 'Map of the free delivery zone in central and eastern Bucharest, from Victoriei and Unirii in the west to Colentina and Iancului in the east, with Haveli on Strada Episcopul Radu in the middle.',
+    openArea: 'Open the area in OpenStreetMap',
+  },
+
+  reserve: {
+    title: 'Your table at Haveli',
+    lead: 'Reserve online through ialoc in a few taps, or call us and we’ll keep a table warm.',
+    cta: 'Reserve on ialoc',
+  },
+
+  footer: {
+    visit: 'Visit',
+    page: 'On this page',
+    contact: 'Get in touch',
+    rights: (year: number) => `© ${year} Haveli Indian Restaurant`,
+    place: 'Strada Episcopul Radu 3 · Bucharest',
+  },
+
+  basket: {
+    items: (n: number): string => (n === 1 ? 'item' : 'items'),
+    yourOrder: (n: number, total: string) =>
+      `Your order, ${n} ${n === 1 ? 'item' : 'items'}${total ? `, ${total}` : ''}`,
+    titles: { list: 'Your tiffin', checkout: 'Checkout', done: 'Thank you' },
+    back: 'Back to your order',
+    from: 'Haveli, Episcopul Radu 3',
+    itemsView: 'Items',
+    empty: 'Your tiffin is empty',
+    emptyHint: 'Tap the plus next to any dish to start an order.',
+    browse: 'Browse the menu',
+    goesWith: 'Goes well with',
+    tiffinLink: 'What’s a tiffin?',
+    tiffinNote: 'The stacked lunch box your order is named after.',
+    each: (price: string) => `${price} each`,
+    mode: 'How you get it',
+    delivery: 'Delivery',
+    collection: 'Collection',
+    checkoutView: 'Checkout',
+    name: 'Name',
+    phone: 'Phone',
+    email: 'Email',
+    emailHint: 'We’ll send your order confirmation here.',
+    address: 'Delivery address',
+    when: 'When',
+    whenOptions: {
+      asap: 'As soon as possible',
+      '1h': 'In 1 hour',
+      '2h': 'In 2 hours',
+      '19': 'This evening, 19:00',
+      '20': 'This evening, 20:00',
+    },
+    notes: 'Notes for the kitchen',
+    notesHint: 'Extra spicy, no coriander, ring the bell twice',
+    sentView: 'Order sent',
+    sent: 'Order sent to the kitchen',
+    callBefore: 'We’ll call',
+    callAfter: 'to confirm in a few minutes.',
+    emailed: (email: string) => `A confirmation is on its way to ${email}.`,
+    total: 'Total',
+    backToSite: 'Back to the site',
+    subtotal: 'Subtotal',
+    freeInZone: 'free in zone',
+    freeLower: 'free',
+    toPay: 'To pay',
+    collect: 'Collect from Strada Episcopul Radu 3. We’ll tell you when it’s ready.',
+    short: (more: string, minimum: string) =>
+      `Add ${more} more for delivery. The minimum order is ${minimum}.`,
+    freeNote: 'Free inside our delivery zone. Further out, we confirm the cost when we call.',
+    checkout: 'Checkout',
+    checkoutTotal: (total: string) => `Checkout · ${total}`,
+    place: (total: string) => `Place order · ${total}`,
+    missing: 'Please fill in the highlighted fields.',
+    errors: {
+      invalid: 'Some details didn’t look right. Please check them and try again.',
+      verify: 'We couldn’t check that you’re not a robot. Please try again in a moment.',
+      rate: 'That’s a few orders in a row. Please wait a minute and try again.',
+      minimum: 'This order is under the delivery minimum. Add a little more, or choose collection.',
+      unavailable: 'Something in your tiffin is no longer on the menu. Please refresh and check your order.',
+      send: (phone: string) => `We couldn’t send your order. Please try again, or call ${phone}.`,
+    },
+  },
+};
+
+/** The shape every language must provide. */
+export type Messages = typeof en;

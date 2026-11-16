@@ -18,6 +18,7 @@ import { Icon } from '../icon/icon';
 import { Link } from '../link/link';
 import { drawnLine, LngLat, loadMapLibre, tween } from '../maplibre/load-maplibre';
 import { applyMapTheme, MAP_STYLE_URL } from '../maplibre/map-style';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 export type { LngLat };
 
@@ -59,7 +60,7 @@ const MAX_BOUNDS: LngLatBoundsLike = [
       #viewport
       data-cursor="hide"
       role="region"
-      [attr.aria-label]="'Map of the streets around ' + name() + '. Drag to move; use the buttons to zoom.'"
+      [attr.aria-label]="t().map.streets(name())"
     ></div>
     <span class="frame" aria-hidden="true"></span>
 
@@ -78,9 +79,9 @@ const MAX_BOUNDS: LngLatBoundsLike = [
     </button>
 
     <div class="ctrl">
-      <button type="button" aria-label="Zoom in" (click)="zoom(1)"><app-icon name="plus" /></button>
-      <button type="button" aria-label="Zoom out" (click)="zoom(-1)"><app-icon name="minus" /></button>
-      <button type="button" [attr.aria-label]="'Back to ' + name()" (click)="home()">
+      <button type="button" [attr.aria-label]="t().map.zoomIn" (click)="zoom(1)"><app-icon name="plus" /></button>
+      <button type="button" [attr.aria-label]="t().map.zoomOut" (click)="zoom(-1)"><app-icon name="minus" /></button>
+      <button type="button" [attr.aria-label]="t().map.backTo(name())" (click)="home()">
         <app-icon name="target" />
       </button>
     </div>
@@ -96,6 +97,7 @@ const MAX_BOUNDS: LngLatBoundsLike = [
   `,
 })
 export class LocationMap {
+  protected readonly t = inject(I18n).t;
   /** The place, as [lng, lat]. */
   readonly at = input.required<LngLat>();
   readonly name = input.required<string>();

@@ -7,9 +7,9 @@
   (focusin)="scroll.reveal()"
 >
   <div class="wrap">
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{{ t().navbar.skip }}</a>
 
-    <a class="brand" href="#top" aria-label="Haveli, back to top" (click)="go($event, 'top')">
+    <a class="brand" href="#top" [attr.aria-label]="t().navbar.home" (click)="go($event, 'top')">
       <app-logo class="brand__mark brand__mark--dark" variant="yogurt" />
       <app-logo class="brand__mark brand__mark--light" variant="charcoal" />
     </a>
@@ -23,7 +23,7 @@
             [tone]="barTone()"
             [current]="scroll.activeSection() === item.id"
             (click)="go($event, item.id)"
-            >{{ item.label }}</a
+            >{{ t().nav[item.id] }}</a
           >
         </li>
       }
@@ -46,7 +46,7 @@
       app-button
       class="cta"
       size="compact"
-      [label]="book.label"
+      [label]="t().nav.book"
       [magnetic]="true"
       [href]="'#' + book.id"
       (click)="go($event, book.id)"

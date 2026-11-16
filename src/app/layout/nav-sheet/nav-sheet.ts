@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { NavItem } from '../navbar/nav-items';
+import { I18n } from '../../core/i18n/i18n.service';
 
 /**
  * Full-height section menu for tablet and phone. It wipes down from under the nav
@@ -15,7 +16,7 @@ import { NavItem } from '../navbar/nav-items';
     '[attr.inert]': 'open() ? null : ""',
   },
   template: `
-    <nav aria-label="Sections">
+    <nav [attr.aria-label]="t().navbar.sections">
       @for (item of items(); track item.id) {
         <a
           class="row"
@@ -23,12 +24,12 @@ import { NavItem } from '../navbar/nav-items';
           [href]="'#' + item.id"
           (click)="go($event, item.id)"
         >
-          <span>{{ item.label }}</span>
+          <span>{{ t().nav[item.id] }}</span>
         </a>
       }
     </nav>
     <div class="foot">
-      <p>Strada Episcopul Radu 3, Bucharest</p>
+      <p>{{ t().common.address }}</p>
       <p>
         <a href="tel:+40212110390">021 211 03 90</a> ·
         <a href="tel:+40721721640">0721 721 640</a>
@@ -37,6 +38,7 @@ import { NavItem } from '../navbar/nav-items';
   `,
 })
 export class NavSheet {
+  protected readonly t = inject(I18n).t;
   readonly open = input(false);
   readonly items = input.required<readonly NavItem[]>();
   /** Item shown in crimson (the booking row). */

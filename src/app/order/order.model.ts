@@ -1,3 +1,5 @@
+import type { WhenKey } from './order.rules';
+
 /** How the order reaches the guest. */
 export type OrderMode = 'delivery' | 'collection';
 
@@ -14,24 +16,52 @@ export interface BasketLine {
 export interface OrderDetails {
   name: string;
   phone: string;
+  /** Where the order confirmation goes. */
+  email: string;
   /** Ignored for collection. */
   address: string;
-  when: string;
+  when: WhenKey;
   notes: string;
 }
 
-/** The JSON sent to the order endpoint. */
-export interface OrderPayload extends OrderDetails {
+/**
+ * The JSON posted to the order worker. Prices and names are deliberately not sent:
+ * the worker prices the order from the menu itself, so they can't be tampered with.
+ */
+export interface OrderRequest extends OrderDetails {
+  lang: 'en' | 'ro';
   mode: OrderMode;
-  items: BasketLine[];
-  total: number;
+  items: { id: string; qty: number }[];
+  /** Cloudflare Turnstile token proving a person filled in the form. */
+  token: string;
+  /** Honeypot field, hidden from people: anything in it marks the request as a bot. */
+  website: string;
 }
 
-/** A sent order, kept for the thank-you view after the basket empties. */
-export interface SentOrder {
-  phone: string;
+/** What the worker answers once both emails are on their way. */
+export interface OrderResponse {
+  /** Short order reference, e.g. "HV-7K3QX". */
+  ref: string;
+  /** The order as the worker priced it. */
   items: BasketLine[];
   total: number;
+  /** False if the kitchen got the order but the guest's confirmation email failed. */
+  emailed: boolean;
+}
+
+/** Why the worker turned an order down (`{ error }` in the response body). */
+export type OrderErrorCode =
+  | 'invalid'
+  | 'verify'
+  | 'rate'
+  | 'minimum'
+  | 'unavailable'
+  | 'send';
+
+/** A sent order, kept for the thank-you view after the basket empties. */
+export interface SentOrder extends OrderResponse {
+  phone: string;
+  email: string;
 }
 
 /** "45 lei", "12.50 lei". */

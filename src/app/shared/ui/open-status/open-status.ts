@@ -8,18 +8,31 @@ import {
   signal,
 } from '@angular/core';
 import { Tone } from '../tone';
+import { I18n } from '../../../core/i18n/i18n.service';
 
-/** Opening hours, every day, in Bucharest time (minutes after midnight). */
+/** Opening hours in Bucharest time (minutes after midnight), Tuesday to Sunday. */
 const OPENS = 12 * 60;
 const CLOSES = 23 * 60;
+/** Day of the week we're closed (0 = Sunday … 6 = Saturday). */
+const CLOSED_DAY = 1; // Monday
 
-type State = 'open' | 'before' | 'after';
+type State = 'open' | 'before' | 'after' | 'closed-today';
 
-/** Minutes after midnight right now in Bucharest, regardless of the visitor's time zone. */
-function bucharestMinutes(now = new Date()): number {
+interface Now {
+  /** 0 = Sunday … 6 = Saturday, in Bucharest. */
+  day: number;
+  /** Minutes after midnight, in Bucharest. */
+  minutes: number;
+}
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/** The day and time right now in Bucharest, regardless of the visitor's time zone. */
+function bucharestNow(now = new Date()): Now {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/Bucharest',
+      weekday: 'short',
       hour: 'numeric',
       minute: 'numeric',
       hourCycle: 'h23',
@@ -27,7 +40,10 @@ function bucharestMinutes(now = new Date()): number {
       .formatToParts(now)
       .map((p) => [p.type, p.value]),
   );
-  return Number(parts['hour']) * 60 + Number(parts['minute']);
+  return {
+    day: WEEKDAYS.indexOf(parts['weekday']),
+    minutes: Number(parts['hour']) * 60 + Number(parts['minute']),
+  };
 }
 
 /**
@@ -45,36 +61,45 @@ function bucharestMinutes(now = new Date()): number {
   template: `<span class="dot" aria-hidden="true"></span><span>{{ message() }}</span>`,
 })
 export class OpenStatus {
+  private readonly t = inject(I18n).t;
   readonly tone = input<Tone>('dark');
 
-  private readonly minutes = signal(this.read());
+  private readonly now = signal(this.read());
 
   protected readonly state = computed<State>(() => {
-    const m = this.minutes();
-    return m >= OPENS && m < CLOSES ? 'open' : m < OPENS ? 'before' : 'after';
+    const { day, minutes } = this.now();
+    if (day === CLOSED_DAY) {
+      return 'closed-today';
+    }
+    return minutes >= OPENS && minutes < CLOSES ? 'open' : minutes < OPENS ? 'before' : 'after';
   });
 
   protected readonly message = computed(() => {
     switch (this.state()) {
       case 'open':
-        return 'Open now, until 23:00';
+        return this.t().status.open;
       case 'before':
-        return 'Opens today at 12:00';
+        return this.t().status.later;
+      case 'closed-today':
+        return this.t().status.monday;
       default:
-        return 'Closed now, opens tomorrow at 12:00';
+        // After closing; the day after Sunday is our day off.
+        return (this.now().day + 1) % 7 === CLOSED_DAY
+          ? this.t().status.tuesday
+          : this.t().status.tomorrow;
     }
   });
 
   constructor() {
-    const timer = setInterval(() => this.minutes.set(this.read()), 60_000);
+    const timer = setInterval(() => this.now.set(this.read()), 60_000);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
 
-  private read(): number {
+  private read(): Now {
     try {
-      return bucharestMinutes();
+      return bucharestNow();
     } catch {
-      return OPENS; // no Intl time zone support: show the friendly default
+      return { day: 2, minutes: OPENS }; // no Intl time zone support: show the friendly default
     }
   }
 }

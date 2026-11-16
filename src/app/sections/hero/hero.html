@@ -5,7 +5,7 @@
     <app-open-status class="enter" style="--d: 650ms" />
 
     <h1 id="hero-title" class="title">
-      @for (line of title; track $index) {
+      @for (line of title(); track $index) {
         <span class="ln">
           @for (word of line; track word.i) {
             @if (word.swash) {
@@ -24,14 +24,13 @@
     </h1>
 
     <p class="lead enter" style="--d: 760ms">
-      A Pakistani-owned kitchen with three Indian chefs, cooking over a clay tandoor on Strada
-      Episcopul Radu. No alcohol, just very good naan.
+      {{ t().hero.lead }}
     </p>
 
     <div class="actions enter" style="--d: 870ms">
       <a
         app-button
-        label="Order online"
+        [label]="t().common.orderOnline"
         icon="basket"
         [magnetic]="true"
         href="#menu"
@@ -40,12 +39,12 @@
       <a
         app-button
         variant="ghost"
-        label="Book a table"
+        [label]="t().nav.book"
         [magnetic]="true"
         href="#book"
         (click)="go($event, 'book')"
       ></a>
-      <a app-link class="more" href="#menu" (click)="go($event, 'menu')">See all 80 dishes</a>
+      <a app-link class="more" href="#menu" (click)="go($event, 'menu')">{{ t().hero.seeAll }}</a>
     </div>
   </div>
 
@@ -53,7 +52,7 @@
     <app-photo-frame
       class="frame"
       src="assets/images/hero/butter-chicken-karahi.jpg"
-      alt="A copper karahi of butter chicken beside torn naan"
+      [alt]="t().hero.photo"
       [width]="466"
       [height]="466"
       [priority]="true"
@@ -62,7 +61,7 @@
       [offsetX]="frameX()"
       [offsetY]="frameY()"
     >
-      <app-badge class="badge" [reveal]="entered()" />
+      <app-badge class="badge" [text]="t().hero.badge" [reveal]="entered()" />
     </app-photo-frame>
   </div>
 </div>

@@ -11,6 +11,7 @@ import {
 import { matches, REDUCED_MOTION } from '../../../core/media';
 import { Icon } from '../icon/icon';
 import { Photo } from '../photo';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 const EASE_DRAWER = 'cubic-bezier(.32,.72,0,1)';
 const EASE_OUT = 'cubic-bezier(.23,1,.32,1)';
@@ -33,7 +34,7 @@ const SWIPE = 50;
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './lightbox.scss',
   host: {
-    'aria-label': 'Gallery',
+    '[attr.aria-label]': 't().gallery.viewer',
     '[class.is-open]': 'shown()',
     '(cancel)': 'onCancel($event)',
     '(click)': 'onClick($event)',
@@ -44,18 +45,19 @@ const SWIPE = 50;
   template: `
     <div class="frame" #frame><img class="img" #img alt="" /></div>
     <p class="count" aria-live="polite">{{ index() + 1 }} / {{ photos().length }}</p>
-    <button type="button" class="btn close" aria-label="Close" (click)="close()">
+    <button type="button" class="btn close" [attr.aria-label]="t().common.close" (click)="close()">
       <app-icon name="close" />
     </button>
-    <button type="button" class="btn prev" aria-label="Previous photo" (click)="step(-1)">
+    <button type="button" class="btn prev" [attr.aria-label]="t().gallery.previous" (click)="step(-1)">
       <app-icon name="arrow" class="flip" />
     </button>
-    <button type="button" class="btn next" aria-label="Next photo" (click)="step(1)">
+    <button type="button" class="btn next" [attr.aria-label]="t().gallery.next" (click)="step(1)">
       <app-icon name="arrow" />
     </button>
   `,
 })
 export class Lightbox {
+  protected readonly t = inject(I18n).t;
   readonly photos = input.required<readonly Photo[]>();
   readonly origin = input<(index: number) => HTMLElement | null>(() => null);
 

@@ -1,13 +1,13 @@
 <div class="wrap">
   <app-section-head
     headingId="menu-title"
-    title="The menu, with prices"
+    [title]="t().menu.title"
     tone="light"
     [intro]="intro()"
   />
 
   <div class="tools" appReveal>
-    <button app-toggle [(pressed)]="vegOnly">Vegetarian only</button>
+    <button app-toggle [(pressed)]="vegOnly">{{ t().menu.vegOnly }}</button>
     <button
       app-spin-button
       class="spin"
@@ -15,22 +15,22 @@
       [disabled]="spinning()"
       (click)="pick()"
     >
-      Pick a dish for me
+      {{ t().menu.pick }}
     </button>
   </div>
 
   @if (menu.error()) {
     <p class="notice" role="alert">
-      The menu didn’t load. Refresh the page, or call us on
-      <a href="tel:+40212110390">021 211 03 90</a> and we’ll read it to you.
+      {{ t().menu.errorBefore }}
+      <a href="tel:+40212110390">021 211 03 90</a> {{ t().menu.errorAfter }}
     </p>
   } @else {
     <div class="body" #body [attr.aria-busy]="menu.isLoading()">
-      <nav class="cats" aria-label="Menu sections" #rail>
+      <nav class="cats" [attr.aria-label]="t().menu.sections" #rail>
         <span class="cats__bar" aria-hidden="true" #bar></span>
         @for (section of sections(); track section.id) {
           @if (section.id === firstDrinksId()) {
-            <span class="cats__group" aria-hidden="true">Drinks</span>
+            <span class="cats__group" aria-hidden="true">{{ t().menu.drinks }}</span>
           }
           <a
             app-category-item
@@ -58,8 +58,8 @@
 
               @if (count(s) === 0) {
                 <p class="empty">
-                  Nothing in {{ s.name.toLowerCase() }} is vegetarian.
-                  <button type="button" class="empty__clear" (click)="clearFilters()">Show everything</button>
+                  {{ t().menu.noneVegetarian(s.name) }}
+                  <button type="button" class="empty__clear" (click)="clearFilters()">{{ t().menu.showAll }}</button>
                 </p>
               }
 
@@ -82,8 +82,8 @@
   }
 
   <div class="legend" appReveal>
-    <span><app-dish-mark kind="favourite" aria-hidden="true" />House favourite</span>
-    <span><app-dish-mark kind="vegetarian" aria-hidden="true" />Vegetarian</span>
-    <span>Allergies: ask your server and we’ll walk you through every dish.</span>
+    <span><app-dish-mark kind="favourite" aria-hidden="true" />{{ t().menu.favourite }}</span>
+    <span><app-dish-mark kind="vegetarian" aria-hidden="true" />{{ t().menu.vegetarian }}</span>
+    <span>{{ t().menu.allergies }}</span>
   </div>
 </div>

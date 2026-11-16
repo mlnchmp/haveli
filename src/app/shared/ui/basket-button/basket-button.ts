@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Tiffin } from '../tiffin/tiffin';
 import { Tone } from '../tone';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 /**
  * Square notched button with the tiffin icon and a crimson count badge that pops
@@ -28,12 +29,10 @@ import { Tone } from '../tone';
   `,
 })
 export class BasketButton {
+  private readonly t = inject(I18n).t;
   /** Number of items in the basket. */
   readonly count = input(0);
   readonly tone = input<Tone>('dark');
 
-  protected readonly label = computed(() => {
-    const n = this.count();
-    return `Your order, ${n} ${n === 1 ? 'item' : 'items'}`;
-  });
+  protected readonly label = computed(() => this.t().basket.yourOrder(this.count(), ''));
 }

@@ -1,15 +1,34 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { computed, DOCUMENT, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { MenuItem } from '../menu/menu.model';
 import { MenuService } from '../menu/menu.service';
 import { ORDER_CONFIG } from './order.config';
-import { BasketLine, OrderDetails, OrderMode, OrderPayload, SentOrder } from './order.model';
+import {
+  BasketLine,
+  OrderDetails,
+  OrderErrorCode,
+  OrderMode,
+  OrderRequest,
+  OrderResponse,
+  SentOrder,
+} from './order.model';
+import { MAX_QTY } from './order.rules';
 import { recommend } from './recommend';
 
 const STORAGE_KEY = 'haveli.basket';
-/** Most of one dish a single order can hold. */
-export const MAX_QTY = 30;
+export { MAX_QTY };
+
+const ERROR_CODES: readonly OrderErrorCode[] = ['invalid', 'verify', 'rate', 'minimum', 'unavailable', 'send'];
+const isErrorCode = (code: unknown): code is OrderErrorCode =>
+  ERROR_CODES.includes(code as OrderErrorCode);
+
+/** Sending failed; `code` says why, for the message shown to the guest. */
+export class OrderError extends Error {
+  constructor(readonly code: OrderErrorCode) {
+    super(`Order not sent: ${code}`);
+  }
+}
 
 interface Stored {
   lines: BasketLine[];
@@ -145,25 +164,31 @@ export class BasketService {
   }
 
   /**
-   * Send the order to the configured endpoint (or, with none, just accept it),
-   * then empty the tiffin. Rejects if the endpoint fails; the basket is kept.
+   * Send the order to the order worker, which prices it, emails the kitchen and
+   * emails the guest a confirmation; then empty the tiffin. If it fails the basket
+   * is kept and this rejects with an `OrderError` saying why.
    */
-  async send(details: OrderDetails): Promise<SentOrder> {
+  async send(
+    details: OrderDetails,
+    check: Pick<OrderRequest, 'lang' | 'token' | 'website'>,
+  ): Promise<SentOrder> {
     const mode = this.mode();
-    const items = this.lines();
-    const total = this.total();
-    const payload: OrderPayload = {
+    const request: OrderRequest = {
       ...details,
+      ...check,
       address: mode === 'delivery' ? details.address : '',
       mode,
-      items,
-      total,
+      items: this.lines().map(({ id, qty }) => ({ id, qty })),
     };
-    if (this.config.endpoint) {
-      await firstValueFrom(this.http.post(this.config.endpoint, payload));
+    let response: OrderResponse;
+    try {
+      response = await firstValueFrom(this.http.post<OrderResponse>(this.config.endpoint, request));
+    } catch (error) {
+      const code = error instanceof HttpErrorResponse ? error.error?.error : undefined;
+      throw new OrderError(isErrorCode(code) ? code : 'send');
     }
     this.clear();
-    return { phone: details.phone, items, total };
+    return { ...response, phone: details.phone, email: details.email };
   }
 
   private restore(): Stored {

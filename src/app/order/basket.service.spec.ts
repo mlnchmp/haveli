@@ -3,14 +3,22 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { CATEGORIES_CSV_URL, MENU_CSV_URL } from '../menu/menu.service';
-import { BasketService, MAX_QTY } from './basket.service';
+import { BasketService, MAX_QTY, OrderError } from './basket.service';
 import { DEFAULT_ORDER_CONFIG, ORDER_CONFIG } from './order.config';
 
 const naan = { id: 'garlic-naan', name: 'Garlic naan', priceRon: 17 };
 const tikka = { id: 'chicken-tikka', name: 'Chicken tikka', priceRon: 48 };
-const details = { name: 'Ana', phone: '0721 000 000', address: 'Strada X 1', when: 'In 1 hour', notes: '' };
+const details = {
+  name: 'Ana',
+  phone: '0721 000 000',
+  email: 'ana@example.com',
+  address: 'Strada X 1',
+  when: '1h' as const,
+  notes: '',
+};
+const check = { lang: 'en' as const, token: 'tok', website: '' };
 
-function setup(endpoint = '') {
+function setup(endpoint = '/api/order') {
   TestBed.configureTestingModule({
     providers: [
       provideHttpClient(),
@@ -99,29 +107,40 @@ desserts,mango-kulfi,Mango kulfi,,20.00,,100,,yes,no,no
     expect(basket.suggestions().map((i) => i.id)).toEqual(['raita']);
   });
 
-  it('accepts an order without an endpoint and empties the tiffin', async () => {
-    const { basket } = setup();
-    basket.change(tikka, 2);
-    const sent = await basket.send(details);
-    expect(sent).toEqual({ phone: details.phone, items: [{ id: 'chicken-tikka', name: 'Chicken tikka', price: 48, qty: 2 }], total: 96 });
-    expect(basket.isEmpty()).toBe(true);
-  });
-
-  it('posts the order to the endpoint and keeps the basket if it fails', async () => {
-    const { basket, http } = setup('/api/orders');
+  it('posts only ids and quantities, and keeps the basket with a reason if it fails', async () => {
+    const { basket, http } = setup();
     basket.change(tikka, 2);
     basket.setMode('collection');
 
-    const failing = basket.send(details);
-    const req = http.expectOne('/api/orders');
-    expect(req.request.body).toMatchObject({ mode: 'collection', address: '', total: 96 });
-    req.flush('no', { status: 500, statusText: 'Error' });
-    await expect(failing).rejects.toBeTruthy();
+    const failing = basket.send(details, check);
+    const req = http.expectOne('/api/order');
+    expect(req.request.body).toEqual({
+      ...details,
+      ...check,
+      address: '',
+      mode: 'collection',
+      items: [{ id: 'chicken-tikka', qty: 2 }],
+    });
+    req.flush({ error: 'rate' }, { status: 429, statusText: 'Too Many Requests' });
+    await expect(failing).rejects.toEqual(new OrderError('rate'));
     expect(basket.count()).toBe(2);
+  });
 
-    const ok = basket.send(details);
-    http.expectOne('/api/orders').flush({});
-    await ok;
+  it('empties the tiffin once the worker has the order', async () => {
+    const { basket, http } = setup();
+    basket.change(tikka, 2);
+    const ok = basket.send(details, check);
+    const priced = { ref: 'HV-ABCDE', items: [{ id: 'chicken-tikka', name: 'Chicken tikka', price: 48, qty: 2 }], total: 96, emailed: true };
+    http.expectOne('/api/order').flush(priced);
+    expect(await ok).toEqual({ ...priced, phone: details.phone, email: details.email });
     expect(basket.isEmpty()).toBe(true);
+  });
+
+  it('reports an unknown failure as "send"', async () => {
+    const { basket, http } = setup();
+    basket.change(tikka, 1);
+    const failing = basket.send(details, check);
+    http.expectOne('/api/order').error(new ProgressEvent('offline'));
+    await expect(failing).rejects.toEqual(new OrderError('send'));
   });
 });

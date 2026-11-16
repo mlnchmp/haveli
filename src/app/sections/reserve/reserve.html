@@ -4,9 +4,9 @@
     <img class="glow" src="assets/images/reserve/glow.svg" alt="" width="840" height="740" />
 
     <div class="copy">
-      <h2 app-split-title id="reserve-title" class="title" text="Your table at Haveli"></h2>
+      <h2 app-split-title id="reserve-title" class="title" [text]="t().reserve.title"></h2>
       <p class="lead" appReveal>
-        Reserve online through ialoc in a few taps, or call us and we’ll keep a table warm.
+        {{ t().reserve.lead }}
       </p>
 
       <div class="actions" appReveal style="--d: 120ms">
@@ -14,7 +14,7 @@
           app-button
           class="cta"
           variant="cream"
-          label="Reserve on ialoc"
+          [label]="t().reserve.cta"
           [magnetic]="true"
           [href]="ialocUrl"
           target="_blank"

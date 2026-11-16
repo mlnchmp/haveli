@@ -1,11 +1,12 @@
 import { InjectionToken } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { DELIVERY_MINIMUM } from './order.rules';
 
 export interface OrderConfig {
-  /**
-   * URL that accepts the order as JSON (POST). Left empty, the basket runs as a
-   * design preview and nothing leaves the browser.
-   */
+  /** URL of the order worker (`worker/`), which checks the order and emails it. */
   endpoint: string;
+  /** Cloudflare Turnstile site key (public) for the bot check at checkout. */
+  turnstileSiteKey: string;
   /** Minimum order for delivery, in lei. 0 for no minimum. */
   minimum: number;
   /** Phone number shown when sending fails. */
@@ -18,8 +19,9 @@ export interface OrderConfig {
 }
 
 export const DEFAULT_ORDER_CONFIG: OrderConfig = {
-  endpoint: '',
-  minimum: 70,
+  endpoint: '/api/order',
+  turnstileSiteKey: environment.turnstileSiteKey,
+  minimum: DELIVERY_MINIMUM,
   phone: '021 211 03 90',
   suggestions: [
     'garlic-naan',

@@ -1,28 +1,27 @@
 <div class="wrap grid">
   <div class="copy">
-    <p class="eyebrow" appReveal>Delivery</p>
-    <h2 app-split-title id="delivery-title" class="title" text="Haveli, at your door"></h2>
+    <p class="eyebrow" appReveal>{{ t().delivery.eyebrow }}</p>
+    <h2 app-split-title id="delivery-title" class="title" [text]="t().delivery.title"></h2>
     <p class="lead" appReveal>
-      Free delivery in Bucharest across the shaded zone. The delivery cost depends on your order
-      and your area, and we tell you when we call to confirm.
+      {{ t().delivery.lead }}
     </p>
 
     <dl class="facts" appReveal style="--d: 80ms">
       <div>
-        <dt>Minimum order</dt>
+        <dt>{{ t().delivery.minimum }}</dt>
         <dd>{{ minimum }}<small>lei</small></dd>
       </div>
       <div>
-        <dt>Tuesday to Sunday</dt>
+        <dt>{{ t().delivery.days }}</dt>
         <dd>12–22<small>h</small></dd>
       </div>
       <div>
-        <dt>Inside the zone</dt>
-        <dd>Free</dd>
+        <dt>{{ t().delivery.inZone }}</dt>
+        <dd>{{ t().delivery.free }}</dd>
       </div>
     </dl>
 
-    <p class="areas-title" id="areas-title" appReveal style="--d: 140ms">We deliver to</p>
+    <p class="areas-title" id="areas-title" appReveal style="--d: 140ms">{{ t().delivery.areas }}</p>
     <ul class="areas" aria-labelledby="areas-title" appReveal style="--d: 180ms">
       @for (area of areas; track area.id) {
         <li>
@@ -45,14 +44,14 @@
       <a
         app-button
         variant="cream"
-        label="Order online"
+        [label]="t().common.orderOnline"
         icon="basket"
         [magnetic]="true"
         href="#menu"
         (click)="toMenu($event)"
       ></a>
       <a app-link tone="cream" [arrow]="false" href="tel:+40212110390">
-        <app-icon name="phone" class="phone" />Or call 021 211 03 90
+        <app-icon name="phone" class="phone" />{{ t().delivery.call }}
       </a>
     </div>
   </div>
@@ -63,10 +62,11 @@
       [zone]="zone"
       [areas]="areas"
       [(hot)]="hot"
-      label="Map of the free delivery zone in central and eastern Bucharest, from Victoriei and Unirii in the west to Colentina and Iancului in the east, with Haveli on Strada Episcopul Radu in the middle."
+      [label]="t().delivery.map"
+      [keyLabel]="t().map.key"
     />
     <a app-link tone="cream" class="osm" [href]="areaUrl" target="_blank" rel="noopener">
-      Open the area in OpenStreetMap
+      {{ t().delivery.openArea }}
     </a>
   </div>
 </div>

@@ -23,8 +23,16 @@
   align-items: start;
 }
 
+// The seal turns to face the mouse (see Footer.tilt); its transform is written from TS.
+.seal {
+  width: fit-content;
+  perspective: 520px;
+}
+
 .seal app-logo {
   --logo-size: clamp(170px, 18vw, 240px);
+
+  will-change: transform;
 
   // The brand seal shadow, scaled with the mark (26px offset, 36px blur at 240px).
   filter: drop-shadow(

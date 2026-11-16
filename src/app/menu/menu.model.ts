@@ -1,3 +1,12 @@
+/**
+ * Romanian name and description from the `name_ro` / `description_ro` columns.
+ * Either may be empty, in which case the English one is shown.
+ */
+export interface Translation {
+  name: string;
+  description: string;
+}
+
 /** A single dish or drink from `public/data/menu.csv`. */
 export interface MenuItem {
   /** Slug from the `item` column, e.g. `chicken-tikka`. Unique within the menu. */
@@ -8,6 +17,8 @@ export interface MenuItem {
   name: string;
   /** One-line description; empty when there is none. */
   description: string;
+  /** Romanian text, when the row has it. `MenuService` swaps it in for the current language. */
+  ro?: Translation;
   /** Price in Romanian lei. */
   priceRon: number;
   /** Number of pieces per serving, if specified. */
@@ -30,6 +41,8 @@ export interface MenuCategory {
   name: string;
   /** One-line introduction shown under the heading; may be empty. */
   description: string;
+  /** Romanian text, when the row has it. */
+  ro?: Translation;
   kind: 'food' | 'drinks';
 }
 

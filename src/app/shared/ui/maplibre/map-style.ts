@@ -129,10 +129,17 @@ const PAINT: readonly [string, ColorPaintProperty, keyof Palette][] = [
   ['label_city', 'text-halo-color', 'halo'],
 ];
 
-/** Layers left out of the night map: street and place names would crowd the zone's own labels. */
+/**
+ * Layers left out of the night map: street and place names would crowd the zone's own
+ * labels, and the white road-number shields read as stray UI, clipped at the card's edges.
+ */
 const HIDDEN: Record<MapTheme, readonly string[]> = {
   cream: [],
   night: [
+    'highway-shield-non-us',
+    'highway-shield-us-interstate',
+    'road_shield_us',
+    'airport',
     'highway-name-path',
     'highway-name-minor',
     'label_other',

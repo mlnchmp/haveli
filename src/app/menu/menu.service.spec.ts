@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { LanguageService } from '../core/language.service';
 import { CATEGORIES_CSV_URL, MENU_CSV_URL, MenuService } from './menu.service';
 
 const MENU = `category,item,name,description,price_ron,pieces,weight_g,volume_ml,vegetarian,favourite,available
@@ -41,6 +42,30 @@ describe('MenuService', () => {
     http.expectOne(CATEGORIES_CSV_URL).flush(categories);
     await TestBed.inject(ApplicationRef).whenStable();
   }
+
+  it('swaps in the Romanian text for the current language, falling back to English', async () => {
+    await respond(
+      `category,item,name,description,name_ro,description_ro,price_ron
+starters,vegetable-samosa,Vegetable samosa,Flaky pastry,Samosa cu legume,,28
+starters,naan,Naan,Plain bread,,,10
+`,
+      `id,name,description,name_ro,description_ro,kind
+starters,Starters,To start.,Aperitive,Pentru început.,food
+`,
+    );
+    const language = TestBed.inject(LanguageService);
+
+    language.set('ro');
+    expect(service.items().map((i) => [i.name, i.description])).toEqual([
+      ['Samosa cu legume', 'Flaky pastry'],
+      ['Naan', 'Plain bread'],
+    ]);
+    expect(service.sections()[0]).toMatchObject({ name: 'Aperitive', description: 'Pentru început.' });
+
+    language.set('en');
+    expect(service.items()[0].name).toBe('Vegetable samosa');
+    expect(service.sections()[0].name).toBe('Starters');
+  });
 
   it('is empty and loading before the CSV arrives', async () => {
     TestBed.tick();

@@ -1,7 +1,17 @@
 import { httpResource } from '@angular/common/http';
-import { computed, Injectable, Signal } from '@angular/core';
+import { computed, inject, Injectable, Signal } from '@angular/core';
+import { Lang, LanguageService } from '../core/language.service';
 import { nameFromSlug, parseCategoriesCsv, parseMenuCsv } from './menu-csv.parser';
 import { MenuCategory, MenuItem, MenuSection } from './menu.model';
+
+/** Name and description in the given language; English when a translation is missing. */
+function localize<T extends MenuItem | MenuCategory>(entry: T, lang: Lang): T {
+  const ro = lang === 'ro' ? entry.ro : undefined;
+  if (!ro) {
+    return entry;
+  }
+  return { ...entry, name: ro.name || entry.name, description: ro.description || entry.description };
+}
 
 /** Served from `public/data/`. */
 export const MENU_CSV_URL = 'data/menu.csv';
@@ -9,6 +19,7 @@ export const CATEGORIES_CSV_URL = 'data/categories.csv';
 
 /**
  * Loads the restaurant menu from the CSV files once per app and exposes it as signals.
+ * Names and descriptions follow the visitor's language (`name_ro` / `description_ro`).
  *
  * ```ts
  * private readonly menu = inject(MenuService);
@@ -17,6 +28,7 @@ export const CATEGORIES_CSV_URL = 'data/categories.csv';
  */
 @Injectable({ providedIn: 'root' })
 export class MenuService {
+  private readonly lang = inject(LanguageService).current;
   private readonly menuResource = httpResource.text(() => MENU_CSV_URL, {
     parse: parseMenuCsv,
     defaultValue: [],
@@ -33,9 +45,12 @@ export class MenuService {
   readonly error = this.menuResource.error;
 
   /** Every item, in file order. Empty while loading or if loading failed. */
-  readonly items: Signal<MenuItem[]> = computed(() =>
-    this.menuResource.hasValue() ? this.menuResource.value() : [],
-  );
+  readonly items: Signal<MenuItem[]> = computed(() => {
+    const lang = this.lang();
+    return this.menuResource.hasValue()
+      ? this.menuResource.value().map((item) => localize(item, lang))
+      : [];
+  });
 
   /** Items with `available = yes`. */
   readonly availableItems = computed(() => this.items().filter((item) => item.available));
@@ -63,8 +78,9 @@ export class MenuService {
    * their slug. Empty categories are left out.
    */
   readonly sections: Signal<MenuSection[]> = computed(() => {
+    const lang = this.lang();
     const known: MenuCategory[] = this.categoryResource.hasValue()
-      ? this.categoryResource.value()
+      ? this.categoryResource.value().map((category) => localize(category, lang))
       : [];
     const byId = new Map(known.map((c) => [c.id, c]));
     const extra = this.categories()

@@ -1,15 +1,15 @@
-id,name,description,kind
-starters,Starters,"From the tandoor and the kadhai, to start the table.",food
-salad-and-yoghurt,Salad and yoghurt,Something cool beside the heat.,food
-vegetables,Vegetables,"Potatoes, peas and greens, cooked the home way.",food
-vegetarian-dishes,Vegetarian,"Paneer, lentils and chickpeas. Every dish here is meat-free.",food
-chicken-dishes,Chicken,"Eleven ways with chicken, from korma to vindaloo.",food
-lamb-dishes,Lamb,"Slow gravies and minced keema, all at 200 g a portion.",food
-fish-and-prawns,Fish and prawns,Fish fillet and prawns in classic gravies.,food
-rice,Rice and biryani,"Basmati every way: plain, perfumed, or layered as biryani.",food
-indian-bread,Indian bread,Slapped onto the tandoor wall and pulled out blistered.,food
-desserts,Dessert,"Three classics, twenty lei each.",food
-indian-drinks,Indian drinks,,drinks
-mineral-water-and-soft-drinks,Water and soft drinks,,drinks
-fruit-juices,Fruit juices,,drinks
-coffee-and-tea,Coffee and tea,,drinks
+id,name,description,name_ro,description_ro,kind
+starters,Starters,"From the tandoor and the kadhai, to start the table.",Aperitive,"Din tandoor și din kadai, ca să începem masa.",food
+salad-and-yoghurt,Salad and yoghurt,Something cool beside the heat.,Salate și iaurt,Ceva răcoros lângă căldură.,food
+vegetables,Vegetables,"Potatoes, peas and greens, cooked the home way.",Legume,"Cartofi, mazăre și verdețuri, gătite ca acasă.",food
+vegetarian-dishes,Vegetarian,"Paneer, lentils and chickpeas. Every dish here is meat-free.",Vegetariene,"Paneer, linte și năut. Niciun fel de aici nu are carne.",food
+chicken-dishes,Chicken,"Eleven ways with chicken, from korma to vindaloo.",Pui,"Unsprezece feluri cu pui, de la korma la vindaloo.",food
+lamb-dishes,Lamb,"Slow gravies and minced keema, all at 200 g a portion.",Miel,"Sosuri gătite încet și keema tocată, toate la 200 g porția.",food
+fish-and-prawns,Fish and prawns,Fish fillet and prawns in classic gravies.,Pește și creveți,File de pește și creveți în sosuri clasice.,food
+rice,Rice and biryani,"Basmati every way: plain, perfumed, or layered as biryani.",Orez și biryani,"Basmati în toate felurile: simplu, parfumat sau în straturi, ca biryani.",food
+indian-bread,Indian bread,Slapped onto the tandoor wall and pulled out blistered.,Pâine indiană,Lipită de peretele tandoorului și scoasă cu bășici.,food
+desserts,Dessert,"Three classics, twenty lei each.",Desert,"Trei clasice, douăzeci de lei fiecare.",food
+indian-drinks,Indian drinks,,Băuturi indiene,,drinks
+mineral-water-and-soft-drinks,Water and soft drinks,,Apă și răcoritoare,,drinks
+fruit-juices,Fruit juices,,Sucuri de fructe,,drinks
+coffee-and-tea,Coffee and tea,,Cafea și ceai,,drinks

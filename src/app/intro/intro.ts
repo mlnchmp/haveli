@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { environment } from '../../environments/environment';
+import { I18n } from '../core/i18n/i18n.service';
 
 const SEEN_KEY = 'haveli-intro';
 const EASE_OUT = 'cubic-bezier(.23, 1, .32, 1)';
@@ -77,6 +78,7 @@ interface Mote {
   },
 })
 export class Intro {
+  protected readonly t = inject(I18n).t;
   /** Emits as the intro starts fading: the moment the page underneath should begin its entrance. */
   readonly reveal = output<void>();
   /** Emits once the doors have opened and the intro has faded away. */

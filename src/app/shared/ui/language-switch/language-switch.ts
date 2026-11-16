@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import type { Lang } from '../../../core/language.service';
 import { Tone } from '../tone';
+import { I18n } from '../../../core/i18n/i18n.service';
 
 /**
  * RO / EN pill switch. A brass (dark ground) or crimson (cream ground) pill slides
@@ -12,7 +13,7 @@ import { Tone } from '../tone';
   styleUrl: './language-switch.scss',
   host: {
     role: 'group',
-    'aria-label': 'Language',
+    '[attr.aria-label]': 't().navbar.language',
     '[attr.data-tone]': 'tone()',
     '[attr.data-value]': 'value()',
   },
@@ -32,6 +33,7 @@ import { Tone } from '../tone';
   `,
 })
 export class LanguageSwitch {
+  protected readonly t = inject(I18n).t;
   readonly value = input<Lang>('en');
   readonly tone = input<Tone>('dark');
   readonly valueChange = output<Lang>();
