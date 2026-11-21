@@ -32,13 +32,16 @@
   }
 }
 
-// Warm lattice, exported per breakpoint. Kept at its own proportions and pinned to
-// the right; its left side fades to nothing, so wider cards simply show more crimson.
+// Warm brass lattice: the square 56px jaali tile, pinned to the right and fading in
+// from the left. Same tile at every size, so it's never squeezed; wider cards simply
+// show more crimson on the left.
 .jaali {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url('/assets/images/reserve/jaali-desktop.svg') right top / auto 100% no-repeat;
+  background: url('/assets/patterns/jaali-warm-line.svg') right top / var(--jaali-size) var(--jaali-size) repeat;
+  opacity: 0.62;
+  mask-image: linear-gradient(to left, #000 260px, transparent 590px);
   pointer-events: none;
 }
 
@@ -182,7 +185,7 @@
   }
 
   .jaali {
-    background-image: url('/assets/images/reserve/jaali-tablet.svg');
+    mask-image: linear-gradient(90deg, transparent 30%, #000 70%);
   }
 
   .glow {
@@ -216,10 +219,6 @@
 
     gap: var(--space-24);
     padding: var(--space-48) var(--space-24);
-  }
-
-  .jaali {
-    background-image: url('/assets/images/reserve/jaali-phone.svg');
   }
 
   .glow {

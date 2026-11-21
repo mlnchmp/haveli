@@ -13,7 +13,8 @@
   overflow: hidden;
   background: var(--ground);
   color: var(--ink);
-  transform: rotate(var(--tilt, 0deg));
+  // --tilt-scale lets a page steepen the tilt on narrow screens (see the dish bands).
+  transform: rotate(calc(var(--tilt, 0deg) * var(--tilt-scale, 1)));
 }
 
 :host([data-tone='crimson']) {

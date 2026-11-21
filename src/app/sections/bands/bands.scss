@@ -16,8 +16,20 @@
   translate: 0 -50%;
 }
 
+// The bands cross in an X. On narrow screens a small tilt barely separates them and
+// the crimson one hides the gold, so the tilt grows as the screen narrows.
+@include bp.tablet {
+  .band {
+    --tilt-scale: 1.45;
+  }
+}
+
 @include bp.phone {
   :host {
     height: 170px;
+  }
+
+  .band {
+    --tilt-scale: 2.1;
   }
 }
