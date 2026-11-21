@@ -81,6 +81,28 @@
   }
 }
 
+// Review link with Tripadvisor's owl eyes.
+.list a.tripadvisor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.tripadvisor__eyes {
+  width: 22px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: #34e0a1; // Tripadvisor green
+  stroke-width: 1.6;
+  stroke-linecap: round;
+
+  .pupil {
+    fill: #34e0a1;
+    stroke: none;
+  }
+}
+
 // ---------- Legal ----------
 .legal {
   @include type.text-caption;

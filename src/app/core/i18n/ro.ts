@@ -214,6 +214,7 @@ export const ro: Messages = {
   },
 
   footer: {
+    tripadvisor: 'Citește recenziile noastre pe Tripadvisor',
     visit: 'Vizitează-ne',
     page: 'Pe această pagină',
     contact: 'Contact',

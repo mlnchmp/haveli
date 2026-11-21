@@ -222,6 +222,7 @@ export const en = {
     contact: 'Get in touch',
     rights: (year: number) => `© ${year} Haveli Indian Restaurant`,
     place: 'Strada Episcopul Radu 3 · Bucharest',
+    tripadvisor: 'Read our reviews on Tripadvisor',
   },
 
   basket: {

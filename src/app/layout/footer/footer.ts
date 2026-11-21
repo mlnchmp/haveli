@@ -6,6 +6,10 @@ import { Logo } from '../../shared/ui/logo/logo';
 import { BOOK_ITEM, NAV_ITEMS } from '../navbar/nav-items';
 import { I18n } from '../../core/i18n/i18n.service';
 
+/** Haveli's page on Tripadvisor, where guests can read and leave reviews. */
+export const TRIPADVISOR_URL =
+  'https://www.tripadvisor.com/Restaurant_Review-g294458-d802184-Reviews-Haveli-Bucharest.html';
+
 /** Largest tilt of the seal toward the pointer, in degrees. */
 const TILT = 18;
 /** Largest lean of the seal toward the pointer, in px. */
@@ -63,6 +67,19 @@ const FOLLOW = 0.1;
             </li>
             <li><a href="tel:+40212110390">021 211 03 90</a></li>
             <li><a href="tel:+40721721640">0721 721 640</a></li>
+            <li>
+              <a class="tripadvisor" [href]="tripadvisor" target="_blank" rel="noopener" [attr.aria-label]="t().footer.tripadvisor">
+                <!-- Tripadvisor's owl eyes -->
+                <svg class="tripadvisor__eyes" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+                  <circle cx="6.5" cy="9" r="5.2" />
+                  <circle cx="17.5" cy="9" r="5.2" />
+                  <circle class="pupil" cx="6.5" cy="9" r="2.1" />
+                  <circle class="pupil" cx="17.5" cy="9" r="2.1" />
+                  <path d="M3 3.6C5.8 1.6 8.9.8 12 .8s6.2.8 9 2.8" />
+                </svg>
+                Tripadvisor
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -80,6 +97,7 @@ export class Footer {
   protected readonly book = BOOK_ITEM;
   protected readonly year = new Date().getFullYear();
   protected readonly nutrition = NUTRITION_PDF;
+  protected readonly tripadvisor = TRIPADVISOR_URL;
 
   private readonly scroll = inject(ScrollService);
   private readonly win = inject(DOCUMENT).defaultView;
