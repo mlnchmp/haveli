@@ -1,6 +1,6 @@
 /**
- * The nutrition facts for the menu: a PDF scan of the printed labels, served from
- * `public/assets/docs/`. To update it, replace the file and keep this path (or
- * change it here; the site, the footer and the QR menu all link through this).
+ * The nutrition facts booklet, built from `nutrition/nutrition.txt` with
+ * `npm run nutrition` (which writes this file and stamps it with the current year).
+ * The menu legend, the footer and the QR menu all link through this path.
  */
-export const NUTRITION_PDF = 'assets/docs/haveli-nutrition-2025.pdf';
+export const NUTRITION_PDF = 'assets/docs/haveli-nutrition.pdf';

@@ -282,13 +282,13 @@ Resend's own log of every email it sent or refused: <https://resend.com/emails>.
 
 ## Other things you might change
 
-| What                                                                          | Where                                                                                               |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| QR table menu (`/menu`, what the table QR codes open)                         | `src/app/pages/qr-menu/`; it reads the same `menu.csv`, its text is `qrMenu` in the i18n files      |
-| Nutrition facts PDF (linked from the menu legend, the footer and the QR menu) | `public/assets/docs/haveli-nutrition-2025.pdf`; the path is set once in `src/app/menu/nutrition.ts` |
-| All site text (English / Romanian)                                            | `src/app/core/i18n/en.ts`, `src/app/core/i18n/ro.ts`                                                |
-| Delivery minimum, max quantities, order times                                 | `src/app/order/order.rules.ts` (used by the site and the worker)                                    |
-| Phone number shown when ordering fails                                        | `src/app/order/order.config.ts` (and the text in the i18n files)                                    |
-| "Goes well with" pairings                                                     | `src/app/order/pairings.ts`                                                                         |
-| Email templates                                                               | `worker/email/`                                                                                     |
-| Images                                                                        | `public/assets/images/`                                                                             |
+| What                                                                          | Where                                                                                                                                                                                 |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| QR table menu (`/menu`, what the table QR codes open)                         | `src/app/pages/qr-menu/`; it reads the same `menu.csv`, its text is `qrMenu` in the i18n files                                                                                        |
+| Nutrition facts PDF (linked from the menu legend, the footer and the QR menu) | Edit `nutrition/nutrition.txt`, then `npm run nutrition`: it rebuilds `public/assets/docs/haveli-nutrition.pdf` with the current year. The link is set in `src/app/menu/nutrition.ts` |
+| All site text (English / Romanian)                                            | `src/app/core/i18n/en.ts`, `src/app/core/i18n/ro.ts`                                                                                                                                  |
+| Delivery minimum, max quantities, order times                                 | `src/app/order/order.rules.ts` (used by the site and the worker)                                                                                                                      |
+| Phone number shown when ordering fails                                        | `src/app/order/order.config.ts` (and the text in the i18n files)                                                                                                                      |
+| "Goes well with" pairings                                                     | `src/app/order/pairings.ts`                                                                                                                                                           |
+| Email templates                                                               | `worker/email/`                                                                                                                                                                       |
+| Images                                                                        | `public/assets/images/`                                                                                                                                                               |

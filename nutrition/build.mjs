@@ -1,6 +1,8 @@
 // Builds the Haveli nutrition booklet (A4 PDF) from nutrition.txt.
 //
-//   npm run nutrition            → nutrition/haveli-nutrition-2025.pdf
+//   npm run nutrition            → public/assets/docs/haveli-nutrition.pdf (the file the site links to)
+//
+// The year on the cover and footers is the current year; set NUTRITION_YEAR=2027 to override.
 //
 // Renders an HTML page in the site's brand (Rozha One + Mukta, crimson, brass, cream,
 // the colour strips of the site intro and the seal) and prints it with headless Chrome.
@@ -13,9 +15,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
-const YEAR = 2025;
+const YEAR = Number(process.env.NUTRITION_YEAR) || new Date().getFullYear();
+const NAME = 'Haveli Indian / Pakistan Restaurant';
 const OUT_HTML = join(here, 'build', 'nutrition.html');
-const OUT_PDF = join(here, `haveli-nutrition-${YEAR}.pdf`);
+// No year in the file name, so the site's link never has to change.
+const OUT_PDF = join(root, 'public', 'assets', 'docs', 'haveli-nutrition.pdf');
 
 // ---------- Parse ----------
 
@@ -145,7 +149,7 @@ function render(sections) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Haveli · Nutrition facts ${YEAR}</title>
+<title>${NAME} · Nutrition facts ${YEAR}</title>
 <style>
   ${fontFaces()}
   :root {
@@ -158,7 +162,7 @@ function render(sections) {
     size: A4;
     margin: 14mm 13mm 16mm;
     background: var(--yogurt);
-    @bottom-left { content: 'Haveli · Nutrition facts ${YEAR}'; font: 500 7.5pt var(--text); color: #8a7f73; }
+    @bottom-left { content: '${NAME} · Nutrition facts ${YEAR}'; font: 500 7.5pt var(--text); color: #8a7f73; }
     @bottom-right { content: counter(page) ' / ' counter(pages); font: 500 7.5pt var(--text); color: #8a7f73; }
   }
   @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
@@ -246,7 +250,7 @@ function render(sections) {
   <section class="cover">
     <div class="band">${['#a61c2e', '#861525', '#6a0f1d', '#191c1e', '#191c1e', '#6a0f1d', '#861525', '#a61c2e'].map((c) => `<i style="background:${c}"></i>`).join('')}</div>
     <img class="seal" src="${asset('assets/logo/haveli-yogurt.svg')}" alt="Haveli">
-    <p class="kicker">Haveli Indian Restaurant · ${YEAR}</p>
+    <p class="kicker">${NAME} · ${YEAR}</p>
     <h1>Nutrition <em>facts</em></h1>
     <p class="lead">Energy, macronutrients and minerals for ${total} dishes from our kitchen, per serving as we serve it. Spice levels and side orders change the numbers a little; ask your server if you need the detail.</p>
     <ol class="contents">${contents}</ol>
