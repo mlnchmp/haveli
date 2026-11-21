@@ -26,7 +26,7 @@ export const ro: Messages = {
     close: 'Închide',
     hours: 'De marți până duminică',
     hoursTime: '12:00 – 23:00',
-    nutrition: 'Valori nutriționale (PDF, 4 MB)',
+    nutrition: 'Valori nutriționale (PDF, 3 MB)',
   },
 
   navbar: {

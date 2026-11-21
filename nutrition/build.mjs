@@ -3,7 +3,7 @@
 //   npm run nutrition            → nutrition/haveli-nutrition-2025.pdf
 //
 // Renders an HTML page in the site's brand (Rozha One + Mukta, crimson, brass, cream,
-// the jaali lattice and the seal) and prints it with headless Chrome.
+// the colour strips of the site intro and the seal) and prints it with headless Chrome.
 // Set CHROME=/path/to/chrome if `google-chrome` isn't on the PATH. Works offline.
 
 import { execFileSync } from 'node:child_process';
@@ -171,26 +171,26 @@ function render(sections) {
 
   /* ---------- Cover ---------- */
   .cover {
-    page: cover; position: relative; height: 297mm; overflow: hidden; padding: 26mm 20mm 20mm;
+    page: cover; position: relative; height: 297mm; overflow: hidden; padding: 42mm 20mm 20mm;
     display: flex; flex-direction: column; background: var(--night); color: #f5efe6;
   }
-  .cover::before {
-    content: ''; position: absolute; inset: 0;
-    background: url('${asset('assets/patterns/jaali.svg')}') 0 0 / 15mm 15mm repeat;
-    opacity: 0.5; -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 62%); mask-image: linear-gradient(200deg, #000 0%, transparent 62%);
-  }
-  .cover::after { content: ''; position: absolute; inset: 7mm; border: 0.3mm solid var(--gold-line); pointer-events: none; }
+  /* The eight brand-colour strips of the site's intro, as a band across the top.
+     Plain solid rectangles only: no patterns, masks or transparency, so viewers draw it instantly. */
+  .cover .band { position: absolute; top: 0; left: 0; right: 0; height: 22mm; display: grid; grid-template-columns: repeat(8, 1fr); }
+  .cover .band i { display: block; }
+  .cover .band i + i { border-left: 0.3mm solid #8a6a45; }
+  .cover::after { content: ''; position: absolute; inset: 29mm 7mm 7mm; border: 0.3mm solid #483e2d; pointer-events: none; }
   .cover > * { position: relative; }
   .cover .seal { width: 46mm; height: 46mm; }
   .cover .kicker { margin-top: auto; color: var(--gold); font: 500 8.5pt var(--text); letter-spacing: 0.22em; text-transform: uppercase; }
   .cover h1 { margin-top: 5mm; font-size: 58pt; line-height: 0.98; letter-spacing: -0.01em; }
   .cover h1 em { font-style: normal; color: var(--gold); }
-  .cover .lead { max-width: 118mm; margin-top: 7mm; color: rgb(245 239 230 / 0.78); font-size: 11.5pt; line-height: 1.55; }
-  .cover .contents { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; margin: 12mm 0 0; padding: 6mm 0 0; border-top: 0.3mm solid var(--gold-line); list-style: none; }
-  .cover .contents a { display: flex; align-items: baseline; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.2mm solid rgb(190 156 99 / 0.18); font: 400 13pt var(--display); }
+  .cover .lead { max-width: 118mm; margin-top: 7mm; color: #c2bdb7; font-size: 11.5pt; line-height: 1.55; }
+  .cover .contents { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; margin: 12mm 0 0; padding: 6mm 0 0; border-top: 0.3mm solid #483e2d; list-style: none; }
+  .cover .contents a { display: flex; align-items: baseline; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.2mm solid #2b2920; font: 400 13pt var(--display); }
   .cover .contents .n { color: var(--crimson-hi); font: 500 8pt var(--text); letter-spacing: 0.06em; }
-  .cover .contents .c { margin-left: auto; color: rgb(245 239 230 / 0.6); font: 400 8.5pt var(--text); }
-  .cover .foot { display: flex; justify-content: space-between; gap: 8mm; margin-top: 12mm; color: rgb(245 239 230 / 0.66); font-size: 8.5pt; }
+  .cover .contents .c { margin-left: auto; color: #979591; font: 400 8.5pt var(--text); }
+  .cover .foot { display: flex; justify-content: space-between; gap: 8mm; margin-top: 12mm; color: #a5a29e; font-size: 8.5pt; }
   .cover .foot b { display: block; color: var(--gold); font-weight: 500; }
 
 
@@ -244,6 +244,7 @@ function render(sections) {
 </head>
 <body>
   <section class="cover">
+    <div class="band">${['#a61c2e', '#861525', '#6a0f1d', '#191c1e', '#191c1e', '#6a0f1d', '#861525', '#a61c2e'].map((c) => `<i style="background:${c}"></i>`).join('')}</div>
     <img class="seal" src="${asset('assets/logo/haveli-yogurt.svg')}" alt="Haveli">
     <p class="kicker">Haveli Indian Restaurant · ${YEAR}</p>
     <h1>Nutrition <em>facts</em></h1>

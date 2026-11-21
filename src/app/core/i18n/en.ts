@@ -28,7 +28,7 @@ export const en = {
     close: 'Close',
     hours: 'Tuesday to Sunday',
     hoursTime: '12:00 to 23:00',
-    nutrition: 'Nutrition facts (PDF, 4 MB)',
+    nutrition: 'Nutrition facts (PDF, 3 MB)',
   },
 
   navbar: {
