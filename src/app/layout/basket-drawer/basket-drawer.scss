@@ -262,6 +262,27 @@
   padding-top: var(--space-16);
 }
 
+// Before the order goes: allergens in the tiffin, how to pay, the terms.
+.info {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-14) var(--space-16);
+  border: 1px solid var(--ink-line);
+  background: var(--yogurt-hi);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+
+  a {
+    color: var(--crimson);
+    font-weight: 500;
+  }
+}
+
+.info__allergens {
+  color: var(--ink);
+}
+
 // Under the email field: where the confirmation goes.
 .hint {
   display: block;

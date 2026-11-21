@@ -1,3 +1,4 @@
+import { isAllergen, sortAllergens } from './allergens';
 import { MenuCategory, MenuItem, Translation } from './menu.model';
 
 const MENU_REQUIRED = ['category', 'item', 'price_ron'] as const;
@@ -9,6 +10,7 @@ const MENU_OPTIONAL = [
   'pieces',
   'weight_g',
   'volume_ml',
+  'allergens',
   'vegetarian',
   'favourite',
   'available',
@@ -69,6 +71,7 @@ export function parseMenuCsv(csv: string): MenuItem[] {
       pieces: toNumber(get('pieces'), 'pieces', 'menu.csv', line),
       weightG: toNumber(get('weight_g'), 'weight_g', 'menu.csv', line),
       volumeMl: toNumber(get('volume_ml'), 'volume_ml', 'menu.csv', line),
+      allergens: toAllergens(get('allergens'), line),
       vegetarian: vegetarian === '' ? null : toBoolean(vegetarian),
       favourite: toBoolean(get('favourite')),
       available: available === '' ? true : toBoolean(available),
@@ -126,6 +129,16 @@ function toNumber(value: string, column: string, file: string, line: number): nu
     throw new Error(`${file} line ${line}: "${column}" is not a number: "${value}"`);
   }
   return n;
+}
+
+/** `gluten milk` → ['gluten', 'milk']. Throws with the line number on an unknown code. */
+function toAllergens(value: string, line: number) {
+  const codes = value.toLowerCase().split(/[\s,;]+/).filter(Boolean);
+  const unknown = codes.filter((c) => !isAllergen(c));
+  if (unknown.length) {
+    throw new Error(`menu.csv line ${line}: unknown allergen "${unknown.join(', ')}"`);
+  }
+  return sortAllergens(codes.filter(isAllergen));
 }
 
 function toBoolean(value: string): boolean {

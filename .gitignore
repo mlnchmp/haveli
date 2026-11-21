@@ -44,3 +44,6 @@ Thumbs.db
 !.dev.vars.example
 .wrangler/
 nutrition/build/
+
+# Browser-testing screenshots and logs
+.playwright-mcp/

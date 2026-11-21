@@ -20,6 +20,7 @@ describe('parseMenuCsv', () => {
         pieces: 2,
         weightG: null,
         volumeMl: null,
+        allergens: [],
         vegetarian: true,
         favourite: false,
         available: true,
@@ -33,11 +34,20 @@ describe('parseMenuCsv', () => {
         pieces: null,
         weightG: null,
         volumeMl: 300,
+        allergens: [],
         vegetarian: null,
         favourite: true,
         available: false,
       },
     ]);
+  });
+
+  it('reads allergens in EU order and rejects unknown codes', () => {
+    const [item] = parseMenuCsv('category,item,price_ron,allergens\nbreads,naan,15,"milk gluten, eggs"');
+    expect(item.allergens).toEqual(['gluten', 'eggs', 'milk']);
+    expect(() => parseMenuCsv('category,item,price_ron,allergens\nbreads,naan,15,dairy')).toThrow(
+      'menu.csv line 2: unknown allergen "dairy"',
+    );
   });
 
   it('only needs category, item and price; the rest falls back to defaults', () => {

@@ -1,3 +1,5 @@
+import type { Allergen } from './allergens';
+
 /**
  * Romanian name and description from the `name_ro` / `description_ro` columns.
  * Either may be empty, in which case the English one is shown.
@@ -27,6 +29,8 @@ export interface MenuItem {
   weightG: number | null;
   /** Serving volume in millilitres, if specified. */
   volumeMl: number | null;
+  /** The EU's 14 declarable allergens this item contains, in Annex II order; empty when none. */
+  allergens: Allergen[];
   /** true / false for food; null when it doesn't apply (drinks). */
   vegetarian: boolean | null;
   /** A house favourite, marked with a star. */

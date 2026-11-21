@@ -1,3 +1,5 @@
+import { allergenList, sortAllergens } from '../../menu/allergens';
+import { MenuService } from '../../menu/menu.service';
 import {
   AnimationCallbackEvent,
   ChangeDetectionStrategy,
@@ -100,6 +102,7 @@ function fieldOk(key: Required, value: string): boolean {
 })
 export class BasketDrawer {
   protected readonly basket = inject(BasketService);
+  private readonly menu = inject(MenuService);
   private readonly scroll = inject(ScrollService);
   private readonly doc = inject(DOCUMENT);
   private readonly dialog = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
@@ -146,6 +149,13 @@ export class BasketDrawer {
     () => this.basket.isEmpty() || this.basket.shortfall() > 0 || this.sending(),
   );
   protected readonly sentTotal = computed(() => lei(this.sent()?.total ?? 0));
+  /** The allergens in everything in the tiffin, from the menu (EU: shown before ordering). */
+  protected readonly orderAllergens = computed(() => {
+    const byId = new Map(this.menu.items().map((item) => [item.id, item]));
+    const codes = sortAllergens(this.basket.lines().flatMap((line) => byId.get(line.id)?.allergens ?? []));
+    const a = this.t().allergens;
+    return codes.length ? a.order(allergenList(codes, a.names)) : a.orderNone;
+  });
 
   private readonly titleEl = viewChild.required<ElementRef<HTMLElement>>('titleText');
   private readonly checkoutView = viewChild.required<ElementRef<HTMLElement>>('checkout');

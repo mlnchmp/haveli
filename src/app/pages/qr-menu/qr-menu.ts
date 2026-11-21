@@ -16,6 +16,7 @@ import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n/i18n.service';
 import { LanguageService } from '../../core/language.service';
 import { matches, REDUCED_MOTION } from '../../core/media';
+import { allergenList } from '../../menu/allergens';
 import { MenuItem, MenuSection } from '../../menu/menu.model';
 import { MenuService } from '../../menu/menu.service';
 import { NUTRITION_PDF } from '../../menu/nutrition';
@@ -131,6 +132,11 @@ export class QrMenu {
 
   protected price(item: MenuItem): string {
     return formatPrice(item.priceRon);
+  }
+
+  /** "Contains gluten, milk". */
+  protected allergens(item: MenuItem): string {
+    return this.t().allergens.contains(allergenList(item.allergens, this.t().allergens.names));
   }
 
   /** "150 g", "2 pieces", "330 ml". */

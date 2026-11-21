@@ -370,6 +370,11 @@
   white-space: nowrap;
 }
 
+.line__allergens {
+  @include type.text-caption;
+  color: var(--crimson-deep);
+}
+
 // ---------- Notes ----------
 .notes {
   position: relative;

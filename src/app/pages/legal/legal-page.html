@@ -1,0 +1,65 @@
+<header class="top">
+  <a routerLink="/" class="top__home" [attr.aria-label]="t().qrMenu.home"><app-logo variant="yogurt" /></a>
+  <app-language-switch [value]="language.current()" (valueChange)="language.set($event)" />
+</header>
+
+<section class="band" aria-labelledby="legal-title">
+  <app-jaali variant="band" />
+  <div class="band__inner">
+    <p class="eyebrow"><span aria-hidden="true">✦</span>{{ t().legal.eyebrow }}<span aria-hidden="true">✦</span></p>
+    <h1 id="legal-title">{{ text().title }}</h1>
+    <p class="lead">{{ text().lead }}</p>
+    <p class="updated">{{ text().updated }}</p>
+  </div>
+</section>
+
+<main class="body">
+  <nav class="contents" [attr.aria-label]="t().legal.contents">
+    <p class="contents__title">{{ t().legal.contents }}</p>
+    <ol>
+      @for (section of text().sections; track section.heading; let i = $index) {
+        <li>
+          <a [href]="'#s-' + (i + 1)" (click)="go($event, i)">
+            <span class="contents__n">{{ number(i) }}</span>{{ section.heading }}
+          </a>
+        </li>
+      }
+    </ol>
+  </nav>
+
+  <article class="sections">
+    @for (section of text().sections; track section.heading; let i = $index) {
+      <section class="section" [id]="'s-' + (i + 1)">
+        <header class="section__head">
+          <span class="section__n" aria-hidden="true">{{ number(i) }}</span>
+          <h2>{{ section.heading }}</h2>
+        </header>
+        @for (paragraph of section.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </section>
+    }
+
+    <aside class="company">
+      <app-jaali variant="band" />
+      <div class="company__inner">
+        <h2>{{ t().legal.company }}</h2>
+        <dl>
+          <dt>{{ company.name }}</dt>
+          <dd>CUI {{ company.cui }}</dd>
+          @if (company.registration) {
+            <dd>{{ company.registration }}</dd>
+          }
+          <dd>{{ company.office }}</dd>
+          <dd>
+            {{ t().legal.phone }} <a [href]="tel">{{ company.phone }}</a>
+          </dd>
+          @if (company.email) {
+            <dd><a [href]="'mailto:' + company.email">{{ company.email }}</a></dd>
+          }
+        </dl>
+        <a class="company__other" [href]="other()">{{ t().legal.other[doc()] }} <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
+  </article>
+</main>

@@ -3,6 +3,7 @@ import { computed, DOCUMENT, effect, inject, Injectable, signal, untracked } fro
 import { firstValueFrom } from 'rxjs';
 import { MenuItem } from '../menu/menu.model';
 import { MenuService } from '../menu/menu.service';
+import { ConsentService } from '../core/consent.service';
 import { ORDER_CONFIG } from './order.config';
 import {
   BasketLine,
@@ -43,7 +44,8 @@ export interface BasketAdd {
 
 /**
  * The tiffin: what the guest has picked, how they want it, and whether the order
- * drawer is open. Remembered in localStorage between visits. Once the menu has
+ * drawer is open. Remembered on the device (between visits only if the visitor accepted;
+ * see ConsentService). Once the menu has
  * loaded, dishes that are no longer on it are dropped and prices are refreshed.
  *
  * ```ts
@@ -54,6 +56,7 @@ export interface BasketAdd {
 @Injectable({ providedIn: 'root' })
 export class BasketService {
   private readonly doc = inject(DOCUMENT);
+  private readonly consent = inject(ConsentService);
   private readonly menu = inject(MenuService);
   private readonly http = inject(HttpClient);
   readonly config = inject(ORDER_CONFIG);
@@ -194,7 +197,7 @@ export class BasketService {
   private restore(): Stored {
     const fallback: Stored = { lines: [], mode: 'delivery' };
     try {
-      const raw = JSON.parse(this.doc.defaultView?.localStorage.getItem(STORAGE_KEY) ?? 'null');
+      const raw = JSON.parse(this.consent.storage()?.getItem(STORAGE_KEY) ?? 'null');
       if (!raw || typeof raw !== 'object') {
         return fallback;
       }
@@ -216,7 +219,7 @@ export class BasketService {
 
   private save(state: Stored): void {
     try {
-      this.doc.defaultView?.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      this.consent.storage()?.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {}
   }
 }

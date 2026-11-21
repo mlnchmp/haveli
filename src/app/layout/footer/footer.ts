@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, DOCUMENT, inject } from '@angular/core';
+import { ANPC_SAL_URL, COMPANY } from '../../core/company';
+import { ConsentService } from '../../core/consent.service';
 import { FINE_POINTER, matches, REDUCED_MOTION } from '../../core/media';
 import { ScrollService } from '../../core/scroll.service';
 import { NUTRITION_PDF } from '../../menu/nutrition';
@@ -85,8 +87,21 @@ const FOLLOW = 0.1;
       </div>
 
       <div class="legal">
-        <p>{{ t().footer.rights(year) }}</p>
-        <p>{{ t().footer.place }}</p>
+        <p class="company">
+          {{ t().footer.rights(year) }} · {{ company.name }} · CUI {{ company.cui }}
+          @if (company.registration) {
+            · {{ company.registration }}
+          }
+          · {{ company.office }}
+        </p>
+        <nav class="legal__links" [attr.aria-label]="t().footer.legal">
+          <a href="/privacy" target="_blank" rel="noopener">{{ t().footer.privacy }}</a>
+          <a href="/terms" target="_blank" rel="noopener">{{ t().footer.terms }}</a>
+          <button type="button" (click)="consent.reopen()">{{ t().consent.settings }}</button>
+          <a class="anpc" [href]="anpc" target="_blank" rel="noopener" [attr.aria-label]="t().footer.anpc">
+            <span class="anpc__mark">ANPC</span><span>SAL</span>
+          </a>
+        </nav>
       </div>
     </div>
   `,
@@ -98,6 +113,9 @@ export class Footer {
   protected readonly year = new Date().getFullYear();
   protected readonly nutrition = NUTRITION_PDF;
   protected readonly tripadvisor = TRIPADVISOR_URL;
+  protected readonly company = COMPANY;
+  protected readonly anpc = ANPC_SAL_URL;
+  protected readonly consent = inject(ConsentService);
 
   private readonly scroll = inject(ScrollService);
   private readonly win = inject(DOCUMENT).defaultView;

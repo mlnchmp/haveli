@@ -142,6 +142,15 @@
             (input)="update('notes', $event)"
           ></textarea>
         </app-field>
+        <div class="info">
+          <p class="info__allergens">{{ orderAllergens() }} {{ t().allergens.orderNote }}</p>
+          <p>{{ t().basket.payment }}</p>
+          <p>
+            {{ t().basket.agreeBefore }}
+            <a href="/terms" target="_blank" rel="noopener">{{ t().basket.terms }}</a>{{ t().basket.agreeMiddle }}
+            <a href="/privacy" target="_blank" rel="noopener">{{ t().basket.privacy }}</a>{{ t().basket.agreeAfter }}
+          </p>
+        </div>
         <!-- Honeypot: hidden from people and screen readers; bots fill it in. -->
         <div class="trap" aria-hidden="true">
           <label for="o-website">Website</label>

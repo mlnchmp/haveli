@@ -114,6 +114,67 @@
   border-top: 1px solid var(--gold-line);
 }
 
+.legal {
+  // Company line, then the legal links, both on the left (clear of the basket button).
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.company {
+  margin: 0;
+}
+
+.legal__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-20);
+
+  a,
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--gold-line);
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    @include bp.hover {
+      color: var(--yogurt);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold-hi);
+      outline-offset: 3px;
+    }
+  }
+}
+
+// ANPC's dispute-resolution link, as a small badge. Swap in ANPC's official SAL
+// pictogram (public/assets/legal/anpc-sal.png) if you have the file.
+.legal__links a.anpc {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+
+  span {
+    padding: 3px 8px;
+  }
+}
+
+.anpc__mark {
+  background: var(--yogurt);
+  color: var(--night);
+}
+
 // ---------- Tablet: seal on its own row, then two columns ----------
 @include bp.tablet {
   .cols {

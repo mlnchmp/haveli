@@ -107,6 +107,12 @@
   color: var(--ink-2);
 }
 
+.allergens {
+  @include type.text-caption;
+  margin-top: 2px;
+  color: var(--crimson-deep);
+}
+
 @media (hover: hover) and (pointer: fine) {
   :host(:hover) {
     .name {

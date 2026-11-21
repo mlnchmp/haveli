@@ -1,3 +1,4 @@
+import { allergenList } from '../../../menu/allergens';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -79,6 +80,9 @@ export function servingText(
     @if (details()) {
       <p class="desc">{{ details() }}</p>
     }
+    @if (allergens()) {
+      <p class="allergens">{{ allergens() }}</p>
+    }
   `,
 })
 export class DishRow {
@@ -94,6 +98,11 @@ export class DishRow {
   protected readonly nameParts = computed(() => {
     const words = this.item().name.trim().split(/\s+/);
     return { head: words.slice(0, -1).join(' '), last: words.at(-1) ?? '' };
+  });
+  /** "Contains gluten, milk", or empty when the dish has none of the 14. */
+  protected readonly allergens = computed(() => {
+    const codes = this.item().allergens ?? [];
+    return codes.length ? this.t().allergens.contains(allergenList(codes, this.t().allergens.names)) : '';
   });
   protected readonly details = computed(() =>
     [this.item().description, servingText(this.item(), this.t().dish.pieces)]

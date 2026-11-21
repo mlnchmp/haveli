@@ -1,4 +1,5 @@
 import { DOCUMENT, effect, inject, Injectable, signal } from '@angular/core';
+import { ConsentService } from './consent.service';
 
 export type Lang = 'en' | 'ro';
 
@@ -11,6 +12,7 @@ const STORAGE_KEY = 'haveli.lang';
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private readonly doc = inject(DOCUMENT);
+  private readonly consent = inject(ConsentService);
 
   readonly current = signal<Lang>(this.initial());
 
@@ -19,7 +21,7 @@ export class LanguageService {
       const lang = this.current();
       this.doc.documentElement.lang = lang;
       try {
-        this.doc.defaultView?.localStorage.setItem(STORAGE_KEY, lang);
+        this.consent.storage()?.setItem(STORAGE_KEY, lang);
       } catch {}
     });
   }
@@ -34,7 +36,7 @@ export class LanguageService {
     try {
       lang = new URLSearchParams(win?.location.search).get('lang');
       if (lang !== 'en' && lang !== 'ro') {
-        lang = win?.localStorage.getItem(STORAGE_KEY) ?? null;
+        lang = this.consent.storage()?.getItem(STORAGE_KEY) ?? null;
       }
     } catch {}
     return lang === 'ro' ? 'ro' : 'en';

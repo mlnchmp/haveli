@@ -115,11 +115,54 @@ export const ro: Messages = {
     clear: 'Șterge căutarea',
     allergiesTitle: 'Alergeni și valori nutriționale',
     allergies:
-      'Te rugăm să-i spui ospătarului despre orice alergie înainte să comanzi. Preparatele noastre pot conține nuci, gluten, muștar, lactate sau crustacee.',
+      'Alergenii sunt trecuți la fiecare fel. Te rugăm să-i spui ospătarului despre orice alergie înainte să comanzi: totul se gătește într-o singură bucătărie, deci pot exista urme de alți alergeni.',
     spiceTitle: 'Cât de iute?',
     spice:
       'Orice fel poate fi gătit de la 1 (blând) la 5 (iute ca în India). Spune-i ospătarului cât de iute îți place și cere ardei iute verde feliat și lămâie alături.',
     errorBefore: 'Meniul nu s-a încărcat. Reîncarcă pagina sau cere ospătarului un meniu tipărit.',
+  },
+
+  allergens: {
+    names: {
+      gluten: 'gluten',
+      crustaceans: 'crustacee',
+      eggs: 'ouă',
+      fish: 'pește',
+      peanuts: 'arahide',
+      soy: 'soia',
+      milk: 'lapte',
+      nuts: 'fructe cu coajă lemnoasă',
+      celery: 'țelină',
+      mustard: 'muștar',
+      sesame: 'susan',
+      sulphites: 'sulfiți',
+      lupin: 'lupin',
+      molluscs: 'moluște',
+    },
+    contains: (list: string) => `Conține ${list}`,
+    label: 'Alergeni',
+    legend: 'Alergenii sunt trecuți la fiecare fel. Totul se gătește într-o singură bucătărie, deci pot exista urme de alți alergeni.',
+    order: (list: string) => `Comanda ta conține ${list}.`,
+    orderNone: 'Nimic din comanda ta nu conține vreunul dintre cei 14 alergeni principali.',
+    orderNote: 'Ai o alergie? Spune-ne în observații sau sună-ne înainte să comanzi. Totul se gătește într-o singură bucătărie, deci pot exista urme de alți alergeni.',
+  },
+
+  consent: {
+    title: 'Îți păstrăm tiffinul?',
+    text: 'Cu acordul tău, păstrăm pe acest dispozitiv tiffinul și limba aleasă între vizite. Fără urmărire, fără reclame, iar comanda funcționează oricum.',
+    more: 'Politica de confidențialitate',
+    accept: 'Accept',
+    refuse: 'Refuz',
+    settings: 'Setări cookie',
+  },
+
+  legal: {
+    eyebrow: 'Haveli · Informații legale',
+    contents: 'Pe această pagină',
+    company: 'Firma din spatele Haveli',
+    phone: 'Telefon',
+    other: { privacy: 'Citește termenii comenzilor', terms: 'Citește politica de confidențialitate' },
+    toTop: 'Înapoi sus',
   },
 
   dish: {
@@ -218,7 +261,11 @@ export const ro: Messages = {
     visit: 'Vizitează-ne',
     page: 'Pe această pagină',
     contact: 'Contact',
-    rights: (year: number) => `© ${year} Haveli Indian Restaurant`,
+    rights: (year: number) => `© ${year} Haveli`,
+    legal: 'Informații legale',
+    privacy: 'Politica de confidențialitate',
+    terms: 'Termenii comenzilor',
+    anpc: 'ANPC: soluționarea alternativă a litigiilor (deschide anpc.ro)',
     place: 'Strada Episcopul Radu 3 · București',
   },
 
@@ -275,6 +322,12 @@ export const ro: Messages = {
     checkoutTotal: (total: string) => `Finalizează · ${total}`,
     place: (total: string) => `Trimite comanda · ${total}`,
     missing: 'Completează câmpurile marcate.',
+    payment: 'Plătești cu cardul sau numerar, la curier sau la ridicare.',
+    agreeBefore: 'Trimițând comanda, accepți',
+    terms: 'termenii comenzilor',
+    agreeMiddle: '. Folosim datele tale doar ca să pregătim și să livrăm comanda; vezi',
+    privacy: 'politica de confidențialitate',
+    agreeAfter: '.',
     errors: {
       invalid: 'Unele date nu par corecte. Verifică-le și încearcă din nou.',
       verify: 'Nu am putut verifica că nu ești robot. Încearcă din nou peste câteva clipe.',

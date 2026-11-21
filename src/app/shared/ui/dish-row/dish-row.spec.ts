@@ -16,6 +16,7 @@ const item: MenuItem = {
   pieces: null,
   weightG: 200,
   volumeMl: null,
+  allergens: ['milk', 'mustard'],
   vegetarian: true,
   favourite: true,
   available: true,

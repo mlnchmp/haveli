@@ -95,6 +95,9 @@
                     }
                   </p>
                 }
+                @if (item.allergens.length) {
+                  <p class="line__allergens">{{ allergens(item) }}</p>
+                }
               </li>
             }
           </ul>

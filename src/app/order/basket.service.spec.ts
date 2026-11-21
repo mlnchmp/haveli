@@ -33,7 +33,12 @@ function setup(endpoint = '/api/order') {
 }
 
 describe('BasketService', () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+    // The visitor accepted remembering things on this device (see ConsentService).
+    localStorage.setItem('haveli.consent', 'accepted');
+  });
 
   it('adds, steps and removes dishes and keeps totals', () => {
     const { basket } = setup();
@@ -74,6 +79,15 @@ describe('BasketService', () => {
     const again = setup().basket;
     expect(again.qty('chicken-tikka')).toBe(1);
     expect(again.mode()).toBe('collection');
+  });
+
+  it('keeps the basket only for this tab when the visitor refused or has not chosen', () => {
+    localStorage.removeItem('haveli.consent');
+    const { basket } = setup();
+    basket.change(tikka, 1);
+    TestBed.tick();
+    expect(localStorage.getItem('haveli.basket')).toBeNull();
+    expect(sessionStorage.getItem('haveli.basket')).toContain('chicken-tikka');
   });
 
   it('only records a flight for adds that come from an element', () => {

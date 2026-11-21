@@ -11,6 +11,7 @@ const dish = (id: string, category: string, vegetarian: boolean | null = true, f
   pieces: null,
   weightG: null,
   volumeMl: null,
+  allergens: [],
   vegetarian,
   favourite,
   available: true,

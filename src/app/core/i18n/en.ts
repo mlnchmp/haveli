@@ -118,11 +118,57 @@ export const en = {
     clear: 'Clear the search',
     allergiesTitle: 'Allergens & nutrition',
     allergies:
-      'Please tell your server about any allergies before you order. Our dishes may contain nuts, gluten, mustard, dairy or crustaceans.',
+      'Allergens are listed under every dish. Please tell your server about any allergy before you order: everything is cooked in one kitchen, so traces of others are possible.',
     spiceTitle: 'How hot?',
     spice:
       'Every dish can be cooked from 1 (mild) to 5 (Indian hot). Tell your server how hot you’d like it, and ask for sliced green chillies and lemon on the side.',
     errorBefore: 'The menu didn’t load. Refresh the page, or ask your server for a printed menu.',
+  },
+
+  /** The EU's 14 declarable allergens, and how they're shown on the menu and at checkout. */
+  allergens: {
+    names: {
+      gluten: 'gluten',
+      crustaceans: 'crustaceans',
+      eggs: 'eggs',
+      fish: 'fish',
+      peanuts: 'peanuts',
+      soy: 'soy',
+      milk: 'milk',
+      nuts: 'nuts',
+      celery: 'celery',
+      mustard: 'mustard',
+      sesame: 'sesame',
+      sulphites: 'sulphites',
+      lupin: 'lupin',
+      molluscs: 'molluscs',
+    },
+    contains: (list: string) => `Contains ${list}`,
+    label: 'Allergens',
+    legend: 'Allergens are listed under every dish. Everything is cooked in one kitchen, so traces of others are possible.',
+    order: (list: string) => `Your order contains ${list}.`,
+    orderNone: 'Nothing in your order contains any of the 14 main allergens.',
+    orderNote: 'Allergic to something? Tell us in the notes or call before ordering. Everything is cooked in one kitchen, so traces of other allergens are possible.',
+  },
+
+  /** The banner asking to remember things on this device. */
+  consent: {
+    title: 'Remember your tiffin?',
+    text: 'With your OK we keep your tiffin and your language on this device between visits. No tracking, no ads, and ordering works either way.',
+    more: 'Privacy policy',
+    accept: 'Accept',
+    refuse: 'Refuse',
+    settings: 'Cookie settings',
+  },
+
+  /** The privacy and terms pages. */
+  legal: {
+    eyebrow: 'Haveli · The small print',
+    contents: 'On this page',
+    company: 'The company behind Haveli',
+    phone: 'Phone',
+    other: { privacy: 'Read our order terms', terms: 'Read our privacy policy' },
+    toTop: 'Back to top',
   },
 
   dish: {
@@ -220,7 +266,11 @@ export const en = {
     visit: 'Visit',
     page: 'On this page',
     contact: 'Get in touch',
-    rights: (year: number) => `© ${year} Haveli Indian Restaurant`,
+    rights: (year: number) => `© ${year} Haveli`,
+    legal: 'Legal',
+    privacy: 'Privacy policy',
+    terms: 'Order terms',
+    anpc: 'ANPC: alternative dispute resolution (opens anpc.ro)',
     place: 'Strada Episcopul Radu 3 · Bucharest',
     tripadvisor: 'Read our reviews on Tripadvisor',
   },
@@ -278,6 +328,12 @@ export const en = {
     checkoutTotal: (total: string) => `Checkout · ${total}`,
     place: (total: string) => `Place order · ${total}`,
     missing: 'Please fill in the highlighted fields.',
+    payment: 'Pay by card or cash when the courier arrives, or when you collect.',
+    agreeBefore: 'By placing the order you accept our',
+    terms: 'order terms',
+    agreeMiddle: '. We use your details only to prepare and deliver it; see the',
+    privacy: 'privacy policy',
+    agreeAfter: '.',
     errors: {
       invalid: 'Some details didn’t look right. Please check them and try again.',
       verify: 'We couldn’t check that you’re not a robot. Please try again in a moment.',
