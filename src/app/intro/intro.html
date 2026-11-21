@@ -1,85 +1,29 @@
-<!-- Shared gradients for both doors (ids live once, outside the repeated template). -->
-<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="intro-arch-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4a0d18" />
-      <stop offset="0.55" stop-color="#3a0a13" />
-      <stop offset="1" stop-color="#26050c" />
-    </linearGradient>
-  </defs>
-</svg>
+<!-- Night behind the strips while they fall in; hidden once they start to fall away. -->
+<div class="ground" #ground></div>
 
-<ng-template #doorFace let-side>
-  <div class="door__face">
-    <div class="door__panel"></div>
-    <svg class="door__arch" viewBox="0 0 1 1" preserveAspectRatio="none">
-      <path
-        class="door__arch-bevel"
-        d="M0,1 V0.34 C0,0.2 0.2,0.12 0.38,0.06 C0.44,0.04 0.48,0.022 0.5,0 C0.52,0.022 0.56,0.04 0.62,0.06 C0.8,0.12 1,0.2 1,0.34 V1"
-        vector-effect="non-scaling-stroke"
-      />
-      <path
-        class="door__arch-line"
-        d="M0,1 V0.34 C0,0.2 0.2,0.12 0.38,0.06 C0.44,0.04 0.48,0.022 0.5,0 C0.52,0.022 0.56,0.04 0.62,0.06 C0.8,0.12 1,0.2 1,0.34 V1"
-        vector-effect="non-scaling-stroke"
-      />
-    </svg>
-    <div class="door__jaali"></div>
-    <div class="door__studs"></div>
-    <div class="door__strap door__strap--top"></div>
-    <div class="door__strap door__strap--bottom"></div>
-    <div class="door__astragal"></div>
-    <div class="door__lamp"></div>
-    <div class="door__sheen"><span></span></div>
-  </div>
-  <div class="door__shade"></div>
-</ng-template>
-
-<div class="scene">
-  <div class="world" #world>
-    <!-- The gateway passage the doors open into. -->
-    <div class="passage passage--ceiling"></div>
-    <div class="passage passage--floor"></div>
-    <div class="passage passage--wall-l"></div>
-    <div class="passage passage--wall-r"></div>
-    <div class="passage passage--end">
-      <div class="passage__screen"></div>
-    </div>
-
-    <div class="door door--l" #doorL><ng-container [ngTemplateOutlet]="doorFace" /></div>
-    <div class="door door--r" #doorR><ng-container [ngTemplateOutlet]="doorFace" /></div>
-  </div>
-</div>
-
-<div class="slit" #slit></div>
-<div class="motes" #moteLayer>
-  @for (mote of motes; track $index) {
-    <span
-      class="mote"
-      [style.left.%]="mote.x"
-      [style.top.%]="mote.y"
-      [style.width.px]="mote.size"
-      [style.height.px]="mote.size"
-    ></span>
+<div class="strips">
+  @for (colour of strips; track $index) {
+    <span class="strip" [style.--strip]="colour" #strip></span>
   }
 </div>
-<div class="bloom" #bloom></div>
-<div class="vignette"></div>
-<div class="grain"></div>
 
-<div class="seal" #seal>
-  <svg class="seal__ring" viewBox="0 0 200 200">
-    <circle cx="100" cy="100" r="96" pathLength="1" #ring />
-  </svg>
-  <span class="seal__mount" #mount></span>
-  <span class="seal__pulse" #pulse></span>
-  <img src="assets/logo/haveli-red.svg" alt="" width="220" height="220" #sealImg />
+<div class="stage" #stage>
+  <p class="eyebrow" #eyebrow><span>✦</span>{{ t().intro.eyebrow }}<span>✦</span></p>
+
+  <div class="loader" #loader>
+    <span class="medallion"></span>
+    <svg class="ring" viewBox="0 0 240 240" focusable="false">
+      <circle class="ring__track" cx="120" cy="120" r="118" />
+      <circle class="ring__progress" cx="120" cy="120" r="118" pathLength="1" #ring />
+    </svg>
+    <div class="seal" #seal><app-logo variant="yogurt" /></div>
+  </div>
+
+  <div class="captions">
+    @for (caption of t().intro.captions; track $index) {
+      <p class="caption" #caption>{{ caption }}</p>
+    }
+  </div>
 </div>
 
-<p class="line" #line>
-  <span>{{ t().intro.kitchen }}</span>
-  <span class="line__dot">✦</span>
-  <span>{{ t().intro.city }}</span>
-</p>
-
-<button class="skip" type="button" tabindex="-1">{{ t().intro.skip }}</button>
+<button class="skip" type="button" tabindex="-1" #skipButton>{{ t().intro.skip }}</button>

@@ -28,6 +28,7 @@ export const en = {
     close: 'Close',
     hours: 'Tuesday to Sunday',
     hoursTime: '12:00 to 23:00',
+    nutrition: 'Nutrition facts (PDF, 4 MB)',
   },
 
   navbar: {
@@ -42,8 +43,9 @@ export const en = {
   },
 
   intro: {
-    kitchen: 'Pakistani and Indian kitchen',
-    city: 'Bucharest',
+    eyebrow: 'Haveli · Bucharest',
+    /** Lines that take turns under the loader. */
+    captions: ['Lighting the clay tandoor', 'Kneading the naan', 'Setting your table'],
     skip: 'Skip',
   },
 
@@ -96,6 +98,31 @@ export const en = {
     favourite: 'House favourite',
     vegetarian: 'Vegetarian',
     allergies: 'Allergies: ask your server and we’ll walk you through every dish.',
+  },
+
+  /** The table menu that the QR codes open (/menu). */
+  qrMenu: {
+    pageTitle: 'Menu · Haveli Indian Restaurant',
+    home: 'Haveli website',
+    vat: 'All prices include VAT',
+    titleBefore: 'The ',
+    titleAfter: ' menu',
+    intro: 'Punjabi cooking from the clay tandoor and the kadhai, made to order. Prices in lei, VAT included.',
+    search: 'Search the menu',
+    searchHint: 'Search: naan, paneer, lassi…',
+    heat: 'Mild to very hot: tell your server',
+    sections: 'Menu sections',
+    count: (n: number, drinks: boolean) =>
+      drinks ? `${n} ${n === 1 ? 'drink' : 'drinks'}` : `${n} ${n === 1 ? 'dish' : 'dishes'}`,
+    noResults: (query: string) => `Nothing on the menu matches “${query}”.`,
+    clear: 'Clear the search',
+    allergiesTitle: 'Allergens & nutrition',
+    allergies:
+      'Please tell your server about any allergies before you order. Our dishes may contain nuts, gluten, mustard, dairy or crustaceans.',
+    spiceTitle: 'How hot?',
+    spice:
+      'Every dish can be cooked from 1 (mild) to 5 (Indian hot). Tell your server how hot you’d like it, and ask for sliced green chillies and lemon on the side.',
+    errorBefore: 'The menu didn’t load. Refresh the page, or ask your server for a printed menu.',
   },
 
   dish: {

@@ -1,4 +1,3 @@
-import { NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -9,26 +8,50 @@ import {
   inject,
   output,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { I18n } from '../core/i18n/i18n.service';
+import { Logo } from '../shared/ui/logo/logo';
 
 const SEEN_KEY = 'haveli-intro';
-const EASE_OUT = 'cubic-bezier(.23, 1, .32, 1)';
-const EASE_IO = 'cubic-bezier(.77, 0, .175, 1)';
-/** A heavy door: slow to get moving, long soft deceleration. */
-const EASE_SWING = 'cubic-bezier(.55, 0, .15, 1)';
-/** Walking forward: gentle start, gentle arrival. */
-const EASE_WALK = 'cubic-bezier(.45, 0, .2, 1)';
+/** Settling into place. */
+const EASE_OUT = 'cubic-bezier(.22, 1, .36, 1)';
+/** Gravity: slow to start, falling fast. */
+const EASE_DROP = 'cubic-bezier(.7, 0, .84, 0)';
+const EASE_IO = 'cubic-bezier(.45, 0, .2, 1)';
 
-/** How far the doors swing open. Stops short of 90° so they never touch the passage walls. */
-const OPEN_DEG = 84;
-/** How far the camera walks into the passage. */
-const WALK_PX = 620;
+/** The strips, left to right: crimson at the edges, the darker room behind the seal. */
+const STRIPS = [
+  'var(--crimson)',
+  'var(--crimson-deep)',
+  'var(--crimson-wall)',
+  'var(--room)',
+  'var(--room)',
+  'var(--crimson-wall)',
+  'var(--crimson-deep)',
+  'var(--crimson)',
+];
+
+/** Timeline, in ms (see the "Intro — Strips & loader" frame in Figma). */
+const T = {
+  stripIn: 100, // first strip starts falling in
+  stripGap: 60, // between strips
+  stripDur: 750,
+  loaderIn: 950,
+  ringStart: 1300,
+  ringDur: 3000, // the load
+  captionStart: 1450,
+  captionSlot: 950,
+  loaderOut: 4250,
+  exit: 4600, // strips start falling away
+  exitGap: 55,
+  exitDur: 700,
+};
 
 /**
- * Whether the gate intro should play: once per browser session, never under
- * reduced motion, and not when the page is opened on a #section link.
+ * Whether the intro should play: once per browser session, never under reduced
+ * motion, and not when the page is opened on a #section link.
  * In development it plays on every load so it can be worked on.
  */
 export function shouldPlayIntro(doc: Document = document): boolean {
@@ -53,21 +76,17 @@ export function shouldPlayIntro(doc: Document = document): boolean {
   }
 }
 
-interface Mote {
-  x: number;
-  y: number;
-  size: number;
-}
-
 /**
- * The haveli gate. The ring draws, the seal lands with a brass shimmer and a
- * glint crosses the lacquer. The doors unlatch (light leaks through the crack),
- * swing away into the gateway passage, and the camera walks through toward the
- * lit courtyard before the intro fades. About 3.6s; click or any key skips ahead.
+ * The loading intro. Eight full-height strips in the brand colours fall into place
+ * (alternately from the top and the bottom), the seal lands and a brass ring draws
+ * round it for three seconds while short lines take turns underneath, then the
+ * strips drop away onto the site. About 5.3s; click or any key skips to the drop.
+ *
+ * Cheap to draw: only transforms and opacity animate (plus the small ring's stroke).
  */
 @Component({
   selector: 'app-intro',
-  imports: [NgTemplateOutlet],
+  imports: [Logo],
   templateUrl: './intro.html',
   styleUrl: './intro.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -79,39 +98,28 @@ interface Mote {
 })
 export class Intro {
   protected readonly t = inject(I18n).t;
-  /** Emits as the intro starts fading: the moment the page underneath should begin its entrance. */
+  protected readonly strips = STRIPS;
+  /** Emits as the strips start to fall away: the moment the page should begin its entrance. */
   readonly reveal = output<void>();
-  /** Emits once the doors have opened and the intro has faded away. */
+  /** Emits once the strips have gone and the intro can be removed. */
   readonly done = output<void>();
 
-  /** Embers drifting in the light that pours through the gate. */
-  protected readonly motes: Mote[] = Array.from({ length: 18 }, () => ({
-    x: 38 + Math.random() * 24,
-    y: 40 + Math.random() * 40,
-    size: 2 + Math.random() * 2.5,
-  }));
-
   private readonly doc = inject(DOCUMENT);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  private readonly world = viewChild.required<ElementRef<HTMLElement>>('world');
-  private readonly doorL = viewChild.required<ElementRef<HTMLElement>>('doorL');
-  private readonly doorR = viewChild.required<ElementRef<HTMLElement>>('doorR');
-  private readonly ring = viewChild.required<ElementRef<SVGCircleElement>>('ring');
-  private readonly mount = viewChild.required<ElementRef<HTMLElement>>('mount');
-  private readonly pulse = viewChild.required<ElementRef<HTMLElement>>('pulse');
+  private readonly ground = viewChild.required<ElementRef<HTMLElement>>('ground');
+  private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
+  private readonly eyebrow = viewChild.required<ElementRef<HTMLElement>>('eyebrow');
+  private readonly loader = viewChild.required<ElementRef<HTMLElement>>('loader');
   private readonly seal = viewChild.required<ElementRef<HTMLElement>>('seal');
-  private readonly sealImg = viewChild.required<ElementRef<HTMLImageElement>>('sealImg');
-  private readonly line = viewChild.required<ElementRef<HTMLElement>>('line');
-  private readonly slit = viewChild.required<ElementRef<HTMLElement>>('slit');
-  private readonly bloom = viewChild.required<ElementRef<HTMLElement>>('bloom');
-  private readonly moteLayer = viewChild.required<ElementRef<HTMLElement>>('moteLayer');
+  private readonly ring = viewChild.required<ElementRef<SVGCircleElement>>('ring');
+  private readonly skipButton = viewChild.required<ElementRef<HTMLElement>>('skipButton');
+  private readonly stripEls = viewChildren<ElementRef<HTMLElement>>('strip');
+  private readonly captionEls = viewChildren<ElementRef<HTMLElement>>('caption');
 
   private readonly anims: Animation[] = [];
   private readonly timers: ReturnType<typeof setTimeout>[] = [];
   private started = false;
-  private opening = false;
-  private finished = false;
+  private exiting = false;
 
   constructor() {
     const root = this.doc.documentElement;
@@ -126,213 +134,105 @@ export class Intro {
     afterNextRender(() => this.play());
   }
 
-  /** The build-up while the gate is closed. */
+  /** Strips in, the seal lands, the ring loads, the captions take turns. */
   private play(): void {
     this.started = true;
 
-    this.animate(this.ring(), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
-      duration: 1000,
-      delay: 150,
-      easing: EASE_IO,
+    this.stripEls().forEach(({ nativeElement: strip }, i) => {
+      const from = i % 2 === 0 ? '-100%' : '100%';
+      this.animate(strip, [{ transform: `translateY(${from})` }, { transform: 'none' }], {
+        duration: T.stripDur,
+        delay: T.stripIn + i * T.stripGap,
+        easing: EASE_OUT,
+      });
     });
-    this.animate(
-      this.sealImg(),
-      [
-        { opacity: 0, transform: 'scale(.82) rotate(-14deg)', filter: 'blur(6px)' },
-        { opacity: 1, transform: 'scale(1) rotate(0deg)', filter: 'blur(0)' },
-      ],
-      { duration: 900, delay: 300, easing: EASE_OUT },
-    );
-    this.animate(this.mount(), [{ opacity: 0 }, { opacity: 1 }], {
-      duration: 600,
-      delay: 300,
+
+    this.animate(this.eyebrow().nativeElement, [
+      { opacity: 0, transform: 'translateY(8px)' },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 500, delay: T.loaderIn + 150, easing: EASE_OUT });
+    this.animate(this.loader().nativeElement, [
+      { opacity: 0, transform: 'scale(.86)' },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 550, delay: T.loaderIn, easing: EASE_OUT });
+    this.animate(this.seal().nativeElement, [{ transform: 'rotate(14deg)' }, { transform: 'none' }], {
+      duration: 650,
+      delay: T.loaderIn,
       easing: EASE_OUT,
     });
-    // The seal lands: a brass ring pushes outward.
-    this.animate(
-      this.pulse(),
-      [
-        { opacity: 0.9, transform: 'scale(1)' },
-        { opacity: 0, transform: 'scale(1.35)' },
-      ],
-      { duration: 900, delay: 1050, easing: EASE_OUT },
-    );
-    this.all(this.line(), 'span').forEach((span, i) =>
-      this.track(
-        span.animate(
-          [
-            { opacity: 0, transform: 'translateY(10px)', filter: 'blur(4px)' },
-            { opacity: 1, transform: 'none', filter: 'blur(0)' },
-          ],
-          { duration: 600, delay: 700 + i * 110, easing: EASE_OUT, fill: 'forwards' },
-        ),
-      ),
-    );
-    // A glint crosses both doors as one continuous sweep.
-    this.all(this.host, '.door__sheen span').forEach((glint, i) =>
-      this.track(
-        glint.animate(
-          [
-            { opacity: 0, transform: 'translateX(0)' },
-            { opacity: 1, offset: 0.2 },
-            { opacity: 1, offset: 0.8 },
-            { opacity: 0, transform: 'translateX(380%)' },
-          ],
-          { duration: 900, delay: 950 + i * 520, easing: 'ease-in-out', fill: 'forwards' },
-        ),
-      ),
-    );
+    this.animate(this.ring().nativeElement, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
+      duration: T.ringDur,
+      delay: T.ringStart,
+      easing: EASE_IO,
+    });
 
-    this.later(() => this.openDoors(false), 1900);
+    const captions = this.captionEls();
+    captions.forEach(({ nativeElement: caption }, i) => {
+      const start = T.captionStart + i * T.captionSlot;
+      const last = i === captions.length - 1;
+      const leave = last ? T.loaderOut : start + T.captionSlot - 250;
+      const end = leave + 250;
+      this.animate(caption, [
+        // Each keyframe's easing runs to the next one: rise in, hold, drift up and out.
+        { opacity: 0, transform: 'translateY(14px)', offset: 0, easing: EASE_OUT },
+        { opacity: 1, transform: 'none', offset: 400 / (end - start), easing: 'linear' },
+        { opacity: 1, transform: 'none', offset: (leave - start) / (end - start), easing: EASE_IO },
+        { opacity: 0, transform: 'translateY(-10px)', offset: 1 },
+      ], { duration: end - start, delay: start });
+    });
+
+    this.later(() => this.exit(false), T.loaderOut);
   }
 
-  /** Jump to the end of the build-up and open the doors quickly. */
+  /** Skip straight to the strips falling away. */
   protected skip(): void {
-    if (!this.started || this.opening) {
+    if (!this.started || this.exiting) {
       return;
     }
     this.timers.forEach(clearTimeout);
     this.anims.forEach((a) => a.finish());
-    this.openDoors(true);
+    this.exit(true);
   }
 
-  private openDoors(fast: boolean): void {
-    if (this.opening) {
+  /** The loader lifts away, then the strips fall, one after another, onto the site. */
+  private exit(fast: boolean): void {
+    if (this.exiting) {
       return;
     }
-    this.opening = true;
+    this.exiting = true;
+    const lift = fast ? 200 : T.exit - T.loaderOut;
 
-    const unlatch = fast ? 0 : 280; // the doors give a little before they swing
-    const swing = fast ? 900 : 1500;
-    const walkDelay = unlatch + swing * 0.22;
-    const walk = fast ? 1000 : 1650;
-    const end = Math.max(unlatch + swing, walkDelay + walk);
+    this.animate(this.skipButton().nativeElement, [{ opacity: 0.8 }, { opacity: 0 }], { duration: 200 });
+    this.animate(this.stage().nativeElement, [
+      { opacity: 1, transform: 'none' },
+      { opacity: 0, transform: 'scale(1.08)' },
+    ], { duration: lift, easing: EASE_IO });
 
-    // The seal lifts toward the viewer and dissolves; the tagline goes first.
-    this.animate(
-      this.seal(),
-      [
-        { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' },
-        { opacity: 0, transform: 'scale(1.18)', filter: 'blur(8px)' },
-      ],
-      { duration: 420, easing: EASE_OUT },
-    );
-    this.animate(this.line(), [{ opacity: 1 }, { opacity: 0 }], { duration: 220 });
+    this.later(() => {
+      // The site is right behind the strips from here on.
+      this.ground().nativeElement.style.visibility = 'hidden';
+      this.reveal.emit();
+      this.doc.documentElement.classList.remove('intro-on');
+      try {
+        this.doc.defaultView?.sessionStorage.setItem(SEEN_KEY, '1');
+      } catch {}
 
-    // Doors: unlatch, then swing away into the passage.
-    const swingFrames = (sign: 1 | -1): Keyframe[] =>
-      fast
-        ? [
-            { transform: 'rotateY(0deg)', easing: EASE_SWING },
-            { transform: `rotateY(${sign * OPEN_DEG}deg)` },
-          ]
-        : [
-            { transform: 'rotateY(0deg)', easing: EASE_OUT },
-            {
-              transform: `rotateY(${sign * 3}deg)`,
-              offset: unlatch / (unlatch + swing),
-              easing: EASE_SWING,
-            },
-            { transform: `rotateY(${sign * OPEN_DEG}deg)` },
-          ];
-    this.animate(this.doorL(), swingFrames(1), { duration: unlatch + swing });
-    this.animate(this.doorR(), swingFrames(-1), { duration: unlatch + swing });
-
-    // Faces darken as they turn away from the lamp.
-    this.all(this.host, '.door__shade').forEach((shade) =>
-      this.track(
-        shade.animate([{ opacity: 0 }, { opacity: 0.72 }], {
-          duration: swing,
-          delay: unlatch,
-          easing: EASE_SWING,
-          fill: 'forwards',
-        }),
-      ),
-    );
-
-    // Light leaks through the crack, then floods in.
-    this.animate(
-      this.slit(),
-      [
-        { opacity: 0, transform: 'scaleX(1)' },
-        { opacity: 1, transform: 'scaleX(1)', offset: 0.3 },
-        { opacity: 0, transform: 'scaleX(12)' },
-      ],
-      { duration: unlatch + swing * 0.4, easing: 'ease-out' },
-    );
-    this.animate(
-      this.bloom(),
-      [
-        { opacity: 0 },
-        { opacity: 0.55, offset: 0.45 },
-        { opacity: 1 },
-      ],
-      { duration: end - unlatch, delay: unlatch, easing: 'ease-in-out' },
-    );
-
-    // Walk through the gate.
-    this.animate(
-      this.world(),
-      [{ transform: 'translateZ(0)' }, { transform: `translateZ(${WALK_PX}px)` }],
-      { duration: walk, delay: walkDelay, easing: EASE_WALK },
-    );
-
-    // Embers rise in the light.
-    this.all(this.moteLayer(), '.mote').forEach((mote) => {
-      const drift = (Math.random() - 0.5) * 60;
-      const rise = 80 + Math.random() * 140;
-      this.track(
-        mote.animate(
-          [
-            { opacity: 0, transform: 'translate(0, 0) scale(.6)' },
-            { opacity: 0.9, offset: 0.25 },
-            { opacity: 0, transform: `translate(${drift}px, ${-rise}px) scale(1)` },
-          ],
-          {
-            duration: 1300 + Math.random() * 900,
-            delay: unlatch + Math.random() * swing * 0.6,
-            easing: 'cubic-bezier(.2, .6, .3, 1)',
-            fill: 'forwards',
-          },
-        ),
-      );
-    });
-
-    this.later(() => this.finish(fast), end - (fast ? 300 : 520));
+      const strips = this.stripEls();
+      const gap = fast ? 35 : T.exitGap;
+      const dur = fast ? 500 : T.exitDur;
+      strips.forEach(({ nativeElement: strip }, i) => {
+        this.animate(strip, [{ transform: 'none' }, { transform: 'translateY(110%)' }], {
+          duration: dur,
+          delay: i * gap,
+          easing: EASE_DROP,
+        });
+      });
+      this.later(() => this.done.emit(), (strips.length - 1) * gap + dur);
+    }, lift);
   }
 
-  private finish(fast: boolean): void {
-    if (this.finished) {
-      return;
-    }
-    this.finished = true;
-    this.reveal.emit();
-    this.doc.documentElement.classList.remove('intro-on');
-    try {
-      this.doc.defaultView?.sessionStorage.setItem(SEEN_KEY, '1');
-    } catch {}
-    const fade = this.host.nativeElement.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: fast ? 300 : 520,
-      easing: 'ease-out',
-      fill: 'forwards',
-    });
-    fade.onfinish = () => this.done.emit();
-  }
-
-  private animate(
-    ref: ElementRef<Element>,
-    keyframes: Keyframe[],
-    options: KeyframeAnimationOptions,
-  ): void {
-    this.track(ref.nativeElement.animate(keyframes, { fill: 'forwards', ...options }));
-  }
-
-  private all(ref: ElementRef<Element>, selector: string): HTMLElement[] {
-    return [...ref.nativeElement.querySelectorAll<HTMLElement>(selector)];
-  }
-
-  private track(animation: Animation): void {
-    this.anims.push(animation);
+  private animate(el: Element, keyframes: Keyframe[], options: KeyframeAnimationOptions): void {
+    this.anims.push(el.animate(keyframes, { fill: 'both', ...options }));
   }
 
   private later(fn: () => void, ms: number): void {

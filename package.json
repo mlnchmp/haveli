@@ -10,7 +10,8 @@
     "dev:api": "ng build --configuration development && wrangler dev --port 8787",
     "typecheck:worker": "tsc -p worker/tsconfig.json",
     "deploy": "ng build && wrangler deploy",
-    "test:worker": "vitest run --config worker/vitest.config.ts"
+    "test:worker": "vitest run --config worker/vitest.config.ts",
+    "nutrition": "node nutrition/build.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",

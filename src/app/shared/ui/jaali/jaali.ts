@@ -37,8 +37,11 @@ const LERP = 0.12;
   `,
 })
 export class Jaali {
-  /** hero: lattice fades in from the right; kitchen: even all over. */
-  readonly variant = input<'hero' | 'kitchen'>('hero');
+  /**
+   * hero: lattice fades in from the right; kitchen: even all over;
+   * band: fades in from the left at every width, static (the table menu's header and notes).
+   */
+  readonly variant = input<'hero' | 'kitchen' | 'band'>('hero');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly lit = viewChild.required<ElementRef<HTMLElement>>('lit');
   private readonly win = inject(DOCUMENT).defaultView;
@@ -48,7 +51,7 @@ export class Jaali {
 
     afterNextRender(() => {
       const win = this.win;
-      if (!win || !matches(win, FINE_POINTER) || matches(win, REDUCED_MOTION)) {
+      if (!win || this.variant() === 'band' || !matches(win, FINE_POINTER) || matches(win, REDUCED_MOTION)) {
         return;
       }
       const lit = this.lit().nativeElement;

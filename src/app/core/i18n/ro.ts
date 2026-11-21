@@ -26,6 +26,7 @@ export const ro: Messages = {
     close: 'Închide',
     hours: 'De marți până duminică',
     hoursTime: '12:00 – 23:00',
+    nutrition: 'Valori nutriționale (PDF, 4 MB)',
   },
 
   navbar: {
@@ -40,8 +41,8 @@ export const ro: Messages = {
   },
 
   intro: {
-    kitchen: 'Bucătărie pakistaneză și indiană',
-    city: 'București',
+    eyebrow: 'Haveli · București',
+    captions: ['Aprindem tandoorul de lut', 'Frământăm naanul', 'Îți pregătim masa'],
     skip: 'Sari peste',
   },
 
@@ -93,6 +94,32 @@ export const ro: Messages = {
     favourite: 'Preferatul casei',
     vegetarian: 'Vegetarian',
     allergies: 'Alergii: întreabă ospătarul și îți explicăm fiecare fel.',
+  },
+
+  qrMenu: {
+    pageTitle: 'Meniu · Haveli, restaurant indian',
+    home: 'Site-ul Haveli',
+    vat: 'Toate prețurile includ TVA',
+    titleBefore: 'Meniul ',
+    titleAfter: '',
+    intro: 'Bucătărie punjabi din tandoorul de lut și din kadai, gătită la comandă. Prețuri în lei, cu TVA inclus.',
+    search: 'Caută în meniu',
+    searchHint: 'Caută: naan, paneer, lassi…',
+    heat: 'De la blând la foarte iute: spune-i ospătarului',
+    sections: 'Secțiunile meniului',
+    count: (n: number, drinks: boolean) =>
+      drinks
+        ? `${n} ${de(n)}${n === 1 ? 'băutură' : 'băuturi'}`
+        : `${n} ${de(n)}${n === 1 ? 'fel' : 'feluri'}`,
+    noResults: (query: string) => `Nimic din meniu nu se potrivește cu „${query}”.`,
+    clear: 'Șterge căutarea',
+    allergiesTitle: 'Alergeni și valori nutriționale',
+    allergies:
+      'Te rugăm să-i spui ospătarului despre orice alergie înainte să comanzi. Preparatele noastre pot conține nuci, gluten, muștar, lactate sau crustacee.',
+    spiceTitle: 'Cât de iute?',
+    spice:
+      'Orice fel poate fi gătit de la 1 (blând) la 5 (iute ca în India). Spune-i ospătarului cât de iute îți place și cere ardei iute verde feliat și lămâie alături.',
+    errorBefore: 'Meniul nu s-a încărcat. Reîncarcă pagina sau cere ospătarului un meniu tipărit.',
   },
 
   dish: {

@@ -14,6 +14,7 @@ import {
 import { matches, REDUCED_MOTION } from '../../core/media';
 import { MenuItem, MenuSection } from '../../menu/menu.model';
 import { MenuService } from '../../menu/menu.service';
+import { NUTRITION_PDF } from '../../menu/nutrition';
 import { CategoryItem } from '../../shared/ui/category-item/category-item';
 import { DishMark } from '../../shared/ui/dish-mark/dish-mark';
 import { DishRow } from '../../shared/ui/dish-row/dish-row';
@@ -50,6 +51,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export class Menu {
   protected readonly menu = inject(MenuService);
   protected readonly t = inject(I18n).t;
+  protected readonly nutrition = NUTRITION_PDF;
   private readonly doc = inject(DOCUMENT);
 
   protected readonly sections = this.menu.sections;

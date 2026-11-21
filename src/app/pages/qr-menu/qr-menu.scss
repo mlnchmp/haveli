@@ -1,0 +1,542 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+:host {
+  display: block;
+  min-height: 100svh;
+  background: var(--yogurt);
+}
+
+// ---------- Top bar ----------
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  height: 72px;
+  padding-inline: var(--gut);
+  background: var(--night);
+}
+
+.top__home {
+  --logo-size: 50px;
+  border-radius: 50%;
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+.top__vat {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--gold);
+  font: 500 12px / normal var(--text);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// ---------- Header band ----------
+.band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: var(--space-56) var(--gut) 0;
+  background: var(--night);
+  color: var(--on-dark);
+
+  // Brass seam along the bottom edge.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    opacity: 0.6;
+    background: linear-gradient(90deg, rgb(190 156 99 / 0) 0%, var(--gold) 20%, var(--gold) 80%, rgb(190 156 99 / 0) 100%);
+  }
+}
+
+.band__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+  max-width: var(--wrap);
+  margin-inline: auto;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-48);
+
+  h1 {
+    font-size: 63px;
+    line-height: 1;
+    letter-spacing: -0.756px;
+    white-space: nowrap;
+  }
+
+  p {
+    @include type.text-intro;
+    flex: 0 1 488px;
+    min-width: min(100%, 360px);
+    color: var(--on-dark-2);
+  }
+}
+
+.intro__name {
+  color: var(--gold);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-24);
+  padding: var(--space-24) 0 var(--space-32, 32px);
+  border-top: 1px solid var(--gold-line);
+}
+
+// ---------- Search ----------
+.search {
+  display: flex;
+  flex: 0 1 440px;
+  min-width: 240px;
+  align-items: center;
+  gap: var(--space-12);
+  height: 52px;
+  padding: 0 var(--space-8) 0 var(--space-16);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-xs);
+  background: rgb(245 240 229 / 0.06);
+  cursor: text;
+  transition: border-color var(--t-out) var(--ease-ui);
+
+  &:focus-within {
+    border-color: var(--gold);
+  }
+
+  input {
+    @include type.text-field;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--on-dark);
+    caret-color: var(--gold);
+    appearance: none;
+
+    &::placeholder {
+      color: var(--on-dark-2);
+      opacity: 1;
+    }
+
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+      appearance: none;
+    }
+  }
+}
+
+// The Figma glyph is 14.85px, sitting 1.8px in from the corner of an 18px box.
+.search__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 1.8px;
+
+  img {
+    width: 14.85px;
+    height: 14.85px;
+  }
+}
+
+.search__clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--on-dark-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+  }
+
+  @include bp.hover {
+    color: var(--on-dark);
+  }
+}
+
+// ---------- Heat note ----------
+.heat {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--on-dark-2);
+  font: 400 15px / 1 var(--text);
+}
+
+.heat__chillies {
+  display: inline-flex;
+  gap: 1px;
+  color: var(--crimson-hi);
+
+  app-icon {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+// ---------- Body ----------
+.body {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  column-gap: 72px;
+  align-items: start;
+  max-width: calc(var(--wrap) + var(--gut) * 2);
+  margin-inline: auto;
+  padding: var(--space-64) var(--gut) 96px;
+  color: var(--ink);
+  color-scheme: light;
+}
+
+.notice {
+  @include type.text-intro;
+  grid-column: 1 / -1;
+  padding: var(--space-40) 0;
+  color: var(--ink-2);
+}
+
+.notice__clear {
+  margin-left: var(--space-8);
+  padding: 0 0 2px;
+  border: 0;
+  background: linear-gradient(var(--crimson), var(--crimson)) 0 100% / 100% 1px no-repeat;
+  color: var(--crimson);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+// ---------- Index: a sticky list on desktop ----------
+.rail {
+  position: sticky;
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 64px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+
+  > a {
+    border-left: 1px solid var(--ink-line);
+  }
+}
+
+.rail__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 3px;
+  height: 0;
+  background: var(--crimson);
+  transition:
+    transform 380ms var(--ease-io),
+    height 380ms var(--ease-io);
+
+  @include bp.reduced-motion {
+    transition: none;
+  }
+}
+
+.rail__divider {
+  flex: none;
+  height: 25px;
+  background: linear-gradient(var(--ink-line), var(--ink-line)) 22px 12px / calc(100% - 22px) 1px no-repeat;
+}
+
+// ---------- Courses ----------
+.courses {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  min-width: 0;
+}
+
+.course__head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  min-height: 60px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--ink);
+
+  h2 {
+    min-width: 0;
+    font-size: 44px;
+    line-height: 1.05;
+  }
+}
+
+.course__number {
+  flex: none;
+  color: var(--crimson);
+  font: 500 15px / normal var(--text);
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.course__count {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-2);
+  font: 400 15px / normal var(--text);
+  white-space: nowrap;
+}
+
+.lines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-48);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// One line: name, dotted leader, price; the description underneath.
+.line {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 16px 0 17px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.line__top {
+  display: flex;
+  align-items: baseline;
+  align-items: last baseline;
+  gap: 10px;
+}
+
+.line__name {
+  @include type.text-dish;
+  min-width: 0;
+}
+
+.line__leader {
+  flex: 1 0 16px;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(11 14 17 / 0.32) 50%, transparent 0) 0 0 / 4px 2px repeat-x;
+}
+
+.line__price {
+  @include type.text-dish;
+  @include type.price;
+  flex: none;
+  white-space: nowrap;
+
+  small {
+    @include type.text-caption;
+    margin-left: var(--space-4);
+    color: var(--ink-2);
+  }
+}
+
+.line__details {
+  @include type.text-body-small;
+  color: var(--ink-2);
+}
+
+.line__serving {
+  white-space: nowrap;
+}
+
+// ---------- Notes ----------
+.notes {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  gap: var(--space-48);
+  padding: 32px 36px;
+  background: var(--night);
+  color: var(--on-dark-2);
+
+  app-jaali {
+    opacity: 0.55;
+  }
+
+  // Inner brass frame.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--gold-line);
+    pointer-events: none;
+  }
+
+  h2 {
+    @include type.text-label;
+    color: var(--gold);
+  }
+
+  p {
+    font: 400 15px / 1.5 var(--text);
+  }
+}
+
+.notes__link {
+  align-self: flex-start;
+  margin-top: var(--space-8);
+  padding-bottom: 2px;
+  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 1px no-repeat;
+  color: var(--gold-hi);
+  font: 500 15px / 1.4 var(--text);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+.notes__col {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+// ---------- Tablet: the index becomes a sticky pill strip ----------
+@include bp.tablet {
+  .band__inner {
+    max-width: none;
+  }
+
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+
+    h1 {
+      font-size: 44px;
+      letter-spacing: -0.528px;
+    }
+
+    p {
+      flex: none;
+      min-width: 0;
+    }
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+    padding-top: 0;
+  }
+
+  .rail {
+    top: 0;
+    z-index: 5;
+    flex-direction: row;
+    gap: var(--space-8);
+    max-height: none;
+    margin: 0 calc(-1 * var(--gut)) var(--space-32, 32px);
+    padding: 11px var(--gut);
+    overflow: auto hidden;
+    border-bottom: 1px solid var(--ink-line);
+    background: var(--yogurt);
+    scroll-padding-inline: var(--gut);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > a {
+      border-left: 1px solid var(--ink-line);
+      white-space: nowrap;
+    }
+
+    > a[aria-current='true'] {
+      border-left-color: var(--crimson);
+    }
+  }
+
+  .rail__bar,
+  .rail__divider {
+    display: none;
+  }
+
+  .course__head h2 {
+    font-size: 30px;
+  }
+}
+
+// ---------- Phone: one column ----------
+@include bp.phone {
+  .top {
+    height: 64px;
+  }
+
+  .top__home {
+    --logo-size: 42px;
+  }
+
+  .top__vat {
+    display: none;
+  }
+
+  .band {
+    padding-top: var(--space-40);
+  }
+
+  .band__inner {
+    gap: var(--space-28);
+  }
+
+  .tools {
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: var(--space-28);
+  }
+
+  .search {
+    flex: none;
+  }
+
+  .body {
+    padding-bottom: var(--space-64);
+  }
+
+  .lines {
+    grid-template-columns: 1fr;
+  }
+
+  .notes {
+    flex-direction: column;
+    gap: var(--space-20);
+    padding: 28px 24px;
+  }
+}

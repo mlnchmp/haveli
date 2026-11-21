@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, DOCUMENT, inject } from '@angular/core';
 import { FINE_POINTER, matches, REDUCED_MOTION } from '../../core/media';
 import { ScrollService } from '../../core/scroll.service';
+import { NUTRITION_PDF } from '../../menu/nutrition';
 import { Logo } from '../../shared/ui/logo/logo';
 import { BOOK_ITEM, NAV_ITEMS } from '../navbar/nav-items';
 import { I18n } from '../../core/i18n/i18n.service';
@@ -37,6 +38,9 @@ const FOLLOW = 0.1;
           <ul class="list">
             <li>{{ t().common.address }}</li>
             <li>{{ t().common.hours }}, {{ t().common.hoursTime }}</li>
+            <li>
+              <a [href]="nutrition" target="_blank" rel="noopener">{{ t().common.nutrition }}</a>
+            </li>
           </ul>
         </div>
 
@@ -75,6 +79,7 @@ export class Footer {
   protected readonly items = NAV_ITEMS;
   protected readonly book = BOOK_ITEM;
   protected readonly year = new Date().getFullYear();
+  protected readonly nutrition = NUTRITION_PDF;
 
   private readonly scroll = inject(ScrollService);
   private readonly win = inject(DOCUMENT).defaultView;

@@ -149,6 +149,19 @@
   }
 }
 
+.legend__link {
+  padding-bottom: 2px;
+  background: linear-gradient(var(--crimson), var(--crimson)) 0 100% / 100% 1px no-repeat;
+  color: var(--crimson);
+  font-weight: 500;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 2px;
+  }
+}
+
 // ---------- Tablet: categories become a sticky pill rail ----------
 @include bp.tablet {
   .body {

@@ -1,59 +1,294 @@
 # Haveli
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.3.
+The website for Haveli, an Indian restaurant in Bucharest. It shows the menu (in English
+and Romanian), takes delivery and collection orders, and emails each order to the
+restaurant with a confirmation to the guest.
 
-## Development server
+- **Site:** Angular 22 (`src/`), built into `dist/haveli/browser`.
+- **Orders:** a Cloudflare Worker (`worker/`) that serves the site and handles `POST /api/order`.
+- **Email:** [Resend](https://resend.com). **Bot check:** Cloudflare Turnstile.
+- **Hosting:** Cloudflare Workers (free plan), auto-deployed from GitHub on every push to `main`.
 
-To start a local development server, run:
+How orders are protected, and local email previews: see [`worker/README.md`](worker/README.md).
+
+---
+
+## Contents
+
+1. [Updating the menu](#updating-the-menu)
+2. [Running it locally](#running-it-locally)
+3. [Deploying](#deploying)
+4. [Production settings (secrets)](#production-settings-secrets)
+5. [When the real domain arrives](#when-the-real-domain-arrives)
+6. [Troubleshooting orders](#troubleshooting-orders)
+7. [Other things you might change](#other-things-you-might-change)
+
+---
+
+## Updating the menu
+
+The whole menu lives in two CSV files:
+
+| File                         | What it holds                                            |
+| ---------------------------- | -------------------------------------------------------- |
+| `public/data/menu.csv`       | Every dish and drink: name, description, price, labels   |
+| `public/data/categories.csv` | The sections (Starters, Rice, Desserts…) and their order |
+
+The site and the order worker both read the same `menu.csv`, so a price you change here is
+also the price charged. The browser never sends prices; the worker re-prices every order.
+
+You can edit both in Excel, LibreOffice or Google Sheets. **Save as CSV (UTF-8)** so the
+Romanian letters (ă, î, ș, ț) survive. Then [deploy](#deploying) by committing and pushing.
+
+### `menu.csv` columns
+
+Columns are matched by their header name, so their order doesn't matter.
+
+| Column           | Required | Example                       | Notes                                                                                             |
+| ---------------- | -------- | ----------------------------- | ------------------------------------------------------------------------------------------------- |
+| `category`       | yes      | `starters`                    | Must match an `id` in `categories.csv` (see below).                                               |
+| `item`           | yes      | `chicken-tikka`               | The dish's id: lowercase, words joined by `-`, unique. **Don't rename it once live** (see below). |
+| `price_ron`      | yes      | `48.00`                       | Price in lei, with a dot as the decimal separator.                                                |
+| `name`           |          | `Chicken tikka`               | English name. If empty, it is made from `item` (`chicken-tikka` → "Chicken tikka").               |
+| `description`    |          | `Marinated boneless chicken…` | English description.                                                                              |
+| `name_ro`        |          | `Pui tikka`                   | Romanian name. If empty, the English one is shown.                                                |
+| `description_ro` |          | `Pui dezosat marinat…`        | Romanian description.                                                                             |
+| `pieces`         |          | `2`                           | Shown as "2 pieces". Leave empty if not relevant.                                                 |
+| `weight_g`       |          | `200`                         | Grams.                                                                                            |
+| `volume_ml`      |          | `330`                         | Millilitres (drinks).                                                                             |
+| `vegetarian`     |          | `yes` / `no`                  | Shows the vegetarian mark. Empty = not stated.                                                    |
+| `favourite`      |          | `yes` / `no`                  | Shows the "house favourite" mark.                                                                 |
+| `available`      |          | `yes` / `no`                  | `no` hides the dish and refuses orders for it. Empty = available.                                 |
+
+`yes`, `y`, `true` and `1` all mean yes.
+
+**Text with commas** must be in double quotes: `"Onion in spiced batter, fried crisp"`.
+Spreadsheet programs do this for you when saving as CSV.
+
+### Common jobs
+
+- **Change a price:** edit `price_ron`.
+- **Take a dish off for today / the season:** set `available` to `no`. Set it back to `yes`
+  later; nothing else changes.
+- **Add a dish:** add a row with a new, unique `item` id and an existing `category`.
+  Dishes appear within their section in the same order as in the file.
+- **Remove a dish for good:** delete its row. Also search `src/app/order/pairings.ts` and
+  `src/app/order/order.config.ts` (`suggestions`) for its id and remove it there.
+- **Rename a dish:** change `name` / `name_ro`, **not** `item`. The `item` id is used by the
+  "Goes well with" pairings (`src/app/order/pairings.ts`), the suggestions list in
+  `src/app/order/order.config.ts`, and baskets guests have saved in their browser.
+
+### `categories.csv` columns
+
+| Column           | Required | Example             | Notes                                               |
+| ---------------- | -------- | ------------------- | --------------------------------------------------- |
+| `id`             | yes      | `starters`          | What `menu.csv`'s `category` column refers to.      |
+| `name`           | yes      | `Starters`          | English heading.                                    |
+| `description`    |          | `From the tandoor…` | Line under the heading.                             |
+| `name_ro`        |          | `Aperitive`         | Romanian heading.                                   |
+| `description_ro` |          |                     | Romanian line under the heading.                    |
+| `kind`           |          | `food` / `drinks`   | Which part of the menu it belongs to. Empty = food. |
+
+- **Sections appear in the order of the rows in this file.** Move a row to move the section.
+- A section with no available dishes is hidden automatically.
+- A `category` used in `menu.csv` but missing here still shows (at the end, named from its id),
+  but add it here so it has a proper heading and translation.
+
+### Check before you push
 
 ```bash
-ng serve
+npm start        # open http://localhost:4200 and look at the menu
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+If a row has a bad value (for example a price that isn't a number) the menu won't load. The
+browser console shows the file and line number, e.g. `menu.csv line 14: "price_ron" is not a number`.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Running it locally
+
+Requires Node 24.
 
 ```bash
-ng generate component component-name
+npm install
+npm start               # site only, at http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+To also test ordering and emails locally, run the worker next to it:
 
 ```bash
-ng generate --help
+cp .dev.vars.example .dev.vars   # once; fill in your Resend key and email (git-ignored)
+npm run dev:api                  # terminal 1: builds the site, runs the worker on :8787
+npm start                        # terminal 2: the site, sending /api to the worker
 ```
 
-## Building
+Locally, Turnstile uses Cloudflare's always-pass test keys and `DEV_MODE=true`, so you don't
+need the real keys. Email previews: <http://localhost:8787/api/email-preview?kind=customer&lang=en>
+(see [`worker/README.md`](worker/README.md)).
 
-To build the project run:
+| Command                    | What it does                   |
+| -------------------------- | ------------------------------ |
+| `npm start`                | Dev server with live reload.   |
+| `npm run build`            | Production build into `dist/`. |
+| `npm test`                 | Site unit tests (Vitest).      |
+| `npm run test:worker`      | Worker tests.                  |
+| `npm run typecheck:worker` | Type-checks the worker.        |
+
+---
+
+## Deploying
+
+**Push to `main` and it goes live.** Cloudflare builds and deploys it automatically, usually
+within a couple of minutes:
 
 ```bash
-ng build
+git add public/data/menu.csv
+git commit -m "Menu: new prices"
+git push
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Watch the build in the Cloudflare dashboard: **Workers & Pages → haveli → Deployments**.
+If a build fails, the previous version stays live.
 
-## Running unit tests
+The build settings (already configured, for reference):
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Setting        | Value                 |
+| -------------- | --------------------- |
+| Repository     | GitHub, branch `main` |
+| Build command  | `npm run build`       |
+| Deploy command | `npx wrangler deploy` |
+| Build variable | `NODE_VERSION=24`     |
+
+The worker's config is `wrangler.jsonc` (name, static assets, rate limits). Stay on the free
+plan: no single file in the build may be over 25 MB (images included).
+
+---
+
+## Production settings (secrets)
+
+These live only in Cloudflare (**Workers & Pages → haveli → Settings → Variables and
+Secrets**), never in the repo.
+
+| Name               | Value now                          | Value once the domain is verified |
+| ------------------ | ---------------------------------- | --------------------------------- |
+| `RESEND_API_KEY`   | Resend API key (Sending access)    | same                              |
+| `TURNSTILE_SECRET` | Secret key of the Turnstile widget | same                              |
+| `ORDER_FROM`       | `Haveli <onboarding@resend.dev>`   | e.g. `Haveli <orders@haveli.ro>`  |
+| `ORDER_TO`         | The Resend account's own email     | The restaurant's real inbox       |
+| `KITCHEN_LANG`     | `en` (optional)                    | `ro` for Romanian kitchen emails  |
+
+Rules:
+
+- **Always choose type "Secret", never "Text".** Text variables are wiped on every deploy
+  because `wrangler.jsonc` doesn't list them; secrets survive.
+- When editing in the dashboard, click **Deploy**, not "Save version", or it won't be live.
+- Secrets can't be read back. To change one, enter the new value.
+- **Never set `DEV_MODE` or `ALLOWED_ORIGINS` in production.** They are for local development only.
+
+From the terminal instead (after `npx wrangler login`):
 
 ```bash
-ng test
+npx wrangler secret list                 # names only
+npx wrangler secret put ORDER_FROM       # asks for the value, live immediately
 ```
 
-## Running end-to-end tests
+The Turnstile **site key** is public and lives in the code: `src/environments/environment.ts`.
+(`environment.development.ts` holds the test key for local use.)
 
-For end-to-end (e2e) testing, run:
+---
+
+## When the real domain arrives
+
+Nothing in the code refers to a domain, so the switch is all settings. Do it in this order;
+the workers.dev address keeps working the whole time.
+
+### 1. Put the domain on Cloudflare
+
+Cloudflare dashboard → **Add a domain** → `haveli.ro` → Free plan. Cloudflare gives you two
+nameservers; set them at the registrar where you bought the domain. Wait until Cloudflare
+shows the domain as **Active** (minutes to a day).
+
+### 2. Point the domain at the site
+
+**Workers & Pages → haveli → Settings → Domains & Routes → Add → Custom domain**:
+add `haveli.ro`, and again `www.haveli.ro`. Cloudflare creates the DNS records and the
+HTTPS certificate itself.
+
+### 3. Allow the domain in Turnstile
+
+**Turnstile → the haveli widget → Settings → Hostnames**: add `haveli.ro` and `www.haveli.ro`
+(keep the workers.dev one). Same widget, so the site key and secret don't change.
+Without this, every order on the new domain is refused by the bot check.
+
+### 4. Verify the domain in Resend
+
+**Resend → Domains → Add domain** → `haveli.ro` (region: EU). Resend lists some DNS records
+(SPF/MX for a `send` subdomain, a DKIM `TXT`, optionally DMARC). Add each in **Cloudflare →
+haveli.ro → DNS → Records**, exactly as shown, with the proxy (orange cloud) **off**.
+Resend may offer to add them for you automatically through Cloudflare. Wait until the
+domain shows **Verified**.
+
+### 5. Switch the email addresses
+
+In the worker's secrets (see [above](#production-settings-secrets)), click **Deploy** after each:
+
+- `ORDER_FROM` → `Haveli <orders@haveli.ro>` (any name `@haveli.ro` works; it doesn't need a mailbox)
+- `ORDER_TO` → the restaurant's inbox that should receive orders
+
+Now confirmations reach any guest, not just the Resend account's email.
+
+### 6. Test
+
+Place a real order on `https://haveli.ro` with your own email as the guest. Check that the
+kitchen email arrives at `ORDER_TO` and the confirmation at your email (look in spam the first
+time). Watch it live with `npx wrangler tail`.
+
+### 7. Optional tidy-up
+
+- Make `www.haveli.ro` redirect to `haveli.ro` (Cloudflare → haveli.ro → Rules → Redirect Rules).
+- Turn off the workers.dev address (Worker → Settings → Domains & Routes) and remove its
+  hostname from the Turnstile widget.
+- Update the "Going live" notes in `worker/README.md` if anything changed.
+
+---
+
+## Troubleshooting orders
+
+The site shows only a generic error (the response has a short code like `{"error":"send"}`).
+The real reason is in the worker's logs:
 
 ```bash
-ng e2e
+npx wrangler tail          # live, then place an order
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Or use the dashboard: **Workers & Pages → haveli → Logs**.
 
-## Additional Resources
+| What you see in the log                                   | Cause and fix                                                                                              |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `Order email is not configured`                           | A secret is missing. Check `npx wrangler secret list`.                                                     |
+| `Resend 403 … domain is not verified`                     | `ORDER_FROM` uses a domain Resend hasn't verified (e.g. a typo like `resend.com` instead of `resend.dev`). |
+| `Resend 403 … only send testing emails to your own email` | Domain not verified yet, so `ORDER_TO` (or the guest email) must be the Resend account's email.            |
+| `Resend 401`                                              | `RESEND_API_KEY` is wrong or was deleted.                                                                  |
+| `TURNSTILE_SECRET is a test key but DEV_MODE is off`      | Put the real Turnstile secret key in `TURNSTILE_SECRET`.                                                   |
+| `Guest confirmation for HV-… failed`                      | The kitchen got the order; only the guest's email failed (usually the Resend domain).                      |
+| Error `verify`, no log line                               | Turnstile failed: the hostname isn't on the widget, or the site still has the test site key.               |
+| Error `rate`                                              | Rate limit hit (3 orders/min per visitor, 2 per email, 20 in total). Wait a minute.                        |
+| Error `unavailable`                                       | A dish in the basket is no longer in `menu.csv` or is `available = no`.                                    |
+| Error `invalid`                                           | The request came from another site or the form data failed validation.                                     |
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Resend's own log of every email it sent or refused: <https://resend.com/emails>.
+
+---
+
+## Other things you might change
+
+| What                                                                          | Where                                                                                               |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| QR table menu (`/menu`, what the table QR codes open)                         | `src/app/pages/qr-menu/`; it reads the same `menu.csv`, its text is `qrMenu` in the i18n files      |
+| Nutrition facts PDF (linked from the menu legend, the footer and the QR menu) | `public/assets/docs/haveli-nutrition-2025.pdf`; the path is set once in `src/app/menu/nutrition.ts` |
+| All site text (English / Romanian)                                            | `src/app/core/i18n/en.ts`, `src/app/core/i18n/ro.ts`                                                |
+| Delivery minimum, max quantities, order times                                 | `src/app/order/order.rules.ts` (used by the site and the worker)                                    |
+| Phone number shown when ordering fails                                        | `src/app/order/order.config.ts` (and the text in the i18n files)                                    |
+| "Goes well with" pairings                                                     | `src/app/order/pairings.ts`                                                                         |
+| Email templates                                                               | `worker/email/`                                                                                     |
+| Images                                                                        | `public/assets/images/`                                                                             |

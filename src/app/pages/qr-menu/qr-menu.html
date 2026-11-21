@@ -1,0 +1,125 @@
+<header class="top">
+  <a routerLink="/" class="top__home" [attr.aria-label]="t().qrMenu.home">
+    <app-logo variant="yogurt" />
+  </a>
+  <p class="top__vat"><span aria-hidden="true">✦</span>{{ t().qrMenu.vat }}<span aria-hidden="true">✦</span></p>
+  <app-language-switch [value]="language.current()" (valueChange)="language.set($event)" />
+</header>
+
+<section class="band" aria-labelledby="qr-title">
+  <app-jaali variant="band" />
+  <div class="band__inner">
+    <div class="intro">
+      <h1 id="qr-title">
+        {{ t().qrMenu.titleBefore }}<span class="intro__name">Haveli</span>{{ t().qrMenu.titleAfter }}
+      </h1>
+      <p>{{ t().qrMenu.intro }}</p>
+    </div>
+
+    <div class="tools">
+      <label class="search">
+        <span class="sr-only">{{ t().qrMenu.search }}</span>
+        <span class="search__icon" aria-hidden="true">
+          <img src="assets/icons/search.svg" alt="" width="14.85" height="14.85" />
+        </span>
+        <input
+          #searchInput
+          type="search"
+          enterkeyhint="search"
+          autocomplete="off"
+          [placeholder]="t().qrMenu.searchHint"
+          [value]="query()"
+          (input)="search($event)"
+        />
+        @if (query()) {
+          <button type="button" class="search__clear" [attr.aria-label]="t().qrMenu.clear" (click)="clear(searchInput)">
+            <app-icon name="close" />
+          </button>
+        }
+      </label>
+
+      <p class="heat">
+        <span class="heat__chillies" aria-hidden="true">
+          <app-icon name="chilli" /><app-icon name="chilli" /><app-icon name="chilli" />
+        </span>
+        {{ t().qrMenu.heat }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<main class="body" [attr.aria-busy]="menu.isLoading()">
+  @if (menu.error()) {
+    <p class="notice" role="alert">{{ t().qrMenu.errorBefore }}</p>
+  } @else {
+    <nav class="rail" [attr.aria-label]="t().qrMenu.sections" #rail>
+      <span class="rail__bar" aria-hidden="true" #bar></span>
+      @for (course of shown(); track course.section.id) {
+        @if (course.section.id === firstDrinksId() && !$first) {
+          <span class="rail__divider" aria-hidden="true"></span>
+        }
+        <a
+          app-category-item
+          [href]="'#c-' + course.section.id"
+          [count]="course.items.length"
+          [current]="course.section.id === activeId()"
+          (click)="go($event, course.section.id)"
+          >{{ course.section.name }}</a
+        >
+      }
+    </nav>
+
+    <div class="courses">
+      @for (course of shown(); track course.section.id) {
+        <section class="course" #course [id]="'c-' + course.section.id" [attr.data-id]="course.section.id" [attr.aria-labelledby]="'ch-' + course.section.id">
+          <header class="course__head">
+            <span class="course__number" aria-hidden="true">{{ course.number }}</span>
+            <h2 [id]="'ch-' + course.section.id">{{ course.section.name }}</h2>
+            <span class="course__count">{{ count(course) }}</span>
+          </header>
+
+          <ul class="lines">
+            @for (item of course.items; track item.id) {
+              <li class="line">
+                <p class="line__top">
+                  <span class="line__name">{{ item.name }}</span>
+                  <span class="line__leader" aria-hidden="true"></span>
+                  <span class="line__price">{{ price(item) }}<small>lei</small></span>
+                </p>
+                @if (item.description || serving(item)) {
+                  <p class="line__details">
+                    {{ item.description }}
+                    @if (serving(item); as serving) {
+                      <!-- the dot and the size never split across lines -->
+                      <span class="line__serving">{{ item.description ? '· ' : '' }}{{ serving }}</span>
+                    }
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      } @empty {
+        @if (query()) {
+          <p class="notice" role="status">
+            {{ t().qrMenu.noResults(query().trim()) }}
+            <button type="button" class="notice__clear" (click)="clear(searchInput)">{{ t().qrMenu.clear }}</button>
+          </p>
+        }
+      }
+
+      <aside class="notes">
+        <app-jaali variant="band" />
+        <div class="notes__col">
+          <h2>{{ t().qrMenu.allergiesTitle }}</h2>
+          <p>{{ t().qrMenu.allergies }}</p>
+          <a class="notes__link" [href]="nutrition" target="_blank" rel="noopener">{{ t().common.nutrition }}</a>
+        </div>
+        <div class="notes__col">
+          <h2>{{ t().qrMenu.spiceTitle }}</h2>
+          <p>{{ t().qrMenu.spice }}</p>
+        </div>
+      </aside>
+    </div>
+  }
+</main>

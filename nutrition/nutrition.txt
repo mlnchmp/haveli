@@ -1,0 +1,269 @@
+# Haveli nutrition facts, transcribed from MENU2025.pdf (the scanned labels).
+# Build the PDF with: npm run nutrition
+#
+# Format
+#   ## Section name
+#   Dish name | serving | calories
+#   key amount [%DV]; key amount [%DV]; ...
+# Keys: fat sat trans poly mono chol sodium carbs fiber sugars added protein
+#       vitd calcium iron potassium vita vitc caffeine calfat
+# Use "-" as the amount when the label gives only a %DV (older labels: vitamin A, C...).
+
+## Starters
+
+Vegetable Samosa | 2 pieces | 261
+fat 17g 22%; sat 7.1g 36%; trans 0.6g; poly 4.8g; mono 4.2g; chol 27mg 9%; sodium 423mg 18%; carbs 24g 9%; fiber 2.1g 8%; sugars 1.6g; protein 3.5g; vitd 0.2mcg 1%; calcium 17mg 1%; iron 0.7mg 4%; potassium 189.1mg 4%; caffeine 0mg
+
+Onion Bhaji | 4 pieces (168 g) | 460
+fat 33.6g 43%; sat 5.2g 26%; trans 0.7g; poly 18g; mono 8g; chol 13.2mg 4%; sodium 22.4mg 1%; carbs 34.4g 13%; fiber 4.8g 17%; sugars 6.8g; protein 7.6g; vitd 0mcg 0%; calcium 48mg 4%; iron 2.4mg 14%; potassium 427.1mg 9%; caffeine 0mg
+
+Paneer Tikka | 200 g | 203
+fat 16g 21%; sat 8.7g 43%; trans 0.5g; poly 1g; mono 4.8g; chol 41mg 14%; sodium 508mg 22%; carbs 7g 3%; fiber 1.5g 5%; sugars 3.7g; protein 8.3g; vitd 1.1mcg 6%; calcium 226mg 17%; iron 0.9mg 5%; potassium 293.3mg 6%; caffeine 0mg
+
+Chicken Tikka | 200 g | 230
+fat 9.6g 12%; sat 2.4g 12%; trans 0.1g; poly 3.3g; mono 3g; chol 65mg 22%; sodium 212mg 9%; carbs 8.8g 3%; fiber 1.7g 6%; sugars 4.4g; protein 26g; vitd 0mcg 0%; calcium 85mg 7%; iron 1.6mg 9%; potassium 396.9mg 8%; caffeine 0mg
+
+Garlic Tikka | 200 g | 465
+fat 28g 36%; sat 8.7g 43%; trans 0.1g; poly 5.5g; mono 10g; chol 167mg 56%; sodium 1063mg 46%; carbs 1.8g 1%; fiber 0.4g 1%; sugars 0.3g; protein 50g; vitd 0mcg 0%; calcium 36mg 3%; iron 2.4mg 13%; potassium 428.8mg 9%; caffeine 0mg
+
+Tandoori Chicken | 300 g | 394.5
+fat 18g 23%; sat 6.3g 32%; trans 0.1g; poly 3.3g; mono 7.2g; chol 202.5mg 68%; sodium 198mg 9%; carbs 9.2g 3%; fiber 1.1g 4%; sugars 5.6g; protein 46.5g; vitd 0.3mcg 2%; calcium 157.5mg 12%; iron 2.3mg 13%; potassium 642mg 14%; caffeine 0mg
+
+Malai Tikka | 200 g | 280
+calfat 98; fat 11.2g 17%; sat 2.8g 14%; trans 2.8g; chol 154mg 51%; sodium 812mg 34%; carbs 5.6g 2%; fiber 2.8g 11%; sugars 0g; protein 42g; vita - 22.4%; vitc - 22.4%; calcium - 11.2%; iron - 28%
+
+Tandoori Mix Grill | 350 g | 596
+fat 29g 38%; sat 11g 56%; trans 0g; chol 239mg 80%; sodium 215mg 9%; carbs 0g 0%; fiber 0g 0%; sugars 0g; added 0g 0%; protein 77g; vitd 0mcg 1%; calcium 56mg 4%; iron 4mg 20%; potassium 735mg 16%
+
+Seekh Kebab | 200 g | 425
+fat 28.9g 37%; sat 11.7g 59%; trans 0g; poly 2.2g; mono 13.3g; chol 124.1mg 41%; sodium 323mg 14%; carbs 5.8g 2%; fiber 1.4g 5%; sugars 2.2g; protein 32.3g; vitd 0.1mcg 1%; calcium 52.7mg 4%; iron 3.2mg 18%; potassium 556.9mg 12%; caffeine 0mg
+
+Tandoori Aloo | 200 g | 389.3
+fat 28.9g 37%; sat 7g 35%; trans 0.4g; poly 3.7g; mono 15.8g; chol 28.9mg 10%; sodium 144.5mg 6%; carbs 30.6g 11%; fiber 4.1g 15%; sugars 4.4g; protein 6g; vitd 0.4mcg 2%; calcium 117.3mg 9%; iron 2.4mg 13%; potassium 756.3mg 16%; caffeine 0mg
+
+Papadoms | 2 pieces | 58
+fat 2.2g 3%; sat 0.2g 1%; trans 0g; poly 1.2g; mono 0.5g; chol 0mg 0%; sodium 80mg 3%; carbs 6.8g 2%; fiber 1.4g 5%; sugars 1.3g; protein 2.6g; vitd 0mcg 0%; calcium 7.6mg 1%; iron 0.7mg 4%; potassium 106.1mg 2%; caffeine 0mg
+
+## Vegetarian dishes
+
+Jeera Aloo | 300 g | 361.2
+fat 11.8g 15%; sat 0.9g 4%; trans 0.1g; poly 2.1g; mono 8.2g; chol 0mg 0%; sodium 661.5mg 29%; carbs 58.8g 21%; fiber 6.7g 24%; sugars 3.8g; protein 7.4g; vitd 0mcg 0%; calcium 56.7mg 4%; iron 4.2mg 23%; potassium 1526.2mg 32%; caffeine 0mg
+
+Aloo Mutter | 1 cup (308 g) | 374
+calfat 198; fat 22g 34%; sat 6.6g 33%; trans 0g; chol 0mg 0%; sodium 1122mg 47%; potassium 554.4mg 16%; carbs 35.2g 12%; fiber 4.4g 18%; sugars 0g; protein 8.8g; vita - 55%; vitc - 0%; calcium - 7.3%; iron - 12.3%
+
+Palak Mutter | 300 g | 189
+fat 10g 13%; sat 2g 8%; trans 0g; chol 0mg 0%; sodium 516mg 22%; carbs 20g 7%; fiber 7g 26%; sugars 8g; added 0g 0%; protein 7g; vitd 0mcg 0%; calcium 139mg 11%; iron 4mg 24%; potassium 933mg 20%
+
+Veg Jalfrazi | 300 g | 257
+fat 13g 17%; sat 2g 8%; trans 0g; chol 54mg 18%; sodium 1504mg 65%; carbs 18g 6%; fiber 3g 10%; sugars 11g; added 0g 0%; protein 20g; vitd 0mcg 0%; calcium 33mg 3%; iron 1mg 7%; potassium 258mg 5%
+
+Dum Aloo | 200 g | 454
+fat 40g 52%; sat 21g 105%; trans 0g; chol 100mg 33%; sodium 648mg 28%; carbs 18g 7%; fiber 1g 4%; sugars 8g; added 0g 0%; protein 7g; vitd 1mcg 7%; calcium 81mg 6%; iron 1mg 3%; potassium 255mg 5%
+
+Malai Kofta | 300 g | 321
+fat 26g 34%; sat 12g 59%; trans 0g; chol 55mg 18%; sodium 638mg 28%; carbs 18g 6%; fiber 1g 5%; sugars 6g; added 0g 0%; protein 6g; vitd 1mcg 3%; calcium 59mg 5%; iron 1mg 5%; potassium 232mg 5%
+
+Daal Tarka | 385.2 g | 399.6
+fat 7.6g 10%; sat 1.1g 5%; trans 0g; poly 1.2g; mono 4.7g; chol 0mg 0%; sodium 775.8mg 34%; carbs 61.2g 22%; fiber 23.4g 84%; sugars 8.1g; protein 25.2g; vitd 0mcg 0%; calcium 79.2mg 6%; iron 10.4mg 58%; potassium 1283.7mg 27%; caffeine 0mg
+
+Dal Makhani | 354.2 g | 597.8
+fat 33.6g 43%; sat 18.2g 91%; trans 1g; poly 2.5g; mono 10.9g; chol 79.8mg 27%; sodium 674.8mg 29%; carbs 54.6g 20%; fiber 18.2g 65%; sugars 8.4g; protein 22.4g; vitd 0.7mcg 3%; calcium 140mg 11%; iron 8.4mg 47%; potassium 1026.5mg 22%; caffeine 0mg
+
+Chana Masala | 331.5 g | 477.7
+fat 27.2g 35%; sat 3.6g 18%; trans 0g; poly 4.1g; mono 17g; chol 0mg 0%; sodium 408mg 18%; carbs 49.3g 18%; fiber 12.9g 46%; sugars 11.7g; protein 13.1g; vitd 0mcg 0%; calcium 125.8mg 10%; iron 3.7mg 21%; potassium 643.9mg 14%; caffeine 0mg
+
+Palak Paneer | 300 g | 549
+fat 45g 58%; sat 16.5g 83%; trans 1g; poly 4.4g; mono 19.5g; chol 84mg 28%; sodium 1306.5mg 57%; carbs 15g 5%; fiber 3.9g 14%; sugars 6.8g; protein 22.5g; vitd 2.8mcg 14%; calcium 709.5mg 55%; iron 4.1mg 23%; potassium 838.5mg 18%; caffeine 0mg
+
+Kadai Vegetable | 300 g | 257.6
+fat 12g 15%; sat 6.2g 31%; trans 0g; poly 1.8g; mono 3g; chol 1.4mg 0%; sodium 426.4mg 19%; carbs 32.8g 12%; fiber 7.5g 27%; sugars 8g; protein 7.6g; vitd 0mcg 0%; calcium 77.6mg 6%; iron 2.7mg 15%; potassium 590.2mg 13%; caffeine 0mg
+
+Aloo Gobi | 1 cup (310 g) | 222
+fat 11g 14%; sat 1.8g 9%; trans 0g; poly 3.4g; mono 5g; chol 0mg 0%; sodium 460mg 20%; carbs 30g 11%; fiber 5.6g 20%; sugars 3.4g; protein 5g; vitd 0mcg 0%; calcium 56mg 4%; iron 2.4mg 13%; potassium 779.7mg 17%; caffeine 0mg
+
+Baingan Bharta | 304.2 g | 152.1
+fat 7.3g 9%; sat 0.6g 3%; trans 0.2g; poly 4.6g; mono 1.6g; chol 0mg 0%; sodium 462.8mg 20%; carbs 22.1g 8%; fiber 6.2g 22%; sugars 9.1g; protein 2.7g; vitd 0mcg 0%; calcium 36.4mg 3%; iron 1.2mg 7%; potassium 499.9mg 11%; caffeine 0mg
+
+Mushroom Mutter | 300 g | 261.2
+fat 12.1g 6%; sat 0.2g 1%; trans 0g; poly 0.4g; mono 0g; chol 0mg 0%; sodium 4.3mg 0%; carbs 11.3g 4%; fiber 4.7g 17%; sugars 5g; protein 4.7g; vitd 0.4mcg 2%; calcium 13mg 1%; iron 3.8mg 21%; potassium 769mg 16%; caffeine 0mg
+
+Kadai Paneer | 300 g | 403
+fat 32.5g 42%; sat 14.3g 72%; trans 0.9g; poly 2.7g; mono 12.1g; chol 67.6mg 23%; sodium 721.5mg 31%; carbs 15.6g 6%; fiber 3.1g 11%; sugars 9.4g; protein 15.6g; vitd 2.1mcg 10%; calcium 444.6mg 34%; iron 1.6mg 9%; potassium 577mg 12%; caffeine 0mg
+
+Paneer Makhani | 300 g | 460.6
+calfat 327.3; fat 36.4g 56%; sat 18.2g 91%; trans 0g; chol 42.4mg 14%; sodium 1363.6mg 57%; carbs 15.2g 5%; fiber 3g 12%; sugars 6.1g; protein 18.2g; vita - 24.2%; vitc - 18.2%; calcium - 54.5%; iron - 18.2%
+
+Chilli Paneer | 326.2 g | 512.4
+fat 37.8g 48%; sat 14g 70%; trans 1.2g; poly 10.1g; mono 9.1g; chol 68.6mg 23%; sodium 1985.2mg 86%; carbs 23.8g 9%; fiber 2.9g 11%; sugars 9.4g; protein 21g; vitd 2.7mcg 13%; calcium 603.4mg 46%; iron 1.3mg 7%; potassium 451mg 10%; caffeine 0mg
+
+## Chicken dishes
+
+Butter Chicken | 312 g | 461.5
+fat 29.9g 38%; sat 13g 65%; trans 0.6g; poly 4.9g; mono 10.8g; chol 119.6mg 40%; sodium 326.3mg 14%; carbs 18.2g 7%; fiber 2.6g 9%; sugars 8.7g; protein 29.9g; vitd 0mcg 0%; calcium 166.4mg 13%; iron 3.8mg 21%; potassium 793.6mg 17%; caffeine 0mg
+
+Chicken Tikka Masala | 313.9 g | 485.5
+fat 31.9g 41%; sat 18.6g 93%; trans 0.9g; poly 2.3g; mono 8.6g; chol 166.9mg 56%; sodium 1729.7mg 75%; carbs 14.6g 5%; fiber 2.9g 10%; sugars 9.3g; protein 37.2g; vitd 1.1mcg 6%; calcium 221.4mg 17%; iron 3.9mg 21%; potassium 791.5mg 17%; caffeine 0mg
+
+Mango Spicy Chicken | 300 g | 301.7
+fat 9.1g 12%; sat 1.6g 8%; trans 0.1g; poly 3.2g; mono 3.4g; chol 51.1mg 17%; sodium 523.6mg 23%; carbs 34.3g 12%; fiber 3.4g 12%; sugars 25.2g; protein 22.4g; vitd 0.1mcg 0%; calcium 41.3mg 3%; iron 2mg 11%; potassium 594.4mg 13%; caffeine 0mg
+
+Chicken Jalfrazi | 300 g | 298
+fat 13g 17%; sat 3g 13%; trans 0g; chol 85mg 28%; sodium 581mg 25%; carbs 12g 4%; fiber 3g 11%; sugars 7g; added 0g 0%; protein 33g; vitd 0mcg 1%; calcium 44mg 3%; iron 2mg 12%; potassium 641mg 14%
+
+Kadai Chicken | 300 g | 330
+fat 15.4g 20%; sat 4.4g 22%; trans 0g; chol 154mg 51%; sodium 1144mg 50%; carbs 17.6g 6%; fiber 6.6g 24%; sugars 4.4g; added 0g 0%; protein 35.2g; vitd 0mcg 0%; calcium 88mg 7%; iron 5.7mg 32%; potassium 814mg 17%
+
+Chicken Vindaloo | 329.7 g | 291.2
+fat 14g 18%; sat 2.2g 11%; trans 0.2g; poly 6.2g; mono 4g; chol 69.3mg 23%; sodium 121.8mg 5%; carbs 16.8g 6%; fiber 2.7g 10%; sugars 7.7g; protein 25.9g; vitd 0mcg 0%; calcium 55.3mg 4%; iron 2.6mg 14%; potassium 644.5mg 14%; caffeine 0mg
+
+Chicken Madras | 311.3 g | 440
+fat 17.6g 23%; sat 9.9g 50%; trans 0g; chol 38.5mg 13%; sodium 704mg 31%; carbs 57.2g 21%; fiber 2.2g 8%; sugars 5.5g; added 1.1g 2%; protein 16.5g; vitd 0mcg 0%; calcium 88mg 7%; iron 2.9mg 16%; potassium 440mg 9%
+
+Kashmiri Chicken | 300 g | 318
+fat 13g 17%; sat 3g 14%; trans 0g; chol 87mg 29%; sodium 364mg 16%; carbs 16g 6%; fiber 2g 6%; sugars 10g; added 0g 0%; protein 32g; vitd 0mcg 1%; calcium 43mg 3%; iron 2mg 8%; potassium 417mg 9%
+
+Chicken Lababdar | 300 g | 320
+fat 13g 17%; sat 3g 13%; trans 0g; chol 85mg 28%; sodium 606mg 26%; carbs 17g 6%; fiber 4g 14%; sugars 9g; added 0g 0%; protein 34g; vitd 0mcg 1%; calcium 58mg 4%; iron 2mg 13%; potassium 722mg 15%
+
+Chicken Korma | 319 g | 461
+fat 33g 42%; sat 11g 55%; trans 0.7g; poly 9.7g; mono 9.9g; chol 106mg 35%; sodium 515mg 22%; carbs 15g 5%; fiber 2.3g 8%; sugars 5.9g; protein 28g; vitd 0.7mcg 3%; calcium 116mg 9%; iron 3.1mg 17%; potassium 531.8mg 11%; caffeine 0mg
+
+Palak Chicken | 300 g | 285
+fat 13g 17%; sat 3g 13%; trans 0g; chol 85mg 28%; sodium 326mg 14%; carbs 7g 3%; fiber 2g 9%; sugars 2g; added 0g 0%; protein 34g; vitd 0mcg 1%; calcium 102mg 8%; iron 3mg 18%; potassium 719mg 15%
+
+## Lamb dishes
+
+Lamb Korma | 300 g | 535
+fat 45g 58%; sat 13g 63%; trans 0g; chol 73mg 24%; sodium 257mg 11%; carbs 14g 5%; fiber 3g 12%; sugars 7g; added 0g 0%; protein 20g; vitd 0mcg 1%; calcium 63mg 5%; iron 3mg 16%; potassium 474mg 10%
+
+Lamb Roganjosh | 300 g | 334
+fat 24g 31%; sat 10g 52%; trans 0g; chol 73mg 24%; sodium 612mg 27%; carbs 12g 4%; fiber 3g 9%; sugars 6g; added 0g 0%; protein 18g; vitd 0mcg 1%; calcium 51mg 4%; iron 3mg 15%; potassium 561mg 12%
+
+Lamb Vindaloo | 300 g | 331
+fat 24g 31%; sat 10g 52%; trans 0g; chol 73mg 24%; sodium 478mg 21%; carbs 9g 3%; fiber 2g 8%; sugars 4g; added 0g 0%; protein 18g; vitd 0mcg 1%; calcium 54mg 4%; iron 2mg 13%; potassium 385mg 8%
+
+Lamb Do Piaza | 300 g | 466
+fat 34g 44%; sat 14g 70%; trans 0g; chol 103mg 34%; sodium 762mg 33%; carbs 11g 4%; fiber 2g 7%; sugars 4g; added 0g 0%; protein 28g; vitd 0mcg 1%; calcium 49mg 4%; iron 2mg 12%; potassium 524mg 11%
+
+Kadai Lamb | 300 g | 338
+fat 24g 30%; sat 10g 52%; trans 0g; chol 73mg 24%; sodium 259mg 11%; carbs 13g 5%; fiber 3g 9%; sugars 6g; added 0g 0%; protein 18g; vitd 0mcg 1%; calcium 50mg 4%; iron 2mg 12%; potassium 453mg 10%
+
+Lamb Madras | 300 g | 458
+fat 36g 46%; sat 20g 102%; trans 0g; chol 73mg 24%; sodium 297mg 13%; carbs 15g 5%; fiber 2g 6%; sugars 6g; added 0g 0%; protein 20g; vitd 0mcg 1%; calcium 44mg 3%; iron 2mg 11%; potassium 360mg 8%
+
+Chana Ghosht | 300 g | 368
+fat 21g 27%; sat 8g 42%; trans 0g; chol 58mg 19%; sodium 391mg 17%; carbs 26g 9%; fiber 7g 24%; sugars 7g; added 0g 0%; protein 20g; vitd 0mcg 0%; calcium 69mg 5%; iron 4mg 20%; potassium 550mg 12%
+
+Lamb Sag | 300 g | 402
+fat 33g 42%; sat 12g 59%; trans 0g; chol 73mg 24%; sodium 311mg 14%; carbs 7g 3%; fiber 2g 9%; sugars 2g; added 0g 0%; protein 19g; vitd 0mcg 1%; calcium 103mg 8%; iron 4mg 21%; potassium 685mg 15%
+
+Keema Mutter | 300 g | 446
+fat 31g 40%; sat 13g 67%; trans 0g; chol 95mg 32%; sodium 419mg 18%; carbs 16g 6%; fiber 5g 17%; sugars 7g; added 0g 0%; protein 26g; vitd 0mcg 1%; calcium 58mg 4%; iron 3mg 19%; potassium 604mg 13%
+
+Keema Aloo | 300 g | 444
+fat 31g 39%; sat 13g 67%; trans 0g; chol 95mg 32%; sodium 419mg 18%; carbs 17g 6%; fiber 3g 10%; sugars 4g; added 0g 0%; protein 24g; vitd 0mcg 1%; calcium 51mg 4%; iron 3mg 17%; potassium 710mg 15%
+
+## Fish and prawns
+
+Prawn Masala | 300 g | 251
+fat 14g 18%; sat 4g 20%; trans 0g; chol 172mg 57%; sodium 604mg 26%; carbs 12g 4%; fiber 2g 9%; sugars 6g; added 0g 0%; protein 22g; vitd 0mcg 1%; calcium 104mg 8%; iron 1mg 8%; potassium 575mg 12%
+
+Prawn Jalfrazi | 300 g | 272
+fat 15g 19%; sat 2g 12%; trans 0g; chol 161mg 54%; sodium 788mg 34%; carbs 14g 5%; fiber 3g 12%; sugars 7g; added 0g 0%; protein 23g; vitd 0mcg 0%; calcium 102mg 8%; iron 1mg 8%; potassium 579mg 12%
+
+Chilli Prawns | 300 g | 233
+fat 10g 13%; sat 2g 8%; trans 0g; chol 161mg 54%; sodium 604mg 26%; carbs 15g 5%; fiber 4g 13%; sugars 8g; added 0g 0%; protein 22g; vitd 0mcg 0%; calcium 102mg 8%; iron 2mg 10%; potassium 692mg 15%
+
+Prawn Vindaloo | 300 g | 228
+fat 11g 14%; sat 2g 9%; trans 0g; chol 161mg 54%; sodium 757mg 33%; carbs 10g 4%; fiber 3g 12%; sugars 4g; added 0g 0%; protein 23g; vitd 0mcg 0%; calcium 115mg 9%; iron 2mg 9%; potassium 448mg 10%
+
+Kadai Fish | 300 g | 287
+fat 14g 18%; sat 4g 18%; trans 0g; chol 64mg 21%; sodium 1075mg 47%; carbs 17g 6%; fiber 2g 8%; sugars 8g; added 0g 0%; protein 24g; vitd 3mcg 16%; calcium 27mg 2%; iron 1mg 7%; potassium 523mg 11%
+
+Fish Curry | 300 g | 241
+fat 11g 15%; sat 2g 11%; trans 0g; chol 50mg 17%; sodium 630mg 27%; carbs 14g 5%; fiber 3g 11%; sugars 7g; added 0g 0%; protein 22g; vitd 3mcg 16%; calcium 51mg 4%; iron 2mg 10%; potassium 692mg 15%
+
+Fish Do Piaza | 300 g | 310
+fat 20g 26%; sat 5g 24%; trans 0g; chol 68mg 23%; sodium 931mg 40%; carbs 7g 3%; fiber 0g 1%; sugars 2g; added 0g 0%; protein 25g; vitd 3mcg 16%; calcium 18mg 1%; iron 1mg 5%; potassium 349mg 7%
+
+Fish Madras | 300 g | 409
+fat 30g 38%; sat 14g 69%; trans 0g; chol 60mg 20%; sodium 836mg 36%; carbs 13g 5%; fiber 0g 1%; sugars 4g; added 0g 0%; protein 24g; vitd 3mcg 16%; calcium 17mg 1%; iron 1mg 4%; potassium 309mg 7%
+
+Fish Lababdar | 300 g | 280
+fat 18g 23%; sat 4g 19%; trans 0g; chol 60mg 20%; sodium 797mg 35%; carbs 9g 3%; fiber 1g 3%; sugars 3g; added 0g 0%; protein 22g; vitd 3mcg 16%; calcium 19mg 1%; iron 1mg 5%; potassium 372mg 8%
+
+## Rice
+
+Pillao Rice | 200 g | 273
+fat 1g 1%; sat 0g 1%; trans 0g; chol 0mg 0%; sodium 4mg 0%; carbs 59g 21%; fiber 2g 6%; sugars 0g; added 0g 0%; protein 6g; vitd 0mcg 0%; calcium 35mg 3%; iron 1mg 6%; potassium 124mg 3%
+
+Vegetable Pillao | 200 g | 334
+fat 11g 14%; sat 2g 8%; trans 0g; chol 0mg 0%; sodium 29mg 1%; carbs 53g 19%; fiber 3g 10%; sugars 0g; added 0g 0%; protein 7g; vitd 0mcg 0%; calcium 73mg 6%; iron 4mg 22%; potassium 230mg 5%
+
+Jeera Rice | 200 g | 360
+fat 11g 14%; sat 2g 8%; trans 0g; chol 0mg 0%; sodium 10mg 0%; carbs 59g 21%; fiber 1g 5%; sugars 0g; added 0g 0%; protein 6g; vitd 0mcg 0%; calcium 67mg 5%; iron 4mg 21%; potassium 159mg 3%
+
+Basmati Rice | 200 g | 260
+fat 1g 1%; sat 0g 1%; trans 0g; chol 0mg 0%; sodium 2mg 0%; carbs 56g 20%; fiber 1g 3%; sugars 0g; added 0g 0%; protein 5g; vitd 0mcg 0%; calcium 20mg 2%; iron 0mg 2%; potassium 70mg 1%
+
+Kashmiri Pillao | 300 g | 535
+fat 10g 13%; sat 6g 31%; trans 0g; chol 21mg 7%; sodium 83mg 4%; carbs 100g 36%; fiber 2g 9%; sugars 11g; added 0g 0%; protein 9g; vitd 0mcg 0%; calcium 57mg 4%; iron 2mg 12%; potassium 203mg 4%
+
+Vegetable Biryani | 300 g | 513
+fat 10g 13%; sat 2g 9%; trans 0g; chol 0mg 0%; sodium 226mg 10%; carbs 93g 34%; fiber 4g 13%; sugars 0g; added 0g 0%; protein 10g; vitd 0mcg 0%; calcium 52mg 4%; iron 1mg 8%; potassium 239mg 5%
+
+Lamb Biryani | 300 g | 757
+fat 34g 43%; sat 12g 60%; trans 0g; chol 73mg 24%; sodium 256mg 11%; carbs 85g 31%; fiber 1g 5%; sugars 0g; added 0g 0%; protein 25g; vitd 0mcg 1%; calcium 53mg 4%; iron 2mg 13%; potassium 334mg 7%
+
+Chicken Biryani | 300 g | 640
+fat 14g 18%; sat 3g 14%; trans 0g; chol 85mg 28%; sodium 271mg 12%; carbs 85g 31%; fiber 1g 5%; sugars 0g; added 0g 0%; protein 39g; vitd 0mcg 1%; calcium 52mg 4%; iron 2mg 10%; potassium 368mg 8%
+
+Vegetarian Fried Rice | 250 g | 371
+fat 10g 13%; sat 2g 8%; trans 0g; chol 0mg 0%; sodium 1214mg 53%; carbs 61g 22%; fiber 2g 8%; sugars 1g; added 0g 0%; protein 8g; vitd 0mcg 0%; calcium 35mg 3%; iron 1mg 6%; potassium 178mg 4%
+
+Egg Fried Rice | 250 g | 418
+fat 14g 18%; sat 3g 15%; trans 0g; chol 164mg 55%; sodium 1265mg 55%; carbs 58g 21%; fiber 1g 4%; sugars 1g; added 0g 0%; protein 13g; vitd 1mcg 4%; calcium 53mg 4%; iron 2mg 9%; potassium 186mg 4%
+
+Prawn Biryani | 300 g | 586
+fat 12g 15%; sat 2g 12%; trans 0g; chol 166mg 55%; sodium 591mg 26%; carbs 89g 32%; fiber 1g 5%; sugars 1g; added 0g 0%; protein 29g; vitd 0mcg 0%; calcium 102mg 8%; iron 1mg 7%; potassium 392mg 8%
+
+## Naan breads
+
+Naan | 80 g | 374
+fat 10g 13%; sat 2g 10%; trans 0g; chol 10mg 3%; sodium 847mg 37%; carbs 59g 21%; fiber 2g 7%; sugars 4g; added 0g 0%; protein 10g; vitd 0mcg 0%; calcium 79mg 6%; iron 0mg 0%; potassium 0mg 0%
+
+Garlic Naan | 80 g | 394
+fat 12g 15%; sat 2g 11%; trans 0g; chol 10mg 3%; sodium 847mg 37%; carbs 60g 22%; fiber 2g 7%; sugars 4g; added 0g 0%; protein 10g; vitd 0mcg 0%; calcium 82mg 6%; iron 0mg 0%; potassium 9mg 0%
+
+Butter Naan | 80 g | 388
+fat 11g 15%; sat 3g 15%; trans 0g; chol 14mg 5%; sodium 859mg 37%; carbs 59g 21%; fiber 2g 7%; sugars 4g; added 0g 0%; protein 10g; vitd 0mcg 0%; calcium 79mg 6%; iron 0mg 0%; potassium 0mg 0%
+
+Stuffed Paratha | 80 g | 409
+fat 12g 15%; sat 3g 15%; trans 0g; chol 14mg 5%; sodium 1055mg 46%; carbs 64g 23%; fiber 3g 10%; sugars 4g; added 0g 0%; protein 10g; vitd 0mcg 0%; calcium 90mg 7%; iron 0mg 2%; potassium 99mg 2%
+
+Mint Paratha | 80 g | 391
+fat 11g 15%; sat 3g 15%; trans 0g; chol 14mg 5%; sodium 863mg 38%; carbs 60g 22%; fiber 2g 8%; sugars 4g; added 0g 0%; protein 10g; vitd 0mcg 0%; calcium 94mg 7%; iron 1mg 5%; potassium 20mg 0%
+
+Peshawri Naan | 80 g | 481
+fat 16g 21%; sat 5g 26%; trans 0g; chol 18mg 6%; sodium 945mg 41%; carbs 68g 25%; fiber 2g 8%; sugars 10g; added 0g 0%; protein 14g; vitd 0mcg 0%; calcium 103mg 8%; iron 0mg 2%; potassium 82mg 2%
+
+Keema Naan | 80 g | 474
+fat 18g 23%; sat 6g 28%; trans 0g; chol 32mg 11%; sodium 1073mg 47%; carbs 61g 22%; fiber 2g 9%; sugars 4g; added 0g 0%; protein 15g; vitd 0mcg 0%; calcium 118mg 9%; iron 3mg 14%; potassium 116mg 2%
+
+Cheese Naan | 80 g | 428
+fat 13g 17%; sat 4g 18%; trans 0g; chol 18mg 6%; sodium 1137mg 49%; carbs 62g 23%; fiber 2g 9%; sugars 5g; added 0g 0%; protein 13g; vitd 0mcg 0%; calcium 135mg 10%; iron 2mg 12%; potassium 87mg 2%
+
+Tandoori Roti | 80 g | 203
+fat 3g 4%; sat 1g 3%; trans 0g; chol 0mg 0%; sodium 360mg 16%; carbs 34g 13%; fiber 5g 17%; sugars 4g; added 0g 0%; protein 10g; vitd 0mcg 0%; calcium 130mg 10%; iron 2mg 11%; potassium 200mg 4%
+
+## Desserts
+
+Gulab Jamun | 2 pieces (100 g) | 298
+fat 14.6g 19%; sat 3g 15%; trans 0.3g; poly 7.4g; mono 3.6g; chol 11mg 4%; sodium 88mg 4%; carbs 40g 15%; fiber 0.1g 0%; sugars 36g; protein 3.8g; vitd 1.1mcg 6%; calcium 144mg 11%; iron 0.2mg 1%; potassium 176.2mg 4%; caffeine 0mg
+
+Mango Kulfi | 1 bar (100 g) | 257.6
+fat 10.6g 14%; sat 7.4g 37%; trans 0g; poly 0.5g; mono 2.1g; chol 23.8mg 8%; sodium 145.6mg 6%; carbs 35g 13%; fiber 0.3g 1%; sugars 30.8g; protein 6.7g; vitd 0.8mcg 4%; calcium 222.6mg 17%; iron 0.6mg 3%; potassium 273.4mg 6%; caffeine 0mg
+
+Gajar Ka Halwa | 100 g | 137.5
+fat 6.5g 8%; sat 3.5g 18%; trans 0g; poly 0.5g; mono 2.3g; chol 15mg 5%; sodium 51.5mg 2%; carbs 17.5g 6%; fiber 1.1g 4%; sugars 15g; protein 2.8g; vitd 0.9mcg 5%; calcium 85.5mg 7%; iron 0.3mg 2%; potassium 221.7mg 5%; caffeine 0mg

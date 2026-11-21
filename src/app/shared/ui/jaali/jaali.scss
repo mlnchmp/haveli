@@ -44,6 +44,25 @@
   }
 }
 
+// A band (the table menu): dark on the left where the text sits, lattice on the right.
+:host([data-variant='band']) {
+  .layer--dim {
+    opacity: 0.45;
+    mask-image: linear-gradient(90deg, transparent 22%, #000 72%);
+  }
+
+  // Static: no lamp.
+  .layer--lit {
+    display: none;
+  }
+}
+
+@include bp.phone {
+  :host([data-variant='band']) .layer--dim {
+    mask-image: linear-gradient(90deg, transparent 0%, #000 80%);
+  }
+}
+
 @include bp.tablet {
   :host([data-variant='hero']) {
     .layer--dim {
