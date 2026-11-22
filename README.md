@@ -296,3 +296,12 @@ Resend's own log of every email it sent or refused: <https://resend.com/emails>.
 | "Goes well with" pairings                                                     | `src/app/order/pairings.ts`                                                                                                                                                           |
 | Email templates                                                               | `worker/email/`                                                                                                                                                                       |
 | Images                                                                        | `public/assets/images/`                                                                                                                                                               |
+
+
+### TODO'S 
+
+- Implement a reservation form as the second option, with Ialoc button as the main option
+- In the Delivery section, mention the thrid-party delivery partners that Haveli has (Glovo, Bolt.. etc)
+- Fix tiny issues with spacing when Romanian language is selected
+- Add Urdu, Hindi and Arabic as additional website languages
+
