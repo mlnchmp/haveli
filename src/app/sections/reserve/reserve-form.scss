@@ -1,0 +1,261 @@
+@use 'breakpoints' as bp;
+@use 'typography' as type;
+
+// A cream sheet inside the crimson card, with its own brass hairline.
+:host {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: var(--space-40) var(--space-40) var(--space-34);
+  background: var(--yogurt-hi);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgb(190 156 99 / 0.55);
+  scroll-margin: var(--space-88) 0 var(--space-24);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-24);
+  margin-bottom: var(--space-28);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--crimson);
+}
+
+.lead {
+  margin: 6px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--ink-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-ui),
+    background-color 200ms;
+
+  app-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  @include bp.hover {
+    background: var(--yogurt-2);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 2px;
+  }
+}
+
+// ---------- Form ----------
+// When first, then who: date · time · guests, then name · phone · email.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-20) var(--space-20);
+  align-items: start;
+}
+
+.span-all {
+  grid-column: 1 / -1;
+}
+
+.hint {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-2);
+
+  &.is-warn {
+    color: var(--crimson);
+  }
+}
+
+// The native date control keeps the field's height and type.
+input[type='date'] {
+  min-width: 0;
+
+  &::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+}
+
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+// Honeypot: off-screen for people, still in the form for bots.
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+// Shows only if Cloudflare needs the guest to tick a box.
+.turnstile:not(:empty) {
+  margin-top: var(--space-20);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-28);
+  margin-top: var(--space-24);
+}
+
+.info {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+
+  a {
+    color: var(--crimson);
+  }
+}
+
+.send {
+  flex: none;
+}
+
+.error {
+  min-height: 1px;
+  margin: var(--space-12) 0 0;
+  color: var(--crimson);
+  font-size: 15px;
+
+  &:empty {
+    margin: 0;
+  }
+}
+
+// ---------- Sent ----------
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  outline: none;
+}
+
+.done__seal {
+  --logo-size: 72px;
+
+  margin-bottom: var(--space-8);
+  rotate: 10deg;
+  animation: seal-in 520ms var(--ease-out) both;
+}
+
+.done__summary {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.done__text {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+
+  strong {
+    color: var(--ink);
+    white-space: nowrap;
+  }
+}
+
+.done__email {
+  margin-bottom: var(--space-12);
+}
+
+@keyframes seal-in {
+  from {
+    opacity: 0;
+    scale: 1.4;
+    rotate: 2deg;
+  }
+}
+
+// ---------- Tablet: two columns ----------
+@include bp.tablet {
+  :host {
+    padding: var(--space-34) var(--space-28) var(--space-28);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  // Date gets a row of its own; time and guests share the next.
+  .span-date {
+    grid-column: 1 / -1;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+}
+
+// ---------- Phone: one column, full-width send ----------
+@include bp.phone {
+  :host {
+    padding: var(--space-28) var(--space-20) var(--space-24);
+  }
+
+  .head {
+    margin-bottom: var(--space-24);
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-16);
+  }
+
+  .foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .send {
+    width: 100%;
+  }
+}
+
+@include bp.reduced-motion {
+  .done__seal {
+    animation: none;
+  }
+}

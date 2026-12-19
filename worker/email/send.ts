@@ -64,3 +64,36 @@ export async function sendEmail(
     throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
   }
 }
+
+/**
+ * How every form reaches us: the restaurant's email first (must succeed: it's the
+ * order or the request itself), then the guest's confirmation (best effort: the
+ * restaurant has it either way). Orders and table requests both go through here, so
+ * they're delivered the same way. `ok: false` means the restaurant didn't get it.
+ */
+export async function deliver(
+  env: Env,
+  request: Request,
+  opts: {
+    ref: string;
+    /** For the logs: "Kitchen", "Restaurant". */
+    label: string;
+    restaurant: RenderedEmail & { to: string; replyTo: string; key: string };
+    guest: RenderedEmail & { to: string };
+  },
+): Promise<{ ok: false } | { ok: true; emailed: boolean }> {
+  try {
+    await sendEmail(env, request, opts.restaurant);
+  } catch (error) {
+    console.error(`${opts.label} email for ${opts.ref} failed:`, error);
+    return { ok: false };
+  }
+  try {
+    // No reply-to: the restaurant inbox address is never shown to guests.
+    await sendEmail(env, request, { ...opts.guest, key: `${opts.ref}-guest` });
+    return { ok: true, emailed: true };
+  } catch (error) {
+    console.error(`Guest confirmation for ${opts.ref} failed:`, error);
+    return { ok: true, emailed: false };
+  }
+}

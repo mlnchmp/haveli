@@ -43,7 +43,7 @@ function loadTurnstile(doc: Document): Promise<TurnstileApi> {
 }
 
 /**
- * Cloudflare Turnstile: proves a person is placing the order, without a puzzle in
+ * Cloudflare Turnstile: proves a person is sending the form, without a puzzle in
  * almost every case (the widget only appears if Cloudflare needs an interaction).
  * The order worker checks the token; each token works once, so call `reset()` after
  * every attempt.
@@ -61,6 +61,8 @@ function loadTurnstile(doc: Document): Promise<TurnstileApi> {
 export class Turnstile {
   readonly siteKey = input.required<string>();
   readonly lang = input<'en' | 'ro'>('en');
+  /** Which form the token is for; the worker accepts it only for that form. */
+  readonly action = input<'order' | 'reservation'>('order');
 
   /** The current token, or '' while there is none. */
   readonly token = signal('');
@@ -78,7 +80,7 @@ export class Turnstile {
           this.api = api;
           this.widget = api.render(this.host, {
             sitekey: this.siteKey(),
-            action: 'order',
+            action: this.action(),
             language: this.lang(),
             theme: 'light',
             size: 'flexible',

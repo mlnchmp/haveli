@@ -1,8 +1,14 @@
 # Order worker
 
-A Cloudflare Worker that serves the site and handles `POST /api/order`: it checks the
-order, prices it from `public/data/menu.csv`, emails it to the restaurant and emails
-the guest a confirmation (through [Resend](https://resend.com)).
+A Cloudflare Worker that serves the site and handles:
+
+- `POST /api/order`: checks the order, prices it from `public/data/menu.csv`, emails it to
+  the restaurant and emails the guest a confirmation (through [Resend](https://resend.com)).
+- `POST /api/reservation`: a table request from the reserve section. Same protection as
+  orders; it also checks the date and time can be booked (`src/app/reserve/reserve.rules.ts`).
+  The restaurant gets the request at `RESERVATION_TO` (or `ORDER_TO`), with reply-to set to
+  the guest, and the guest gets a confirmation that it arrived. Nothing is booked
+  automatically: the restaurant calls the guest to confirm.
 
 Nothing secret is in the website code or this repo. The restaurant inbox, the Resend
 key and the Turnstile secret live only in the worker's environment.
@@ -41,6 +47,8 @@ The guest's confirmation has no reply-to, so the restaurant inbox address is nev
 4. Email previews (no email sent):
    - <http://localhost:8787/api/email-preview?kind=customer&lang=en>
    - <http://localhost:8787/api/email-preview?kind=kitchen&lang=en>
+   - <http://localhost:8787/api/email-preview?kind=reservation-guest&lang=en>
+   - <http://localhost:8787/api/email-preview?kind=reservation-restaurant&lang=en>
    - add `&lang=ro` and/or `&mode=collection`.
 
 Tests: `npm run test:worker`. Type check: `npm run typecheck:worker`.

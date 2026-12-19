@@ -14,6 +14,7 @@
 
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-24);
   padding: var(--space-88) 72px;
@@ -91,6 +92,23 @@
   padding-top: var(--space-16);
   font-size: 17px;
   line-height: 1;
+}
+
+// ---------- Table-request form: a full-width sheet across the foot of the card ----------
+.form {
+  flex: 1 1 100%;
+  margin-top: var(--space-24);
+}
+
+.form-in {
+  animation: form-in 420ms var(--ease-out) both;
+}
+
+@keyframes form-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
 }
 
 // ---------- Seal ----------
@@ -203,6 +221,12 @@
     width: 100%;
   }
 
+  .form {
+    flex: none;
+    align-self: stretch;
+    margin-top: 0;
+  }
+
   .title {
     font-size: 42px;
   }
@@ -237,12 +261,21 @@
     gap: 18px;
   }
 
-  .cta {
+  .cta,
+  .ask {
     width: 100%;
+  }
+
+  .form {
+    margin-top: 0;
   }
 }
 
 @include bp.reduced-motion {
+  .form-in {
+    animation: none;
+  }
+
   .card .seal {
     app-logo {
       opacity: 1;

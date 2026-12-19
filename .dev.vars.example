@@ -7,6 +7,9 @@ RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
 # The inbox that receives orders. Never sent to the browser.
 ORDER_TO=you@example.com
 
+# Optional: a different inbox for table requests. Leave out to use ORDER_TO.
+# RESERVATION_TO=bookings@example.com
+
 # Sender. Until you verify a domain in Resend, use onboarding@resend.dev, which can
 # only deliver to the email address of your Resend account.
 ORDER_FROM=Haveli <onboarding@resend.dev>

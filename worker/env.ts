@@ -10,6 +10,11 @@ export interface Env {
   RESEND_API_KEY: string;
   /** The restaurant inbox that receives orders (secret: never sent to the browser). */
   ORDER_TO: string;
+  /**
+   * Optional inbox for table requests (secret). Falls back to ORDER_TO, so set it only
+   * if bookings should go somewhere other than orders.
+   */
+  RESERVATION_TO?: string;
   /** Sender, e.g. `Haveli <orders@haveli.ro>`; the domain must be verified in Resend. */
   ORDER_FROM: string;
   /** Cloudflare Turnstile secret key (secret). */
@@ -17,7 +22,7 @@ export interface Env {
 
   /** Extra origins allowed to post orders, comma-separated (local dev: the ng serve origin). */
   ALLOWED_ORIGINS?: string;
-  /** Language of the kitchen email: `en` (default) or `ro`. */
+  /** Language of the kitchen and restaurant emails: `en` (default) or `ro`. */
   KITCHEN_LANG?: string;
   /**
    * `true` only in local development: accepts Cloudflare's Turnstile test keys and

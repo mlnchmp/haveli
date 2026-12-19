@@ -28,12 +28,21 @@ export function allowedOrigin(request: Request, env: Env): boolean {
   return allowed.has(origin);
 }
 
-/** Every limit must have room: per visitor IP, per guest email, and in total. */
-export async function withinLimits(env: Env, ip: string, email: string): Promise<boolean> {
+/**
+ * Every limit must have room: per visitor IP, per guest email, and in total. Orders and
+ * table requests share the limiters but count separately (`scope` prefixes the keys).
+ */
+export async function withinLimits(
+  env: Env,
+  ip: string,
+  email: string,
+  scope: 'order' | 'reservation' = 'order',
+): Promise<boolean> {
+  const prefix = scope === 'order' ? '' : `${scope}:`;
   const checks = await Promise.all([
-    env.ORDER_IP_LIMIT.limit({ key: `ip:${ip}` }),
-    env.ORDER_EMAIL_LIMIT.limit({ key: `email:${email}` }),
-    env.ORDER_GLOBAL_LIMIT.limit({ key: 'all' }),
+    env.ORDER_IP_LIMIT.limit({ key: `${prefix}ip:${ip}` }),
+    env.ORDER_EMAIL_LIMIT.limit({ key: `${prefix}email:${email}` }),
+    env.ORDER_GLOBAL_LIMIT.limit({ key: `${prefix}all` }),
   ]);
   return checks.every((c) => c.success);
 }
@@ -47,14 +56,16 @@ interface SiteVerify {
 
 /**
  * Asks Cloudflare whether the Turnstile token is genuine, unused, issued for this
- * site's hostname and for the order form. Tokens are single-use, so a token can't be
- * replayed to send a second email.
+ * site's hostname and for the form that sent it (`action`: the widget's action, 'order'
+ * or 'reservation'). Tokens are single-use, so a token can't be replayed to send a
+ * second email.
  */
 export async function verifyHuman(
   env: Env,
   token: string,
   ip: string,
   request: Request,
+  action: 'order' | 'reservation' = 'order',
 ): Promise<boolean> {
   const secret = env.TURNSTILE_SECRET;
   if (!secret) {
@@ -85,5 +96,5 @@ export async function verifyHuman(
   if (testing) {
     return true; // test keys report a placeholder hostname and no action
   }
-  return result.hostname === new URL(request.url).hostname && result.action === 'order';
+  return result.hostname === new URL(request.url).hostname && result.action === action;
 }

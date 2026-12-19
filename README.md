@@ -1,11 +1,12 @@
 # Haveli
 
 The website for Haveli, an Indian restaurant in Bucharest. It shows the menu (in English
-and Romanian), takes delivery and collection orders, and emails each order to the
-restaurant with a confirmation to the guest.
+and Romanian), takes delivery and collection orders and table requests, and emails each
+one to the restaurant with a confirmation to the guest.
 
 - **Site:** Angular 22 (`src/`), built into `dist/haveli/browser`.
-- **Orders:** a Cloudflare Worker (`worker/`) that serves the site and handles `POST /api/order`.
+- **Orders and table requests:** a Cloudflare Worker (`worker/`) that serves the site and handles
+  `POST /api/order` and `POST /api/reservation`.
 - **Email:** [Resend](https://resend.com). **Bot check:** Cloudflare Turnstile.
 - **Hosting:** Cloudflare Workers (free plan), auto-deployed from GitHub on every push to `main`.
 
@@ -176,7 +177,8 @@ Secrets**), never in the repo.
 | `TURNSTILE_SECRET` | Secret key of the Turnstile widget | same                              |
 | `ORDER_FROM`       | `Haveli <onboarding@resend.dev>`   | e.g. `Haveli <orders@haveli.ro>`  |
 | `ORDER_TO`         | The Resend account's own email     | The restaurant's real inbox       |
-| `KITCHEN_LANG`     | `en` (optional)                    | `ro` for Romanian kitchen emails  |
+| `RESERVATION_TO`   | (optional) not set                 | An inbox for table requests, if not `ORDER_TO` |
+| `KITCHEN_LANG`     | `en` (optional)                    | `ro` for Romanian kitchen and table-request emails |
 
 Rules:
 
@@ -273,7 +275,9 @@ Or use the dashboard: **Workers & Pages → haveli → Logs**.
 | `TURNSTILE_SECRET is a test key but DEV_MODE is off`      | Put the real Turnstile secret key in `TURNSTILE_SECRET`.                                                   |
 | `Guest confirmation for HV-… failed`                      | The kitchen got the order; only the guest's email failed (usually the Resend domain).                      |
 | Error `verify`, no log line                               | Turnstile failed: the hostname isn't on the widget, or the site still has the test site key.               |
-| Error `rate`                                              | Rate limit hit (3 orders/min per visitor, 2 per email, 20 in total). Wait a minute.                        |
+| Error `rate`                                              | Rate limit hit (3 orders/min per visitor, 2 per email, 20 in total; table requests count separately). Wait a minute. |
+| Error `slot` (table requests)                             | The date or time can't be booked: in the past, a Monday, under an hour away, or over 90 days ahead.         |
+| `Restaurant email for HR-… failed`                        | A table request didn't reach the restaurant inbox. Same causes as the order emails above.                  |
 | Error `unavailable`                                       | A dish in the basket is no longer in `menu.csv` or is `available = no`.                                    |
 | Error `invalid`                                           | The request came from another site or the form data failed validation.                                     |
 
@@ -294,13 +298,14 @@ Resend's own log of every email it sent or refused: <https://resend.com/emails>.
 | Delivery minimum, max quantities, order times                                 | `src/app/order/order.rules.ts` (used by the site and the worker)                                                                                                                      |
 | Phone number shown when ordering fails                                        | `src/app/order/order.config.ts` (and the text in the i18n files)                                                                                                                      |
 | "Goes well with" pairings                                                     | `src/app/order/pairings.ts`                                                                                                                                                           |
-| Email templates                                                               | `worker/email/`                                                                                                                                                                       |
+| Email templates                                                               | `worker/email/` (table requests: `reservation-email.ts`, text in `reservation-copy.ts`)                                                                                               |
+| Table-request form (in the reserve section, under the ialoc button)           | `src/app/sections/reserve/reserve-form.*`; its text is `reserve.form` in the i18n files                                                                                               |
+| Table-request rules: seating times, party size, closed day, how far ahead     | `src/app/reserve/reserve.rules.ts` (used by the site and the worker)                                                                                                                  |
 | Images                                                                        | `public/assets/images/`                                                                                                                                                               |
 
 
 ### TODO'S 
 
-- Implement a reservation form as the second option, with Ialoc button as the main option
 - In the Delivery section, mention the thrid-party delivery partners that Haveli has (Glovo, Bolt.. etc)
 - Fix tiny issues with spacing when Romanian language is selected
 - Add Urdu, Hindi and Arabic as additional website languages

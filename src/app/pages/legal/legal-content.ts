@@ -50,9 +50,17 @@ const privacyEn: LegalText = {
       ],
     },
     {
-      heading: 'Keeping the order form safe',
+      heading: 'Table requests',
       paragraphs: [
-        'To stop automated spam, the order form uses Cloudflare Turnstile and limits how many orders can be sent from one connection. This processes your IP address and basic browser information, on the basis of our legitimate interest in protecting the service (art. 6(1)(f)).',
+        'When you ask for a table with our form, we ask for your name, phone number and email address, the date, time and number of guests, and any note you add.',
+        'We use them only to arrange your table, to send you a confirmation that your request arrived and to call you about it. The legal basis is the steps you ask us to take before a booking (GDPR art. 6(1)(b)).',
+        'Your request reaches us as an email. We delete table-request emails within 3 months of the date you asked for. Booking through ialoc is covered by ialoc’s own privacy policy.',
+      ],
+    },
+    {
+      heading: 'Keeping the forms safe',
+      paragraphs: [
+        'To stop automated spam, the order and table-request forms use Cloudflare Turnstile and limit how many requests can be sent from one connection. This processes your IP address and basic browser information, on the basis of our legitimate interest in protecting the service (art. 6(1)(f)).',
       ],
     },
     {
@@ -66,7 +74,7 @@ const privacyEn: LegalText = {
     {
       heading: 'Who else handles your data',
       paragraphs: [
-        'Cloudflare, Inc. hosts the site and runs Turnstile. Resend, Inc. delivers the order and confirmation emails. Both may process data in the United States, under the EU–US Data Privacy Framework or the EU’s standard contractual clauses.',
+        'Cloudflare, Inc. hosts the site and runs Turnstile. Resend, Inc. delivers the order, table-request and confirmation emails. Both may process data in the United States, under the EU–US Data Privacy Framework or the EU’s standard contractual clauses.',
         'When you view a map, your browser loads map images from OpenFreeMap (OpenStreetMap data), which receives your IP address.',
         'Our own staff see your order to cook and deliver it. We never sell your data or share it for marketing.',
       ],
@@ -101,9 +109,17 @@ const privacyRo: LegalText = {
       ],
     },
     {
-      heading: 'Protecția formularului de comandă',
+      heading: 'Cererile de rezervare',
       paragraphs: [
-        'Ca să oprim mesajele automate, formularul folosește Cloudflare Turnstile și limitează câte comenzi pot fi trimise de pe aceeași conexiune. Asta prelucrează adresa IP și informații de bază despre browser, în baza interesului nostru legitim de a proteja serviciul (art. 6 alin. (1) lit. f)).',
+        'Când ceri o masă prin formularul nostru, îți cerem numele, telefonul și adresa de email, data, ora și numărul de persoane, plus orice mesaj adaugi.',
+        'Le folosim doar ca să-ți pregătim masa, să-ți trimitem confirmarea că am primit cererea și să te sunăm în legătură cu ea. Temeiul legal sunt demersurile pe care ni le ceri înainte de o rezervare (art. 6 alin. (1) lit. b) GDPR).',
+        'Cererea ajunge la noi prin email. Ștergem emailurile cu cereri de rezervare în cel mult 3 luni de la data cerută. Rezervările prin ialoc sunt acoperite de politica de confidențialitate a ialoc.',
+      ],
+    },
+    {
+      heading: 'Protecția formularelor',
+      paragraphs: [
+        'Ca să oprim mesajele automate, formularele de comandă și de rezervare folosesc Cloudflare Turnstile și limitează câte cereri pot fi trimise de pe aceeași conexiune. Asta prelucrează adresa IP și informații de bază despre browser, în baza interesului nostru legitim de a proteja serviciul (art. 6 alin. (1) lit. f)).',
       ],
     },
     {
@@ -117,7 +133,7 @@ const privacyRo: LegalText = {
     {
       heading: 'Cine mai prelucrează datele',
       paragraphs: [
-        'Cloudflare, Inc. găzduiește site-ul și rulează Turnstile. Resend, Inc. trimite emailurile cu comanda și confirmarea. Ambele pot prelucra date în Statele Unite, în baza Cadrului UE–SUA privind protecția datelor sau a clauzelor contractuale standard ale UE.',
+        'Cloudflare, Inc. găzduiește site-ul și rulează Turnstile. Resend, Inc. trimite emailurile cu comenzile, cererile de rezervare și confirmările. Ambele pot prelucra date în Statele Unite, în baza Cadrului UE–SUA privind protecția datelor sau a clauzelor contractuale standard ale UE.',
         'Când vezi o hartă, browserul încarcă imagini de la OpenFreeMap (date OpenStreetMap), care primește adresa ta IP.',
         'Personalul nostru vede comanda ca s-o gătească și s-o livreze. Nu vindem datele și nu le folosim pentru marketing.',
       ],

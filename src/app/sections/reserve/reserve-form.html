@@ -1,0 +1,155 @@
+@let copy = t().reserve.form;
+
+<header class="head">
+  <div>
+    <h3 class="title" id="book-title">{{ sent() ? copy.sentTitle : copy.title }}</h3>
+    @if (!sent()) {
+      <p class="lead">{{ copy.lead }}</p>
+    }
+  </div>
+  <button class="round" type="button" [attr.aria-label]="copy.close" (click)="close()">
+    <app-icon name="close" />
+  </button>
+</header>
+
+@if (sent(); as request) {
+  <div class="done" tabindex="-1" #done>
+    <app-logo class="done__seal" />
+    <p class="done__summary">{{ sentSummary() }}</p>
+    <p class="done__text">
+      {{ copy.sentBefore }} <strong>{{ request.phone }}</strong> {{ copy.sentAfter }}
+    </p>
+    @if (request.emailed) {
+      <p class="done__text done__email">{{ copy.emailed(request.email) }}</p>
+    }
+    <button app-button type="button" variant="line" size="compact" [label]="copy.another" (click)="another()"></button>
+  </div>
+} @else {
+  <form class="form" novalidate (submit)="submit($event)">
+    <div class="grid">
+      <app-field class="span-date" [label]="copy.date" for="r-date">
+        <input
+          id="r-date"
+          name="date"
+          type="date"
+          required
+          [min]="minDate"
+          [max]="maxDate"
+          [value]="details().date"
+          [attr.aria-invalid]="invalid().has('date')"
+          [attr.aria-describedby]="dateNote() ? 'r-date-note' : null"
+          (change)="update('date', $event)"
+        />
+        @if (dateNote()) {
+          <span class="hint is-warn" id="r-date-note">{{ dateNote() }}</span>
+        }
+      </app-field>
+
+      <app-field [label]="copy.time" for="r-time">
+        <select
+          id="r-time"
+          name="time"
+          required
+          [disabled]="!times().length"
+          [attr.aria-invalid]="invalid().has('time')"
+          (change)="update('time', $event)"
+        >
+          @for (time of times(); track time) {
+            <option [value]="time" [selected]="time === details().time">{{ time }}</option>
+          } @empty {
+            <option value="">–</option>
+          }
+        </select>
+      </app-field>
+
+      <app-field [label]="copy.guests" for="r-guests">
+        <select id="r-guests" name="guests" aria-describedby="r-guests-hint" (change)="update('guests', $event)">
+          @for (n of guestCounts; track n) {
+            <option [value]="n" [selected]="n === details().guests">{{ copy.guestsOption(n) }}</option>
+          }
+        </select>
+        <span class="hint" id="r-guests-hint">{{ copy.bigGroup(maxGuests, phoneNumber) }}</span>
+      </app-field>
+
+      <app-field [label]="copy.name" for="r-name">
+        <input
+          id="r-name"
+          name="name"
+          autocomplete="name"
+          required
+          [attr.maxlength]="limits.name"
+          [value]="details().name"
+          [attr.aria-invalid]="invalid().has('name')"
+          (input)="update('name', $event)"
+        />
+      </app-field>
+
+      <app-field [label]="copy.phone" for="r-phone">
+        <input
+          id="r-phone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          required
+          [attr.maxlength]="limits.phone"
+          [value]="details().phone"
+          [attr.aria-invalid]="invalid().has('phone')"
+          (input)="update('phone', $event)"
+        />
+      </app-field>
+
+      <app-field [label]="copy.email" for="r-email">
+        <input
+          id="r-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          required
+          [attr.maxlength]="limits.email"
+          [value]="details().email"
+          [attr.aria-invalid]="invalid().has('email')"
+          aria-describedby="r-email-hint"
+          (input)="update('email', $event)"
+        />
+        <span class="hint" id="r-email-hint">{{ copy.emailHint }}</span>
+      </app-field>
+
+      <app-field class="span-all" [label]="copy.notes" for="r-notes">
+        <textarea
+          id="r-notes"
+          name="notes"
+          [placeholder]="copy.notesHint"
+          [attr.maxlength]="limits.notes"
+          [value]="details().notes"
+          (input)="update('notes', $event)"
+        ></textarea>
+      </app-field>
+    </div>
+
+    <!-- Honeypot: hidden from people and screen readers; bots fill it in. -->
+    <div class="trap" aria-hidden="true">
+      <label for="r-website">Website</label>
+      <input id="r-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <app-turnstile class="turnstile" action="reservation" [siteKey]="siteKey" [lang]="lang()" />
+
+    <div class="foot">
+      <p class="info">
+        {{ copy.agreeBefore }}
+        <a href="/privacy" target="_blank" rel="noopener">{{ copy.privacy }}</a>{{ copy.agreeAfter }}
+      </p>
+      <button
+        app-button
+        class="send"
+        type="submit"
+        size="compact"
+        [label]="sending() ? copy.sending : copy.send"
+        [disabled]="sending()"
+      ></button>
+    </div>
+    <p class="error" role="alert">{{ error() }}</p>
+  </form>
+}

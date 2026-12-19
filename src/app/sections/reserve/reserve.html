@@ -20,6 +20,18 @@
           target="_blank"
           rel="noopener"
         ></a>
+        <button
+          app-button
+          #formToggle
+          type="button"
+          variant="ghost"
+          class="ask"
+          [label]="t().reserve.formCta"
+          [icon]="formOpen() ? 'close' : 'arrow'"
+          aria-controls="reserve-form"
+          [attr.aria-expanded]="formOpen()"
+          (click)="toggleForm()"
+        ></button>
         <a app-link tone="cream" [arrow]="false" href="tel:+40212110390">021 211 03 90</a>
       </div>
     </div>
@@ -27,5 +39,12 @@
     <div class="seal" appReveal>
       <app-logo variant="yogurt" />
     </div>
+
+    <!-- Its code downloads once the page is idle, outside the first bundle. -->
+    @defer (when formOpen(); prefetch on idle) {
+      @if (formOpen()) {
+        <app-reserve-form id="reserve-form" class="form" animate.enter="form-in" (closed)="closeForm()" />
+      }
+    }
   </div>
 </div>

@@ -3,30 +3,16 @@ import type { OrderErrorCode, OrderResponse } from '../src/app/order/order.model
 import { customerEmail } from './email/customer';
 import { kitchenEmail } from './email/kitchen';
 import type { EmailOrder } from './email/order-email';
-import { sendEmail } from './email/send';
+import { deliver } from './email/send';
 import type { Env } from './env';
 import { price } from './menu';
 import { previewEmail } from './preview';
-import { allowedOrigin, isDev, verifyHuman, withinLimits } from './security';
+import { fail as failWith, json, makeRef, readForm } from './http';
+import { handleReservation } from './reservation';
+import { isDev, verifyHuman, withinLimits } from './security';
 import { validate } from './validate';
 
-/** Largest order body accepted, in bytes. A full tiffin is well under 4 KB. */
-const MAX_BODY = 16 * 1024;
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  });
-
-const fail = (error: OrderErrorCode, status: number) => json({ error }, status);
-
-/** "HV-7K3QX": short, readable over the phone, no 0/O or 1/I to mix up. */
-function orderRef(): string {
-  const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-  const bytes = crypto.getRandomValues(new Uint8Array(5));
-  return `HV-${Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('')}`;
-}
+const fail = (error: OrderErrorCode, status: number) => failWith(error, status);
 
 async function handleOrder(request: Request, env: Env): Promise<Response> {
   if (!env.RESEND_API_KEY || !env.ORDER_TO || !env.ORDER_FROM) {
@@ -34,25 +20,13 @@ async function handleOrder(request: Request, env: Env): Promise<Response> {
     return fail('send', 503);
   }
   // 1. Only the site itself, only JSON, only small bodies.
-  if (!allowedOrigin(request, env)) {
-    return fail('invalid', 403);
-  }
-  if (!request.headers.get('Content-Type')?.startsWith('application/json')) {
-    return fail('invalid', 415);
-  }
-  const raw = await request.text();
-  if (raw.length > MAX_BODY) {
-    return fail('invalid', 413);
-  }
-  let body: unknown;
-  try {
-    body = JSON.parse(raw);
-  } catch {
-    return fail('invalid', 400);
+  const form = await readForm(request, env);
+  if ('response' in form) {
+    return form.response;
   }
 
   // 2. Shape, honeypot and field checks.
-  const checked = validate(body);
+  const checked = validate(form.body);
   if (!checked.ok) {
     // Bots that filled the honeypot get a plain "invalid"; nothing tells them why.
     return fail('invalid', 400);
@@ -78,29 +52,19 @@ async function handleOrder(request: Request, env: Env): Promise<Response> {
   }
 
   // 5. Email the kitchen (must succeed), then the guest (best effort).
-  const ref = orderRef();
+  const ref = makeRef('HV');
   const email: EmailOrder = { ...order, ref, lines: priced.lines, total: priced.total, placedAt: new Date() };
   const kitchenLang = env.KITCHEN_LANG === 'ro' ? 'ro' : 'en';
-  try {
-    await sendEmail(env, request, {
-      ...kitchenEmail(email, kitchenLang),
-      to: env.ORDER_TO,
-      replyTo: order.email,
-      key: `${ref}-kitchen`,
-    });
-  } catch (error) {
-    console.error(`Kitchen email for ${ref} failed:`, error);
+  const sent = await deliver(env, request, {
+    ref,
+    label: 'Kitchen',
+    restaurant: { ...kitchenEmail(email, kitchenLang), to: env.ORDER_TO, replyTo: order.email, key: `${ref}-kitchen` },
+    guest: { ...customerEmail(email), to: order.email },
+  });
+  if (!sent.ok) {
     return fail('send', 502);
   }
-
-  let emailed = true;
-  try {
-    // No reply-to: the restaurant inbox address is never shown to guests.
-    await sendEmail(env, request, { ...customerEmail(email), to: order.email, key: `${ref}-guest` });
-  } catch (error) {
-    emailed = false;
-    console.error(`Guest confirmation for ${ref} failed:`, error);
-  }
+  const emailed = sent.emailed;
 
   const response: OrderResponse = { ref, items: priced.lines, total: priced.total, emailed };
   return json(response);
@@ -119,6 +83,18 @@ export default {
       } catch (error) {
         console.error('Order failed:', error);
         return fail('send', 500);
+      }
+    }
+
+    if (pathname === '/api/reservation') {
+      if (request.method !== 'POST') {
+        return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+      }
+      try {
+        return await handleReservation(request, env);
+      } catch (error) {
+        console.error('Table request failed:', error);
+        return failWith('send', 500);
       }
     }
 

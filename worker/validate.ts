@@ -29,7 +29,7 @@ export type Validation = { ok: true; order: ValidOrder } | { ok: false; bot?: tr
  * Trim, drop control characters (keeping line breaks in notes) and collapse runs of
  * whitespace, so nothing odd reaches an email header or body.
  */
-function clean(value: unknown, max: number, multiline = false): string | null {
+export function clean(value: unknown, max: number, multiline = false): string | null {
   if (typeof value !== 'string') {
     return null;
   }
