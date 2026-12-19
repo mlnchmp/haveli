@@ -1,8 +1,10 @@
+import type { Lang } from '../core/languages';
 import type { Allergen } from './allergens';
 
 /**
- * Romanian name and description from the `name_ro` / `description_ro` columns.
- * Either may be empty, in which case the English one is shown.
+ * A name and description in one language, from the `name_<lang>` / `description_<lang>`
+ * columns (`name_ro`, `name_ar`, …). Either may be empty, in which case the English one
+ * is shown.
  */
 export interface Translation {
   name: string;
@@ -19,8 +21,8 @@ export interface MenuItem {
   name: string;
   /** One-line description; empty when there is none. */
   description: string;
-  /** Romanian text, when the row has it. `MenuService` swaps it in for the current language. */
-  ro?: Translation;
+  /** Text in other languages, where the row has it. `MenuService` swaps it in for the current language. */
+  translations: Partial<Record<Lang, Translation>>;
   /** Price in Romanian lei. */
   priceRon: number;
   /** Number of pieces per serving, if specified. */
@@ -45,8 +47,8 @@ export interface MenuCategory {
   name: string;
   /** One-line introduction shown under the heading; may be empty. */
   description: string;
-  /** Romanian text, when the row has it. */
-  ro?: Translation;
+  /** Text in other languages, where the row has it. */
+  translations: Partial<Record<Lang, Translation>>;
   kind: 'food' | 'drinks';
 }
 

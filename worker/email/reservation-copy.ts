@@ -1,3 +1,5 @@
+import type { EmailLang } from './copy';
+
 /** Table-request email copy in English and Romanian. Shared words come from `copy.ts`. */
 const EN = {
   guests: (n: number) => `${n} ${n === 1 ? 'guest' : 'guests'}`,
@@ -34,7 +36,7 @@ const EN = {
     noNotes: 'No note.',
     placed: 'Sent',
     language: 'Guest’s language',
-    languages: { en: 'English', ro: 'Romanian' },
+    languages: { en: 'English', ro: 'Romanian', ur: 'Urdu', hi: 'Hindi', ar: 'Arabic' },
     reply: 'Reply to this email to write to the guest. Nothing is booked until you confirm.',
   },
 };
@@ -76,9 +78,9 @@ const RO: ReservationCopy = {
     noNotes: 'Fără mesaj.',
     placed: 'Trimisă',
     language: 'Limba clientului',
-    languages: { en: 'engleză', ro: 'română' },
+    languages: { en: 'engleză', ro: 'română', ur: 'urdu', hi: 'hindi', ar: 'arabă' },
     reply: 'Răspunde la acest email ca să-i scrii clientului. Nimic nu e rezervat până nu confirmi.',
   },
 };
 
-export const RESERVATION_COPY: Record<'en' | 'ro', ReservationCopy> = { en: EN, ro: RO };
+export const RESERVATION_COPY: Record<EmailLang, ReservationCopy> = { en: EN, ro: RO };

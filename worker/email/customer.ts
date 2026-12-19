@@ -1,4 +1,4 @@
-import { EMAIL_COPY } from './copy';
+import { EMAIL_COPY, emailLang } from './copy';
 import {
   brandHeader,
   C,
@@ -17,11 +17,13 @@ import {
 import type { EmailOrder, RenderedEmail } from './order-email';
 
 /**
- * The guest's confirmation, in the language they ordered in: thank you, the call to
+ * The guest's confirmation, in the language they ordered in (English if the emails
+ * don't have it yet, see `emailLang`): thank you, the call to
  * confirm, the order with prices, the details and their notes.
  */
 export function customerEmail(order: EmailOrder): RenderedEmail {
-  const t = EMAIL_COPY[order.lang];
+  const lang = emailLang(order.lang);
+  const t = EMAIL_COPY[lang];
   const c = t.customer;
   const mode = order.mode === 'delivery' ? t.delivery : t.collection;
   const when = t.whenOptions[order.when];
@@ -116,7 +118,7 @@ ${footer({ address: t.address, hours: t.hours, note: c.why })}`;
 
   return {
     subject: c.subject(order.ref),
-    html: page({ lang: order.lang, title: c.subject(order.ref), preheader: c.preheader(order.phone), body }),
+    html: page({ lang, title: c.subject(order.ref), preheader: c.preheader(order.phone), body }),
     text,
   };
 }

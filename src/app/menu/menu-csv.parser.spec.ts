@@ -24,6 +24,7 @@ describe('parseMenuCsv', () => {
         vegetarian: true,
         favourite: false,
         available: true,
+        translations: {},
       },
       {
         id: 'sweet-lassi',
@@ -38,6 +39,7 @@ describe('parseMenuCsv', () => {
         vegetarian: null,
         favourite: true,
         available: false,
+        translations: {},
       },
     ]);
   });
@@ -90,8 +92,8 @@ describe('parseCategoriesCsv', () => {
     const csv =
       'id,name,description,kind\nstarters,Starters,"To start, the table.",\nfruit-juices,Fruit juices,,drinks\n';
     expect(parseCategoriesCsv(csv)).toEqual([
-      { id: 'starters', name: 'Starters', description: 'To start, the table.', kind: 'food' },
-      { id: 'fruit-juices', name: 'Fruit juices', description: '', kind: 'drinks' },
+      { id: 'starters', name: 'Starters', description: 'To start, the table.', translations: {}, kind: 'food' },
+      { id: 'fruit-juices', name: 'Fruit juices', description: '', translations: {}, kind: 'drinks' },
     ]);
   });
 });

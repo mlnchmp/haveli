@@ -1,11 +1,18 @@
 @use 'breakpoints' as bp;
 
 :host {
+  // Turns the lattice fades around in RTL (90deg ↔ -90deg).
+  --flip: 1;
+
   position: relative;
   display: block;
   padding: var(--padt) 0 var(--padb);
   background: var(--night);
   color: var(--yogurt);
+}
+
+:host-context([dir='rtl']) {
+  --flip: -1;
 }
 
 // ---------- Card ----------
@@ -35,21 +42,26 @@
 
 // Warm brass lattice: the square 56px jaali tile, pinned to the right and fading in
 // from the left. Same tile at every size, so it's never squeezed; wider cards simply
-// show more crimson on the left.
+// show more crimson on the left. In RTL the copy is on the right, so it all mirrors
+// (the tile itself is never flipped).
 .jaali {
   position: absolute;
   inset: 0;
   z-index: 0;
   background: url('/assets/patterns/jaali-warm-line.svg') right top / var(--jaali-size) var(--jaali-size) repeat;
   opacity: 0.62;
-  mask-image: linear-gradient(to left, #000 260px, transparent 590px);
+  mask-image: linear-gradient(calc(-90deg * var(--flip)), #000 260px, transparent 590px);
   pointer-events: none;
+}
+
+:host-context([dir='rtl']) .jaali {
+  background-position: left top;
 }
 
 .glow {
   position: absolute;
   top: calc(50% + 91.82px);
-  right: -240px;
+  inset-inline-end: -240px;
   z-index: 0;
   width: 840px;
   height: 740px;
@@ -121,8 +133,7 @@
   place-items: center;
   width: calc(var(--seal) * 1.1585);
   height: calc(var(--seal) * 1.1585);
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
   // The plain appReveal fade is replaced by the stamp below.
   opacity: 1;
   transform: none;
@@ -203,12 +214,12 @@
   }
 
   .jaali {
-    mask-image: linear-gradient(90deg, transparent 30%, #000 70%);
+    mask-image: linear-gradient(calc(90deg * var(--flip)), transparent 30%, #000 70%);
   }
 
   .glow {
     top: calc(50% + 53.34px);
-    right: -461.6px;
+    inset-inline-end: -461.6px;
   }
 
   .card .seal {
@@ -247,7 +258,7 @@
 
   .glow {
     top: calc(50% + 41.79px);
-    right: -595px;
+    inset-inline-end: -595px;
   }
 
   .lead {

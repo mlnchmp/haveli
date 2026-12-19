@@ -31,6 +31,10 @@ import { ScrollService } from '../../core/scroll.service';
       background: var(--night);
       opacity: 0.7;
     }
+    /* Progress fills in reading direction: from the right edge in RTL. */
+    :host-context([dir='rtl']) span {
+      transform-origin: 100% 50%;
+    }
   `,
   template: `<span [style.transform]="'scaleX(' + scroll.progress() + ')'"></span>`,
 })

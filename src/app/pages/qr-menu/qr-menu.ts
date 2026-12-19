@@ -13,6 +13,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { railOffset } from '../../shared/ui/rail-offset';
 import { I18n } from '../../core/i18n/i18n.service';
 import { LanguageService } from '../../core/language.service';
 import { matches, REDUCED_MOTION } from '../../core/media';
@@ -118,7 +119,7 @@ export class QrMenu {
       bar.style.height = `${item.offsetHeight}px`;
       bar.style.transform = `translateY(${item.offsetTop}px)`;
       if (rail.scrollWidth > rail.clientWidth) {
-        rail.scrollTo({ left: item.offsetLeft - 24, behavior: this.reduce ? 'auto' : 'smooth' });
+        rail.scrollBy({ left: railOffset(rail, item), behavior: this.reduce ? 'auto' : 'smooth' });
       }
     });
 
@@ -193,7 +194,12 @@ export class QrMenu {
 
   private searchText(item: MenuItem): string {
     return fold(
-      [item.name, item.description, item.id.replace(/-/g, ' '), item.ro?.name, item.ro?.description].join(' '),
+      [
+        item.name,
+        item.description,
+        item.id.replace(/-/g, ' '),
+        ...Object.values(item.translations).flatMap((t) => [t.name, t.description]),
+      ].join(' '),
     );
   }
 

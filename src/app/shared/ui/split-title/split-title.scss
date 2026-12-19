@@ -1,10 +1,12 @@
-// Each word sits in its own mask and rises in turn.
+// Each word sits in its own mask and rises in turn. The mask leaves room above and
+// below the letters; taller scripts get more (--mask-pad, see _scripts.scss), so Urdu
+// and Hindi letters aren't clipped.
 .w {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding: 0 0.02em 0.14em;
-  margin: 0 -0.02em -0.14em;
+  padding: var(--mask-pad-top, 0) 0.02em var(--mask-pad, 0.14em);
+  margin: calc(-1 * var(--mask-pad-top, 0)) -0.02em calc(-1 * var(--mask-pad, 0.14em));
 }
 
 .wi {

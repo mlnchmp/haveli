@@ -24,8 +24,13 @@
   inset: 0;
   border: 1px solid var(--gold);
   pointer-events: none;
-  transform: translate(var(--fx, 20px), var(--fy, 20px));
+  transform: translate(calc(var(--fx, 20px) * var(--fx-dir, 1)), var(--fy, 20px));
   transition: transform 900ms var(--ease-out);
+}
+
+// The offset outline mirrors with the page, so in RTL it drops to the left.
+:host-context([dir='rtl']) .line {
+  --fx-dir: -1;
 }
 
 :host(.has-diamonds) .line {
@@ -41,12 +46,12 @@
   }
 
   &::before {
-    right: -5px;
+    inset-inline-end: -5px;
     top: -5px;
   }
 
   &::after {
-    left: -5px;
+    inset-inline-start: -5px;
     bottom: -5px;
   }
 }

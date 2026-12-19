@@ -111,7 +111,8 @@
   align-items: center;
   gap: var(--space-12);
   height: 52px;
-  padding: 0 var(--space-8) 0 var(--space-16);
+  padding-block: 0;
+  padding-inline: var(--space-16) var(--space-8);
   border: 1px solid var(--gold-line);
   border-radius: var(--radius-xs);
   background: rgb(245 240 229 / 0.06);
@@ -225,7 +226,7 @@
 }
 
 .notice__clear {
-  margin-left: var(--space-8);
+  margin-inline-start: var(--space-8);
   padding: 0 0 2px;
   border: 0;
   background: linear-gradient(var(--crimson), var(--crimson)) 0 100% / 100% 1px no-repeat;
@@ -246,14 +247,14 @@
   scrollbar-width: thin;
 
   > a {
-    border-left: 1px solid var(--ink-line);
+    border-inline-start: 1px solid var(--ink-line);
   }
 }
 
 .rail__bar {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 1;
   width: 3px;
   height: 0;
@@ -271,6 +272,11 @@
   flex: none;
   height: 25px;
   background: linear-gradient(var(--ink-line), var(--ink-line)) 22px 12px / calc(100% - 22px) 1px no-repeat;
+}
+
+// The rule is indented from the rail's line, which is on the right in RTL.
+:host-context([dir='rtl']) .rail__divider {
+  background-position: 0 12px;
 }
 
 // ---------- Courses ----------
@@ -306,7 +312,7 @@
 
 .course__count {
   flex: none;
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--ink-2);
   font: 400 15px / normal var(--text);
   white-space: nowrap;
@@ -353,10 +359,13 @@
   @include type.price;
   flex: none;
   white-space: nowrap;
+  // "45 lei" is always Latin: keep it in that order inside RTL text.
+  unicode-bidi: isolate;
+  direction: ltr;
 
   small {
     @include type.text-caption;
-    margin-left: var(--space-4);
+    margin-inline-start: var(--space-4);
     color: var(--ink-2);
   }
 }
@@ -480,12 +489,12 @@
     }
 
     > a {
-      border-left: 1px solid var(--ink-line);
+      border-inline-start: 1px solid var(--ink-line);
       white-space: nowrap;
     }
 
     > a[aria-current='true'] {
-      border-left-color: var(--crimson);
+      border-inline-start-color: var(--crimson);
     }
   }
 

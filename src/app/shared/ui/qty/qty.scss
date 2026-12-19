@@ -45,10 +45,10 @@ app-icon {
   height: 14px;
 }
 
-// Round + at the right edge.
+// Round + at the trailing edge (right in LTR, left in RTL).
 .add {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: 0;
   border: 1.5px solid var(--qty-ink);
   color: var(--qty-ink);
@@ -76,7 +76,7 @@ app-icon {
   }
 }
 
-// The pill stepper unfolds leftwards from the + button.
+// The pill stepper unfolds backwards (leftwards in LTR) from the + button.
 .step {
   position: absolute;
   inset: 0;
@@ -111,6 +111,12 @@ app-icon {
     width: 13px;
     height: 13px;
   }
+}
+
+// clip-path insets are physical: in RTL the + sits on the left, so the
+// closed pill must be clipped down to its left end instead.
+:host-context([dir='rtl']) .step {
+  clip-path: inset(0 calc(100% - #{$size}) 0 0 round 999px);
 }
 
 output {

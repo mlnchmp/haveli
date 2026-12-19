@@ -4,16 +4,23 @@
   position: relative;
   display: block;
   aspect-ratio: 5 / 6;
-  // Room for the offset brass outline.
-  margin: 0 20px 20px 0;
+  // Room for the offset brass outline (on the trailing side, so it mirrors).
+  margin-block: 0 20px;
+  margin-inline: 0 20px;
 }
 
 .line {
   position: absolute;
   inset: 0;
   border: 1px solid rgb(190 156 99 / 0.55);
-  transform: translate(20px, 20px);
+  transform: translate(calc(20px * var(--line-dir, 1)), 20px);
   pointer-events: none;
+}
+
+// The frame around the map follows the page; the map itself never flips
+// (see _map.scss), and the key and compass stay where they are on the map.
+:host-context([dir='rtl']) .line {
+  --line-dir: -1;
 }
 
 .viewport {
@@ -230,8 +237,16 @@
   b {
     font: 400 17px/1 var(--display);
     color: var(--gold-hi);
-    margin-right: 4px;
+    margin-inline-end: 4px;
+    // The distance ("2.4 km") reads as one Latin unit in any language.
+    unicode-bidi: isolate;
+    direction: ltr;
   }
+}
+
+// The label sits inside the LTR map, but its words follow the page language.
+:host-context([dir='rtl']) .distance__in {
+  direction: rtl;
 }
 
 .distance.is-on .distance__in {
@@ -293,11 +308,12 @@
 
 @include bp.phone {
   :host {
-    margin: 0 14px 14px 0;
+    margin-block: 0 14px;
+    margin-inline: 0 14px;
   }
 
   .line {
-    transform: translate(14px, 14px);
+    transform: translate(calc(14px * var(--line-dir, 1)), 14px);
   }
 
   .name {

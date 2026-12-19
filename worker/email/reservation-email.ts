@@ -1,5 +1,6 @@
+import type { Lang } from '../../src/app/core/languages';
 import { parseDate } from '../../src/app/reserve/reserve.rules';
-import { EMAIL_COPY } from './copy';
+import { EMAIL_COPY, emailLang } from './copy';
 import {
   brandHeader,
   button,
@@ -20,7 +21,7 @@ import { RESERVATION_COPY } from './reservation-copy';
 /** Everything the emails show about one table request (already validated). */
 export interface EmailReservation {
   ref: string;
-  lang: 'en' | 'ro';
+  lang: Lang;
   name: string;
   phone: string;
   email: string;
@@ -77,8 +78,9 @@ function tableCard(cells: [string, string][]): string {
  * the call to confirm, the table asked for, their details and how to find us.
  */
 export function reservationGuestEmail(r: EmailReservation): RenderedEmail {
-  const t = EMAIL_COPY[r.lang];
-  const rc = RESERVATION_COPY[r.lang];
+  const lang = emailLang(r.lang);
+  const t = EMAIL_COPY[lang];
+  const rc = RESERVATION_COPY[lang];
   const g = rc.guest;
   const firstName = r.name.split(' ')[0];
   const date = longDate(r.date, t.locale);
@@ -175,7 +177,7 @@ ${footer({ address: t.address, hours: t.hours, note: g.why })}`;
   const subject = g.subject(shortDate(r.date, t.locale), r.time);
   return {
     subject,
-    html: page({ lang: r.lang, title: subject, preheader: g.preheader(r.phone), body }),
+    html: page({ lang, title: subject, preheader: g.preheader(r.phone), body }),
     text,
   };
 }

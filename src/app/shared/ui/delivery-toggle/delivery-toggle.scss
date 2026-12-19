@@ -14,7 +14,7 @@
   position: absolute;
   top: 4px;
   bottom: 4px;
-  left: 4px;
+  inset-inline-start: 4px;
   width: calc(50% - 4px);
   border-radius: 1px;
   background: var(--crimson);
@@ -23,6 +23,11 @@
 
 :host([data-value='collection']) .pill {
   transform: translateX(100%);
+}
+
+// The second option sits on the left in RTL, so the pill slides the other way.
+:host-context([dir='rtl'])[data-value='collection'] .pill {
+  transform: translateX(-100%);
 }
 
 button {

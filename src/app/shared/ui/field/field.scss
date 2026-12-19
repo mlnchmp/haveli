@@ -43,12 +43,17 @@ app-field {
   }
 
   select {
-    padding-right: 36px;
+    padding-inline-end: 36px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230b0e11' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 14px center;
     background-size: 12px;
     cursor: pointer;
+
+    // The chevron sits at the trailing edge; background-position is physical.
+    [dir='rtl'] & {
+      background-position: left 14px center;
+    }
   }
 
   textarea {

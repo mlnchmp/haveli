@@ -20,7 +20,7 @@ export type IconName =
 @Component({
   selector: 'app-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { 'aria-hidden': 'true' },
+  host: { 'aria-hidden': 'true', '[attr.data-name]': 'name()' },
   styles: `
     :host {
       display: inline-block;

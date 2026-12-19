@@ -1,9 +1,12 @@
 import { computed, DOCUMENT, effect, inject, Injectable } from '@angular/core';
 import { Lang, LanguageService } from '../language.service';
+import { ar } from './ar';
 import { en, Messages } from './en';
+import { hi } from './hi';
 import { ro } from './ro';
+import { ur } from './ur';
 
-const MESSAGES: Record<Lang, Messages> = { en, ro };
+const MESSAGES: Record<Lang, Messages> = { en, ro, ur, hi, ar };
 
 /**
  * The site's copy in the visitor's language, as a signal. Switching language in the

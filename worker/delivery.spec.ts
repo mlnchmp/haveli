@@ -215,3 +215,32 @@ describe('orders and table requests are delivered the same way', () => {
     expect(resend).toHaveLength(0);
   });
 });
+
+describe('guests reading Urdu, Hindi or Arabic', () => {
+  it.each(['ur', 'hi', 'ar'])('%s: orders and table requests go through, with English emails for now', async (lang) => {
+    const o = await send('/api/order', { ...order, lang });
+    expect(o.status).toBe(200);
+    const r = await send('/api/reservation', { ...reservation, lang });
+    expect(r.status).toBe(200);
+
+    const [kitchen, guest, restaurant, reservationGuest] = resend;
+    // The guest's emails fall back to English…
+    expect(guest.body.subject).toMatch(/^Your Haveli order/);
+    expect(reservationGuest.body.subject).toMatch(/^Your table request at Haveli/);
+    expect(guest.body.html).toContain('<html lang="en"');
+    // …and the restaurant is told which language the guest reads.
+    const name = { ur: 'Urdu', hi: 'Hindi', ar: 'Arabic' }[lang];
+    expect(kitchen.body.text).toContain(`Guest’s language: ${name}`);
+    expect(restaurant.body.text).toContain(`Guest’s language: ${name}`);
+    // Dishes are named in English in both order emails, so the kitchen can read them…
+    expect(kitchen.body.text).toContain('2 × Chicken tikka');
+    expect(guest.body.text).toContain('2 × Chicken tikka');
+    // …while the thank-you screen keeps the guest's own language.
+    expect((o.body['items'] as { name: string }[])[0].name).not.toBe('Chicken tikka');
+  });
+
+  it('refuses a language the site does not have', async () => {
+    expect((await send('/api/order', { ...order, lang: 'fr' })).status).toBe(400);
+    expect((await send('/api/reservation', { ...reservation, lang: 'fr' })).status).toBe(400);
+  });
+});

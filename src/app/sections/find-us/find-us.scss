@@ -48,6 +48,11 @@
       outline: 2px solid var(--crimson);
       outline-offset: 4px;
     }
+
+    // The underline grows from the reading start: the right edge in RTL.
+    :host-context([dir='rtl']) & {
+      background-position: 100% calc(100% - 0.16em);
+    }
   }
 }
 

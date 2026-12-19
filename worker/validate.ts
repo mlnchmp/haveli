@@ -1,3 +1,4 @@
+import { isLang, type Lang } from '../src/app/core/languages';
 import type { OrderMode } from '../src/app/order/order.model';
 import {
   EMAIL_PATTERN,
@@ -11,7 +12,7 @@ import {
 
 /** A request body that passed every check, with its text cleaned. */
 export interface ValidOrder {
-  lang: 'en' | 'ro';
+  lang: Lang;
   mode: OrderMode;
   name: string;
   phone: string;
@@ -52,7 +53,7 @@ export function validate(body: unknown): Validation {
     return { ok: false, bot: true };
   }
 
-  const lang = b['lang'] === 'ro' ? 'ro' : b['lang'] === 'en' ? 'en' : null;
+  const lang = isLang(b['lang']) ? b['lang'] : null;
   const mode = b['mode'] === 'delivery' || b['mode'] === 'collection' ? b['mode'] : null;
   const when = WHEN_KEYS.includes(b['when'] as WhenKey) ? (b['when'] as WhenKey) : null;
   const name = clean(b['name'], LIMITS.name);

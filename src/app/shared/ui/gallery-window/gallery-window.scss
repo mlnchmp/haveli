@@ -16,14 +16,19 @@
 
 :host([data-size='in-r']) {
   width: 74%;
-  margin-left: auto;
+  margin-inline-start: auto;
+}
+
+// The brass outline leans toward the outer edge, which swaps sides in RTL.
+:host-context([dir='rtl']) .line {
+  --lx-dir: -1;
 }
 
 .line {
   position: absolute;
   inset: 0;
   border: 1px solid rgb(190 156 99 / 0.55);
-  transform: translate(var(--lx), var(--ly));
+  transform: translate(calc(var(--lx) * var(--lx-dir, 1)), var(--ly));
   pointer-events: none;
   transition:
     transform 600ms var(--ease-out),
@@ -59,7 +64,7 @@ img {
 
 .no {
   position: absolute;
-  left: var(--space-12);
+  inset-inline-start: var(--space-12);
   bottom: 10px;
   font: 400 15px/1 var(--display);
   color: var(--yogurt);
@@ -95,7 +100,7 @@ img {
 
   .line {
     opacity: 1;
-    transform: translate(var(--lx), var(--ly));
+    transform: translate(calc(var(--lx) * var(--lx-dir, 1)), var(--ly));
     transition-delay: calc(var(--d, 0ms) + 500ms);
   }
 

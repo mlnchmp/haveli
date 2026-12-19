@@ -1,15 +1,20 @@
 @use 'breakpoints' as bp;
 
+// Pinned to the bottom inline-end corner (bottom-right in LTR, bottom-left in RTL).
 :host {
+  // It grows out of that corner, so the origin follows it.
+  --corner: 100% 100%;
+
   position: fixed;
-  right: 28px;
+  inset-inline-end: 28px;
   bottom: 28px;
   z-index: 27;
   display: flex;
   align-items: center;
   gap: var(--space-14);
   height: 66px;
-  padding: 0 var(--space-24) 0 9px;
+  padding-block: 0;
+  padding-inline: 9px var(--space-24);
   border: 0;
   border-radius: var(--radius-full);
   background: var(--crimson);
@@ -19,11 +24,15 @@
     0 22px 44px -16px rgb(0 0 0 / 0.55),
     inset 0 0 0 1px rgb(190 156 99 / 0.55);
   cursor: pointer;
-  transform-origin: 100% 100%;
+  transform-origin: var(--corner);
   -webkit-tap-highlight-color: transparent;
   transition:
     transform 520ms var(--ease-out),
     opacity 300ms var(--ease-ui);
+}
+
+:host-context([dir='rtl']) {
+  --corner: 0 100%;
 }
 
 :host([data-empty='true']) {
@@ -74,9 +83,9 @@
 }
 
 .sum {
-  margin-left: 10px;
-  padding-left: var(--space-12);
-  border-left: 1px solid rgb(245 239 230 / 0.35);
+  margin-inline-start: 10px;
+  padding-inline-start: var(--space-12);
+  border-inline-start: 1px solid rgb(245 239 230 / 0.35);
   font-family: var(--display);
   font-size: 19px;
   font-variant-numeric: tabular-nums;

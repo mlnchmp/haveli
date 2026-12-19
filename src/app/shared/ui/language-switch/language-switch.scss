@@ -1,96 +1,294 @@
 @use 'breakpoints' as bp;
 
+// The pill takes the bar's tone: brass on dark grounds, crimson on cream ones. The card
+// it opens is always cream, so it reads as one floating surface on either.
 :host {
   --ground: rgb(245 239 230 / 0.05);
   --edge: var(--gold-line);
-  --pill: var(--gold);
-  --pill-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 10px -4px rgb(0 0 0 / 0.6);
   --rest: var(--on-dark-2);
   --hover: var(--yogurt);
-  --on: var(--night);
+  --accent: var(--gold);
 
   position: relative;
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
+  display: inline-block;
   flex: none;
-  padding: 3px;
-  border-radius: var(--radius-full);
-  background: var(--ground);
-  box-shadow: inset 0 0 0 1px var(--edge);
-  transition:
-    background-color 360ms var(--ease-ui),
-    box-shadow 360ms var(--ease-ui);
 }
 
 :host([data-tone='light']) {
   --ground: var(--yogurt-hi);
   --edge: var(--ink-line);
-  --pill: var(--crimson);
-  --pill-shadow: 0 4px 10px -5px rgb(166 28 46 / 0.6);
   --rest: var(--ink-2);
   --hover: var(--crimson);
-  --on: var(--yogurt-hi);
+  --accent: var(--crimson);
 }
 
-.pill {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc(50% - 3px);
-  border-radius: var(--radius-full);
-  background: var(--pill);
-  box-shadow: var(--pill-shadow);
-  transform: translateX(100%);
-  transition:
-    transform 420ms var(--ease-drawer),
-    background-color 360ms var(--ease-ui),
-    scale var(--t-press) var(--ease-ui);
-}
-
-:host([data-value='ro']) .pill {
-  transform: none;
-}
-
-:host(:active) .pill {
-  scale: 0.97;
-}
-
-button {
-  position: relative;
-  z-index: 1;
-  height: 30px;
-  min-width: 46px;
-  padding: 0 var(--space-14);
+// ---------- The pill ----------
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding-inline: 11px 12px;
   border: 0;
   border-radius: var(--radius-full);
-  background: transparent;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--edge);
   color: var(--rest);
   font: 600 12px/1 var(--text);
   letter-spacing: 0.14em;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 260ms var(--ease-ui);
+  transition:
+    color 260ms var(--ease-ui),
+    background-color 360ms var(--ease-ui),
+    box-shadow 360ms var(--ease-ui),
+    transform var(--t-press) var(--ease-ui);
 
-  &[aria-pressed='true'] {
-    color: var(--on);
+  @include bp.hover {
+    color: var(--hover);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  &:active {
+    transform: scale(0.96);
   }
 
   &:focus-visible {
     outline: 2px solid var(--gold-hi);
     outline-offset: 2px;
   }
-}
 
-@media (hover: hover) and (pointer: fine) {
-  button:not([aria-pressed='true']):hover {
-    color: var(--hover);
+  svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 }
 
+:host(.is-open) .trigger {
+  color: var(--hover);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.globe {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  transition: rotate 600ms var(--ease-out);
+}
+
+// A quarter turn of the globe as the card opens.
+:host(.is-open) .globe {
+  rotate: 90deg;
+}
+
+// The short name: "EN", "RO", "हिं", "ع", "اردو". Non-Latin ones in the page's own
+// face (it's the page's language, so that font is already loaded), slightly larger so
+// they sit at the same visual size as the capitals.
+.current {
+  min-width: 1.6em;
+  text-align: center;
+
+  &:not(:lang(en), :lang(ro)) {
+    font-family: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+.chevron {
+  width: 9px;
+  height: 6px;
+  transition: rotate 320ms var(--ease-out);
+}
+
+:host(.is-open) .chevron {
+  rotate: 180deg;
+}
+
+// ---------- The card ----------
+// Hangs from the pill's trailing edge (right, or left on a right-to-left page) and
+// unfolds from that corner. It stays in the page while closed so it can animate out.
+.menu {
+  position: absolute;
+  inset-block-start: calc(100% + 10px);
+  inset-inline-end: 0;
+  z-index: 40;
+  display: grid;
+  min-width: 212px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--yogurt-hi);
+  box-shadow:
+    inset 0 0 0 1px rgb(190 156 99 / 0.45),
+    0 18px 40px -14px rgb(11 14 17 / 0.55),
+    0 4px 12px -6px rgb(11 14 17 / 0.3);
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  scale: 0.94;
+  translate: 0 -6px;
+  // Closing: quicker than opening, and hidden only once it has faded.
+  transition:
+    opacity 140ms var(--ease-ui),
+    scale 160ms var(--ease-ui),
+    translate 160ms var(--ease-ui),
+    visibility 0s linear 160ms;
+
+  :host-context([dir='rtl']) & {
+    transform-origin: top left;
+  }
+}
+
+:host(.is-open) .menu {
+  opacity: 1;
+  visibility: visible;
+  scale: 1;
+  translate: 0 0;
+  transition:
+    opacity 180ms var(--ease-ui),
+    scale 320ms var(--ease-out),
+    translate 320ms var(--ease-out),
+    visibility 0s;
+}
+
+// ---------- A language ----------
+.option {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'name check'
+    'english check';
+  align-items: center;
+  column-gap: var(--space-16);
+  min-height: 48px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  // Rows follow one another in as the card opens.
+  opacity: 0;
+  translate: 0 -4px;
+  transition:
+    background-color 160ms var(--ease-ui),
+    opacity 120ms var(--ease-ui),
+    translate 120ms var(--ease-ui);
+
+  :host(.is-open) & {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      background-color 160ms var(--ease-ui),
+      opacity 260ms var(--ease-out) calc(40ms + var(--i, 0) * 28ms),
+      translate 320ms var(--ease-out) calc(40ms + var(--i, 0) * 28ms);
+  }
+
+  @include bp.hover {
+    background: var(--yogurt-2);
+  }
+
+  &:focus-visible {
+    outline: none;
+    background: var(--yogurt-2);
+    box-shadow: inset 0 0 0 1.5px var(--crimson);
+  }
+
+  &[aria-checked='true'] {
+    background: rgb(166 28 46 / 0.07);
+  }
+
+  &:active {
+    background: var(--yogurt-2);
+  }
+}
+
+// Each name in its own script. The other scripts use the device's own fonts: the
+// site's Arabic, Urdu and Devanagari faces are 100–230 KB each and download only for
+// a visitor reading that language, never just to draw this list. Sizes keep the rows
+// even: Nastaliq and Naskh read smaller than Latin at the same font-size.
+.option__name {
+  grid-area: name;
+  // Its own bidi run, so a name in the other direction can't reorder anything around
+  // it; it still lines up with the page (every row starts on the same side).
+  unicode-bidi: isolate;
+  font: 500 17px/1.25 'Mukta', system-ui, sans-serif;
+
+  // Mukta has a Devanagari face too; skip it for the same reason.
+  &:not(:lang(en), :lang(ro)) {
+    font-family: system-ui, sans-serif;
+  }
+
+  &:lang(ar) {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  &:lang(ur) {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  &:lang(hi) {
+    line-height: 1.35;
+  }
+}
+
+.option__english {
+  grid-area: english;
+  unicode-bidi: isolate;
+  font: 400 12.5px/1.2 'Mukta', system-ui, sans-serif;
+  color: var(--ink-2);
+}
+
+.option__check {
+  grid-area: check;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--crimson);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  // Drawn on when the row is the current language.
+  stroke-dasharray: 14;
+  stroke-dashoffset: 14;
+  transition: stroke-dashoffset 260ms var(--ease-out) 120ms;
+}
+
+.option[aria-checked='true'] .option__check {
+  stroke-dashoffset: 0;
+}
+
 @include bp.phone {
-  button {
-    min-width: 40px;
-    padding: 0 10px;
+  .trigger {
+    height: 34px;
+    padding-inline: 9px 10px;
+    gap: 6px;
+  }
+
+  .menu {
+    min-width: 200px;
+  }
+}
+
+@include bp.reduced-motion {
+  .menu,
+  :host(.is-open) .menu,
+  .option,
+  :host(.is-open) .option {
+    scale: 1;
+    translate: 0 0;
+  }
+
+  .globe,
+  .chevron {
+    transition: none;
   }
 }

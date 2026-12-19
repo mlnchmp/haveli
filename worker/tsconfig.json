@@ -14,5 +14,5 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["./**/*.ts", "../src/app/order/order.rules.ts", "../src/app/order/order.model.ts", "../src/app/reserve/reserve.rules.ts", "../src/app/reserve/reserve.model.ts"]
+  "include": ["./**/*.ts", "../src/app/order/order.rules.ts", "../src/app/order/order.model.ts", "../src/app/reserve/reserve.rules.ts", "../src/app/reserve/reserve.model.ts", "../src/app/core/languages.ts"]
 }

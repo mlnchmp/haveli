@@ -1,11 +1,19 @@
 @use 'breakpoints' as bp;
 
 :host {
+  // The masks keep the lattice away from the text column, which sits on the
+  // left in LTR. The tile itself never flips; only where it fades does.
+  --fade: 90deg;
+
   position: absolute;
   inset: 0;
   z-index: 0;
   display: block;
   pointer-events: none;
+}
+
+:host-context([dir='rtl']) {
+  --fade: 270deg;
 }
 
 .layer {
@@ -17,7 +25,7 @@
 // The faint lattice everywhere.
 .layer--dim {
   opacity: 0.175;
-  mask-image: linear-gradient(90deg, transparent 30%, #000 70%);
+  mask-image: linear-gradient(var(--fade), transparent 30%, #000 70%);
 }
 
 // The lamp: full-strength lattice through a soft circle at the pointer.
@@ -26,6 +34,17 @@
   --rest-y: 30;
   mask-image: radial-gradient(
     circle 230px at var(--mx, calc(var(--rest-x) * 1%)) var(--my, calc(var(--rest-y) * 1%)),
+    #000 0%,
+    rgb(0 0 0 / 0.45) 45%,
+    transparent 100%
+  );
+}
+
+// The lamp rests over the lattice side, mirrored in RTL (the pointer position
+// --mx is real screen geometry and stays as is).
+:host-context([dir='rtl']) .layer--lit {
+  mask-image: radial-gradient(
+    circle 230px at var(--mx, calc((100 - var(--rest-x)) * 1%)) var(--my, calc(var(--rest-y) * 1%)),
     #000 0%,
     rgb(0 0 0 / 0.45) 45%,
     transparent 100%
@@ -48,7 +67,7 @@
 :host([data-variant='band']) {
   .layer--dim {
     opacity: 0.45;
-    mask-image: linear-gradient(90deg, transparent 22%, #000 72%);
+    mask-image: linear-gradient(var(--fade), transparent 22%, #000 72%);
   }
 
   // Static: no lamp.
@@ -59,7 +78,7 @@
 
 @include bp.phone {
   :host([data-variant='band']) .layer--dim {
-    mask-image: linear-gradient(90deg, transparent 0%, #000 80%);
+    mask-image: linear-gradient(var(--fade), transparent 0%, #000 80%);
   }
 }
 

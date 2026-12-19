@@ -163,6 +163,8 @@ export const ro: Messages = {
     phone: 'Telefon',
     other: { privacy: 'Citește termenii comenzilor', terms: 'Citește politica de confidențialitate' },
     toTop: 'Înapoi sus',
+    englishOnly:
+      'Politica de confidențialitate și termenii comenzilor sunt documente legale, disponibile doar în română și engleză.',
   },
 
   dish: {

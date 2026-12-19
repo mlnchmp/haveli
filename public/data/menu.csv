@@ -1,113 +1,113 @@
-category,item,name,description,name_ro,description_ro,price_ron,pieces,weight_g,volume_ml,allergens,vegetarian,favourite,available
-starters,vegetable-samosa,Vegetable samosa,Flaky pastry filled with spiced vegetables,Samosa cu legume,Aluat fraged umplut cu legume condimentate,28.00,2,,,gluten,yes,no,yes
-starters,onion-bhaji,Onion bhaji,"Onion in spiced gram-flour batter, fried crisp",Onion bhaji,"Ceapă în aluat condimentat din făină de năut, prăjită crocant",28.00,,150,,,yes,no,yes
-starters,paneer-tikka,Paneer tikka,"Cottage cheese with onion, tomato and paprika from the tandoor",Paneer tikka,"Brânză proaspătă cu ceapă, roșii și ardei din tandoor",45.00,,200,,milk mustard,yes,no,yes
-starters,chicken-tikka,Chicken tikka,Marinated boneless chicken cooked in the tandoor,Pui tikka,"Pui dezosat marinat, gătit în tandoor",48.00,,200,,milk mustard,no,no,yes
-starters,garlic-tikka,Garlic tikka,"Chicken in cream, cashew paste and garlic",Garlic tikka,"Pui în smântână, pastă de caju și usturoi",48.00,,200,,milk nuts,no,no,yes
-starters,tandoori-chicken,Tandoori chicken,Marinated spring chicken grilled in the tandoor,Pui tandoori,"Pui tânăr marinat, la grătar în tandoor",48.00,,200,,milk mustard,no,no,yes
-starters,malai-tikka,Malai tikka,"Boneless chicken marinated in cream, cooked in the tandoor",Malai tikka,"Pui dezosat marinat în smântână, gătit în tandoor",48.00,,200,,milk nuts,no,no,yes
-starters,tandoori-mix-grill,Tandoori mix grill,A platter of assorted kebabs from the tandoor,Tandoori mix grill,Platou cu kebaburi asortate din tandoor,75.00,,350,,milk nuts mustard,no,yes,yes
-starters,seekh-kebab,Seekh kebab,Minced lamb skewers cooked in the tandoor,Seekh kebab,"Frigărui din carne tocată de miel, gătite în tandoor",48.00,,150,,,no,yes,yes
-starters,tandoori-aloo,Tandoori aloo,Stuffed potatoes marinated in yoghurt and baked in the tandoor,Tandoori aloo,"Cartofi umpluți, marinați în iaurt și copți în tandoor",35.00,,200,,milk nuts,yes,no,yes
-starters,papadoms,Papadoms,Crisp lentil wafers,Papadoms,Lipii crocante din linte,18.00,2,,,,yes,no,yes
-salad-and-yoghurt,fresh-mixed-salad,Fresh mixed salad,"Sliced tomato, cucumber and onion",Salată mixtă,"Roșii, castraveți și ceapă, feliate",15.00,,150,,,yes,no,yes
-salad-and-yoghurt,raita,Raita,"Yoghurt with tomato, cucumber, onion and potato",Raita,"Iaurt cu roșii, castraveți, ceapă și cartofi",12.00,,150,,milk,yes,no,yes
-salad-and-yoghurt,indian-dips,Indian dips,Three chutneys and pickles,Sosuri indiene,Trei chutney-uri și murături,12.00,3,,,milk mustard sulphites,yes,no,yes
-vegetables,jeera-aloo,Jeera aloo,Potatoes cooked with onion and cumin,Jeera aloo,Cartofi gătiți cu ceapă și chimion,32.00,,200,,,yes,no,yes
-vegetables,aloo-mutter,Aloo mutter,Potato and green peas with onion and tomato,Aloo mutter,Cartofi și mazăre verde cu ceapă și roșii,33.00,,200,,,yes,no,yes
-vegetables,palak-mutter,Palak mutter,Green peas cooked with spinach,Palak mutter,Mazăre verde gătită cu spanac,35.00,,200,,milk,yes,no,yes
-vegetables,vegetable-jalfrezi,Veg jalfrezi,Vegetables cooked in an onion sauce,Jalfrezi cu legume,Legume gătite într-un sos de ceapă,34.00,,200,,,yes,no,yes
-vegetables,dum-aloo,Dum aloo,Baby potatoes slow-cooked in a spiced yoghurt gravy,Dum aloo,Cartofi noi gătiți încet într-un sos de iaurt condimentat,37.00,,200,,milk nuts,yes,no,yes
-vegetables,malai-kofta,Malai kofta,Paneer and potato dumplings in a creamy cashew gravy,Malai kofta,Găluște din paneer și cartofi într-un sos cremos de caju,35.00,,200,,milk nuts,yes,no,yes
-vegetarian-dishes,daal-tarka,Daal tarka,"Yellow lentils finished with cumin, garlic and ghee",Daal tarka,"Linte galbenă cu chimion, usturoi și ghee",35.00,,250,,milk mustard,yes,no,yes
-vegetarian-dishes,daal-makhani,Daal makhani,Black lentils simmered slowly with butter and cream,Daal makhani,Linte neagră fiartă încet cu unt și smântână,44.00,,250,,milk,yes,no,yes
-vegetarian-dishes,chana-masala,Chana masala,Chickpeas in an onion and tomato masala,Chana masala,Năut într-o masala de ceapă și roșii,35.00,,250,,,yes,no,yes
-vegetarian-dishes,palak-paneer,Palak paneer,Cottage cheese cooked in spinach,Palak paneer,Brânză proaspătă gătită în spanac,37.00,,250,,milk,yes,no,yes
-vegetarian-dishes,kadai-vegetable,Kadai vegetable,Mixed vegetables cooked in the kadai,Legume kadai,Legume asortate gătite în kadai,36.00,,250,,,yes,no,yes
-vegetarian-dishes,aloo-gobi,Aloo gobi,Cauliflower and potato in tomato gravy,Aloo gobi,Conopidă și cartofi în sos de roșii,36.00,,250,,,yes,no,yes
-vegetarian-dishes,baingan-bharta,Baingan bharta,Smoky aubergine cooked with tomato and onion,Baingan bharta,Vinete afumate gătite cu roșii și ceapă,36.00,,250,,,yes,no,yes
-vegetarian-dishes,mushroom-mutter,Mushroom mutter,Mushroom and green peas in onion and tomato gravy,Ciuperci mutter,Ciuperci și mazăre verde în sos de ceapă și roșii,36.00,,250,,,yes,no,yes
-vegetarian-dishes,kadai-paneer,Kadai paneer,"Paneer with green pepper, onion and tomato",Kadai paneer,"Paneer cu ardei gras, ceapă și roșii",37.00,,250,,milk,yes,no,yes
-vegetarian-dishes,paneer-makhani,Paneer makhani,Paneer in tomato gravy and butter,Paneer makhani,Paneer în sos de roșii și unt,37.00,,200,,milk nuts,yes,yes,yes
-vegetarian-dishes,chilli-paneer,Chilli paneer,"House-made cheese with onion, peppers, ginger and garlic",Chilli paneer,"Brânză de casă cu ceapă, ardei, ghimbir și usturoi",42.00,,250,,gluten milk soy,yes,no,yes
-chicken-dishes,butter-chicken,Butter chicken,Boneless chicken in tomato gravy and cream,Butter chicken,Pui dezosat în sos de roșii și smântână,52.00,,200,,milk nuts,no,yes,yes
-chicken-dishes,chicken-tikka-masala,Chicken tikka masala,Chicken cooked with tomato in a nut gravy,Pui tikka masala,Pui gătit cu roșii într-un sos de nuci,52.00,,200,,milk nuts,no,no,yes
-chicken-dishes,spicy-mango-chicken,Spicy mango chicken,Chicken in a mango gravy,Pui picant cu mango,Pui într-un sos de mango,52.00,,200,,milk,no,no,yes
-chicken-dishes,chicken-jalfrezi,Chicken jalfrezi,"Chicken with paprika, onion and tomato",Pui jalfrezi,"Pui cu ardei, ceapă și roșii",52.00,,200,,,no,no,yes
-chicken-dishes,kadai-chicken,Kadai chicken,"Chicken with tomato, paprika and onion, cooked in the kadai",Pui kadai,"Pui cu roșii, ardei și ceapă, gătit în kadai",52.00,,200,,,no,no,yes
-chicken-dishes,chicken-vindaloo,Chicken vindaloo,Chicken marinated in vinegar and cooked with strong spices,Pui vindaloo,Pui marinat în oțet și gătit cu condimente puternice,53.00,,200,,mustard sulphites,no,no,yes
-chicken-dishes,chicken-madras,Chicken madras,Boneless chicken cooked in coconut,Pui madras,Pui dezosat gătit în nucă de cocos,52.00,,200,,mustard,no,no,yes
-chicken-dishes,kashmiri-chicken,Kashmiri chicken,Chicken in a nut gravy with dried fruit,Pui kashmiri,Pui într-un sos de nuci cu fructe uscate,55.00,,200,,milk nuts sulphites,no,no,yes
-chicken-dishes,chicken-lababdar,Chicken lababdar,Chicken cooked in tomato and onion,Pui lababdar,Pui gătit în roșii și ceapă,52.00,,200,,milk nuts,no,no,yes
-chicken-dishes,chicken-korma,Chicken korma,Chicken in a nut gravy with cream,Pui korma,Pui într-un sos de nuci cu smântână,52.00,,200,,milk nuts,no,no,yes
-chicken-dishes,palak-chicken,Palak chicken,Chicken with spinach,Pui palak,Pui cu spanac,52.00,,200,,milk,no,no,yes
-lamb-dishes,lamb-korma,Lamb korma,Lamb in a thick white gravy,Miel korma,"Miel într-un sos alb, consistent",56.00,,200,,milk nuts,no,no,yes
-lamb-dishes,lamb-rogan-josh,Lamb roganjosh,Lamb in a smooth Kashmiri gravy,Miel roganjosh,Miel într-un sos fin kashmiri,56.00,,200,,milk,no,yes,yes
-lamb-dishes,lamb-vindaloo,Lamb vindaloo,Vinegar-marinated lamb with strong spices,Miel vindaloo,"Miel marinat în oțet, cu condimente puternice",56.00,,200,,mustard sulphites,no,no,yes
-lamb-dishes,lamb-do-piaza,Lamb do-piaza,Boneless lamb in an onion sauce,Miel do-piaza,Miel dezosat într-un sos de ceapă,56.00,,200,,,no,no,yes
-lamb-dishes,kadai-lamb,Kadai lamb,"Lamb in a tomato sauce, cooked in the kadai",Miel kadai,"Miel în sos de roșii, gătit în kadai",56.00,,200,,,no,no,yes
-lamb-dishes,lamb-madras,Lamb madras,Lamb in a coconut gravy,Miel madras,Miel într-un sos de nucă de cocos,56.00,,200,,mustard,no,no,yes
-lamb-dishes,chana-gosht,Channa gosht,Lamb with chickpeas,Channa gosht,Miel cu năut,56.00,,200,,,no,no,yes
-lamb-dishes,lamb-saag,Lamb sag,Lamb cooked with spinach,Miel sag,Miel gătit cu spanac,56.00,,200,,milk,no,no,yes
-lamb-dishes,keema-mutter,Keema mutter,Minced lamb with green peas,Keema mutter,Carne tocată de miel cu mazăre verde,50.00,,200,,,no,no,yes
-lamb-dishes,keema-aloo,Keema aloo,Minced lamb with potatoes,Keema aloo,Carne tocată de miel cu cartofi,50.00,,200,,,no,no,yes
-fish-and-prawns,prawn-masala,Prawn masala,"Prawns with onion, tomato, ginger, garlic and cream",Creveți masala,"Creveți cu ceapă, roșii, ghimbir, usturoi și smântână",80.00,,200,,crustaceans milk,no,no,yes
-fish-and-prawns,prawn-jalfrezi,Prawn jalfrezi,"Prawns with onion, tomato and peppers",Creveți jalfrezi,"Creveți cu ceapă, roșii și ardei",80.00,,200,,crustaceans,no,no,yes
-fish-and-prawns,chilli-prawns,Chilli prawns,"Prawns with onion, peppers and garlic",Creveți chilli,"Creveți cu ceapă, ardei și usturoi",80.00,,200,,crustaceans gluten soy,no,no,yes
-fish-and-prawns,prawn-vindaloo,Prawn vindaloo,"Prawns in onion sauce with red chilli, mustard and coriander",Creveți vindaloo,"Creveți în sos de ceapă cu ardei iute roșu, muștar și coriandru",80.00,,200,,crustaceans mustard sulphites,no,no,yes
-fish-and-prawns,kadai-fish,Kadai fish,"Fish fillet with onion, peppers and tomato",Pește kadai,"File de pește cu ceapă, ardei și roșii",55.00,,200,,fish,no,no,yes
-fish-and-prawns,fish-curry,Fish curry,Fish fillet with onion and tomato,Curry de pește,File de pește cu ceapă și roșii,55.00,,200,,fish,no,no,yes
-fish-and-prawns,fish-do-piaza,Fish do-piaza,Fish fillet in an onion sauce,Pește do-piaza,File de pește într-un sos de ceapă,55.00,,200,,fish,no,no,yes
-fish-and-prawns,fish-madras,Fish madras,Fish fillet in a coconut sauce,Pește madras,File de pește într-un sos de nucă de cocos,55.00,,200,,fish mustard,no,no,yes
-fish-and-prawns,fish-lababdar,Fish lababdar,Fish fillet with onion and tomato,Pește lababdar,File de pește cu ceapă și roșii,55.00,,200,,fish milk nuts,no,no,yes
-rice,pulao-rice,Pillao rice,Rice with saffron,Orez pillao,Orez cu șofran,22.00,,200,,milk,yes,no,yes
-rice,vegetable-pulao,Vegetable pillao,Rice with vegetables,Pillao cu legume,Orez cu legume,26.00,,200,,milk,yes,no,yes
-rice,jeera-rice,Jeera rice,Rice with cumin seed,Orez jeera,Orez cu semințe de chimion,24.00,,200,,,yes,no,yes
-rice,basmati-rice,Basmati rice,Plain steamed basmati,Orez basmati,"Basmati simplu, fiert la abur",22.00,,200,,,yes,no,yes
-rice,kashmiri-pulao,Kashmiri pillao,Rice with dried fruit and vegetables,Pillao kashmiri,Orez cu fructe uscate și legume,60.00,,300,,milk nuts sulphites,yes,no,yes
-rice,vegetable-biryani,Vegetable biryani,Basmati layered with vegetables and spices,Biryani cu legume,Basmati în straturi cu legume și condimente,45.00,,200,,milk,yes,no,yes
-rice,lamb-biryani,Lamb biryani,Basmati layered with lamb and whole spices,Biryani cu miel,Basmati în straturi cu miel și condimente întregi,60.00,,300,,milk,no,no,yes
-rice,chicken-biryani,Chicken biryani,Basmati layered with chicken and whole spices,Biryani cu pui,Basmati în straturi cu pui și condimente întregi,55.00,,300,,milk,no,yes,yes
-rice,vegetable-fried-rice,Vegetable fried rice,Rice cooked with vegetables,Orez prăjit cu legume,Orez gătit cu legume,27.00,,250,,gluten soy,yes,no,yes
-rice,egg-fried-rice,Egg fried rice,Rice cooked with egg,Orez prăjit cu ou,Orez gătit cu ou,27.00,,200,,gluten eggs soy,no,no,yes
-rice,prawn-biryani,Prawn biryani,Prawns and basmati with Indian spices,Biryani cu creveți,Creveți și basmati cu condimente indiene,75.00,,300,,crustaceans milk,no,no,yes
-indian-bread,naan,Naan,Plain tandoor bread,Naan,Pâine simplă din tandoor,15.00,,80,,gluten eggs milk,yes,no,yes
-indian-bread,garlic-naan,Garlic naan,Naan with garlic,Naan cu usturoi,Naan cu usturoi,17.00,,80,,gluten eggs milk,yes,yes,yes
-indian-bread,butter-naan,Butter naan,Naan brushed with butter,Naan cu unt,Naan uns cu unt,17.00,,80,,gluten eggs milk,yes,no,yes
-indian-bread,stuffed-parantha,Stuffed parantha,Flatbread stuffed with potato,Parantha umplută,Lipie umplută cu cartofi,21.00,,80,,gluten milk,yes,no,yes
-indian-bread,mint-parantha,Mint parantha,Layered flatbread with mint,Parantha cu mentă,"Lipie în foi, cu mentă",17.00,,80,,gluten milk,yes,no,yes
-indian-bread,peshawari-naan,Peshawari naan,"Stuffed with cheese, coconut and dried fruit",Naan peshawari,"Umplut cu brânză, nucă de cocos și fructe uscate",25.00,,80,,gluten eggs milk nuts sulphites,yes,no,yes
-indian-bread,keema-naan,Keema naan,Stuffed with minced lamb,Naan keema,Umplut cu carne tocată de miel,25.00,,80,,gluten eggs milk,no,no,yes
-indian-bread,cheese-naan,Cheese naan,Naan stuffed with cottage cheese,Naan cu brânză,Naan umplut cu brânză proaspătă,22.00,,80,,gluten eggs milk,yes,no,yes
-indian-bread,tandoori-roti,Tandoori roti,Wholewheat bread from the tandoor,Tandoori roti,Pâine integrală din tandoor,12.00,,80,,gluten,yes,no,yes
-desserts,gulab-jamun,Gulab jamun,"Milk dumplings in warm syrup, served hot",Gulab jamun,"Găluște de lapte în sirop cald, servite fierbinți",20.00,2,,,gluten milk,yes,no,yes
-desserts,mango-kulfi,Mango kulfi,Indian-style mango ice cream,Kulfi cu mango,Înghețată de mango în stil indian,20.00,,100,,milk nuts,yes,no,yes
-desserts,gajar-ka-halwa,Gajar ka halwa,Slow-cooked carrot pudding,Gajar ka halwa,Budincă de morcovi gătită încet,20.00,,100,,milk nuts,yes,yes,yes
-indian-drinks,mango-shake,Mango shake,,Shake de mango,,17.00,,,300,milk,,no,yes
-indian-drinks,sweet-lassi,Sweet lassi,,Lassi dulce,,14.00,,,300,milk,,no,yes
-indian-drinks,salted-lassi,Salted lassi,,Lassi sărat,,12.00,,,300,milk,,no,yes
-indian-drinks,fresh-lime-soda,Fresh lime soda,,Fresh lime soda,,15.00,,,300,,,no,yes
-indian-drinks,fresh-lime-soda-with-honey,Fresh lime soda with honey,,Fresh lime soda cu miere,,17.00,,,300,,,no,yes
-mineral-water-and-soft-drinks,bucovina-still-water,Bucovina still water,,Apă plată Bucovina,,10.00,,,500,,,no,yes
-mineral-water-and-soft-drinks,bucovina-sparkling-water,Bucovina sparkling water,,Apă minerală Bucovina,,10.00,,,500,,,no,yes
-mineral-water-and-soft-drinks,pepsi,Pepsi,,Pepsi,,14.00,,,500,,,no,yes
-mineral-water-and-soft-drinks,pepsi-light,Pepsi Light,,Pepsi Light,,14.00,,,500,,,no,yes
-mineral-water-and-soft-drinks,mirinda,Mirinda,,Mirinda,,14.00,,,500,,,no,yes
-mineral-water-and-soft-drinks,7up,7UP,,7UP,,14.00,,,500,,,no,yes
-mineral-water-and-soft-drinks,tonic-water,Tonic water,,Apă tonică,,14.00,,,250,,,no,yes
-mineral-water-and-soft-drinks,lipton-ice-tea,Lipton Ice Tea,,Lipton Ice Tea,,15.00,,,500,,,no,yes
-fruit-juices,mango-juice,Mango juice,,Suc de mango,,12.00,,,250,,,no,yes
-fruit-juices,orange-juice,Orange juice,,Suc de portocale,,10.00,,,250,,,no,yes
-fruit-juices,grapefruit-juice,Grapefruit juice,,Suc de grapefruit,,10.00,,,250,,,no,yes
-fruit-juices,red-orange-juice,Red orange juice,,Suc de portocale roșii,,10.00,,,250,,,no,yes
-fruit-juices,apple-juice,Apple juice,,Suc de mere,,10.00,,,250,,,no,yes
-fruit-juices,peach-juice,Peach juice,,Suc de piersici,,10.00,,,250,,,no,yes
-fruit-juices,freshly-squeezed-orange-juice,Freshly squeezed orange juice,,Fresh de portocale,,17.00,,,200,,,no,yes
-fruit-juices,freshly-squeezed-grapefruit-juice,Freshly squeezed grapefruit juice,,Fresh de grapefruit,,17.00,,,200,,,no,yes
-coffee-and-tea,masala-chai-indian-tea,Masala chai (Indian tea),,Masala chai (ceai indian),,15.00,,,,milk,,no,yes
-coffee-and-tea,black-tea,Black tea,,Ceai negru,,10.00,,,,,,no,yes
-coffee-and-tea,green-tea,Green tea,,Ceai verde,,10.00,,,,,,no,yes
-coffee-and-tea,espresso,Espresso,,Espresso,,12.00,,,,,,no,yes
-coffee-and-tea,double-espresso,Double espresso,,Espresso dublu,,15.00,,,,,,no,yes
-coffee-and-tea,cappuccino,Cappuccino,,Cappuccino,,16.00,,,,milk,,no,yes
-coffee-and-tea,decaf-espresso,Decaf espresso,,Espresso decofeinizat,,12.00,,,,,,no,yes
+category,item,name,description,name_ro,description_ro,name_ur,description_ur,name_hi,description_hi,name_ar,description_ar,price_ron,pieces,weight_g,volume_ml,allergens,vegetarian,favourite,available
+starters,vegetable-samosa,Vegetable samosa,Flaky pastry filled with spiced vegetables,Samosa cu legume,Aluat fraged umplut cu legume condimentate,سبزی سموسہ,مصالحے دار سبزیوں سے بھری خستہ پیسٹری,वेज समोसा,मसालेदार सब्ज़ियों से भरी खस्ता पेस्ट्री,سمبوسة بالخضار,عجينة هشّة محشوة بالخضار المتبّلة,28.00,2,,,gluten,yes,no,yes
+starters,onion-bhaji,Onion bhaji,"Onion in spiced gram-flour batter, fried crisp",Onion bhaji,"Ceapă în aluat condimentat din făină de năut, prăjită crocant",پیاز کے پکوڑے,بیسن کے مصالحے دار گھول میں پیاز، کرارے تلے ہوئے,प्याज़ की भजिया,"मसालेदार बेसन के घोल में प्याज़, कुरकुरी तली हुई",بهجي البصل,بصل في عجينة متبّلة من دقيق الحمص، مقلي حتى يقرمش,28.00,,150,,,yes,no,yes
+starters,paneer-tikka,Paneer tikka,"Cottage cheese with onion, tomato and paprika from the tandoor",Paneer tikka,"Brânză proaspătă cu ceapă, roșii și ardei din tandoor",پنیر تکہ,پنیر کے ساتھ پیاز، ٹماٹر اور شملہ مرچ، تندور سے,पनीर टिक्का,"प्याज़, टमाटर और पैपरिका के साथ तंदूर में बना पनीर",بانير تكا,جبن قريش مع البصل والطماطم والفلفل الحلو من التندور,45.00,,200,,milk mustard,yes,no,yes
+starters,chicken-tikka,Chicken tikka,Marinated boneless chicken cooked in the tandoor,Pui tikka,"Pui dezosat marinat, gătit în tandoor",چکن تکہ,میرینیٹ کیا ہوا بغیر ہڈی چکن، تندور میں پکا,चिकन टिक्का,तंदूर में पका मैरिनेटेड बोनलेस चिकन,دجاج تكا,دجاج متبّل بلا عظم مطهو في التندور,48.00,,200,,milk mustard,no,no,yes
+starters,garlic-tikka,Garlic tikka,"Chicken in cream, cashew paste and garlic",Garlic tikka,"Pui în smântână, pastă de caju și usturoi",گارلک تکہ,کریم، کاجو کے پیسٹ اور لہسن میں چکن,गार्लिक टिक्का,"क्रीम, काजू के पेस्ट और लहसुन में चिकन",تكا بالثوم,دجاج بالقشطة ومعجون الكاجو والثوم,48.00,,200,,milk nuts,no,no,yes
+starters,tandoori-chicken,Tandoori chicken,Marinated spring chicken grilled in the tandoor,Pui tandoori,"Pui tânăr marinat, la grătar în tandoor",تندوری چکن,میرینیٹ کیا ہوا نرم چوزہ، تندور میں گرل,तंदूरी चिकन,तंदूर में ग्रिल किया मैरिनेटेड स्प्रिंग चिकन,دجاج تندوري,دجاج صغير متبّل مشوي في التندور,48.00,,200,,milk mustard,no,no,yes
+starters,malai-tikka,Malai tikka,"Boneless chicken marinated in cream, cooked in the tandoor",Malai tikka,"Pui dezosat marinat în smântână, gătit în tandoor",ملائی تکہ,کریم میں میرینیٹ بغیر ہڈی چکن، تندور میں پکا,मलाई टिक्का,"क्रीम में मैरिनेट किया बोनलेस चिकन, तंदूर में पका",ملاي تكا,دجاج بلا عظم متبّل بالقشطة، مطهو في التندور,48.00,,200,,milk nuts,no,no,yes
+starters,tandoori-mix-grill,Tandoori mix grill,A platter of assorted kebabs from the tandoor,Tandoori mix grill,Platou cu kebaburi asortate din tandoor,تندوری مکس گرل,تندور سے مختلف کبابوں کی پلیٹ,तंदूरी मिक्स ग्रिल,तंदूर से तरह-तरह के कबाबों की प्लेट,مشاوي التندور المشكلة,طبق من تشكيلة كباب من التندور,75.00,,350,,milk nuts mustard,no,yes,yes
+starters,seekh-kebab,Seekh kebab,Minced lamb skewers cooked in the tandoor,Seekh kebab,"Frigărui din carne tocată de miel, gătite în tandoor",سیخ کباب,لیمب کے قیمے کی سیخیں، تندور میں پکی,सीख कबाब,तंदूर में पकी लैम्ब कीमे की सीखें,سيخ كباب,أسياخ من لحم الضأن المفروم مطهوة في التندور,48.00,,150,,,no,yes,yes
+starters,tandoori-aloo,Tandoori aloo,Stuffed potatoes marinated in yoghurt and baked in the tandoor,Tandoori aloo,"Cartofi umpluți, marinați în iaurt și copți în tandoor",تندوری آلو,بھرے ہوئے آلو، دہی میں میرینیٹ کر کے تندور میں سینکے,तंदूरी आलू,"दही में मैरिनेट किए भरवाँ आलू, तंदूर में सिके",بطاطا تندوري,بطاطا محشوة متبّلة باللبن ومخبوزة في التندور,35.00,,200,,milk nuts,yes,no,yes
+starters,papadoms,Papadoms,Crisp lentil wafers,Papadoms,Lipii crocante din linte,پاپڑ,دال کے کرارے پاپڑ,पापड़,दाल के कुरकुरे पापड़,بابادوم,رقائق مقرمشة من العدس,18.00,2,,,,yes,no,yes
+salad-and-yoghurt,fresh-mixed-salad,Fresh mixed salad,"Sliced tomato, cucumber and onion",Salată mixtă,"Roșii, castraveți și ceapă, feliate",تازہ مکس سلاد,کٹے ہوئے ٹماٹر، کھیرا اور پیاز,ताज़ा मिक्स सलाद,"कटे टमाटर, खीरा और प्याज़",سلطة مشكلة طازجة,طماطم وخيار وبصل مقطّعة شرائح,15.00,,150,,,yes,no,yes
+salad-and-yoghurt,raita,Raita,"Yoghurt with tomato, cucumber, onion and potato",Raita,"Iaurt cu roșii, castraveți, ceapă și cartofi",رائتہ,دہی کے ساتھ ٹماٹر، کھیرا، پیاز اور آلو,रायता,"टमाटर, खीरा, प्याज़ और आलू वाला दही",رايتا,لبن مع الطماطم والخيار والبصل والبطاطا,12.00,,150,,milk,yes,no,yes
+salad-and-yoghurt,indian-dips,Indian dips,Three chutneys and pickles,Sosuri indiene,Trei chutney-uri și murături,دیسی چٹنیاں,تین چٹنیاں اور اچار,इंडियन डिप्स,तीन चटनियाँ और अचार,صلصات هندية,ثلاثة أنواع من الشتني والمخللات,12.00,3,,,milk mustard sulphites,yes,no,yes
+vegetables,jeera-aloo,Jeera aloo,Potatoes cooked with onion and cumin,Jeera aloo,Cartofi gătiți cu ceapă și chimion,زیرہ آلو,پیاز اور زیرے کے ساتھ پکے آلو,जीरा आलू,प्याज़ और जीरे के साथ पके आलू,جيرا آلو,بطاطا مطهوة مع البصل والكمون,32.00,,200,,,yes,no,yes
+vegetables,aloo-mutter,Aloo mutter,Potato and green peas with onion and tomato,Aloo mutter,Cartofi și mazăre verde cu ceapă și roșii,آلو مٹر,آلو اور ہرے مٹر، پیاز اور ٹماٹر کے ساتھ,आलू मटर,प्याज़ और टमाटर के साथ आलू और हरी मटर,آلو مطر,بطاطا وبازلاء خضراء مع البصل والطماطم,33.00,,200,,,yes,no,yes
+vegetables,palak-mutter,Palak mutter,Green peas cooked with spinach,Palak mutter,Mazăre verde gătită cu spanac,پالک مٹر,پالک کے ساتھ پکے ہرے مٹر,पालक मटर,पालक के साथ पकी हरी मटर,بالاك مطر,بازلاء خضراء مطهوة مع السبانخ,35.00,,200,,milk,yes,no,yes
+vegetables,vegetable-jalfrezi,Veg jalfrezi,Vegetables cooked in an onion sauce,Jalfrezi cu legume,Legume gătite într-un sos de ceapă,سبزی جلفریزی,پیاز کی چٹنی میں پکی سبزیاں,वेज जालफ़्रेज़ी,प्याज़ की सॉस में पकी सब्ज़ियाँ,جالفريزي بالخضار,خضار مطهوة في صلصة البصل,34.00,,200,,,yes,no,yes
+vegetables,dum-aloo,Dum aloo,Baby potatoes slow-cooked in a spiced yoghurt gravy,Dum aloo,Cartofi noi gătiți încet într-un sos de iaurt condimentat,دم آلو,چھوٹے آلو، مصالحے دار دہی کے سالن میں دھیمی آنچ پر پکے,दम आलू,मसालेदार दही की ग्रेवी में धीमी आँच पर पके छोटे आलू,دم آلو,بطاطا صغيرة مطهوة على نار هادئة في صلصة لبن متبّلة,37.00,,200,,milk nuts,yes,no,yes
+vegetables,malai-kofta,Malai kofta,Paneer and potato dumplings in a creamy cashew gravy,Malai kofta,Găluște din paneer și cartofi într-un sos cremos de caju,ملائی کوفتہ,پنیر اور آلو کے کوفتے، کاجو کے کریمی سالن میں,मलाई कोफ़्ता,काजू की क्रीमी ग्रेवी में पनीर और आलू के कोफ़्ते,ملاي كوفتة,كرات من البانير والبطاطا في صلصة كاجو كريمية,35.00,,200,,milk nuts,yes,no,yes
+vegetarian-dishes,daal-tarka,Daal tarka,"Yellow lentils finished with cumin, garlic and ghee",Daal tarka,"Linte galbenă cu chimion, usturoi și ghee",دال تڑکا,پیلی دال، زیرے، لہسن اور گھی کے تڑکے کے ساتھ,दाल तड़का,"जीरे, लहसुन और घी के तड़के वाली पीली दाल",دال تركا,عدس أصفر مع الكمون والثوم والسمن,35.00,,250,,milk mustard,yes,no,yes
+vegetarian-dishes,daal-makhani,Daal makhani,Black lentils simmered slowly with butter and cream,Daal makhani,Linte neagră fiartă încet cu unt și smântână,دال مکھنی,کالی دال، مکھن اور کریم کے ساتھ دھیمی آنچ پر پکی,दाल मखनी,मक्खन और क्रीम के साथ धीमी आँच पर पकी काली दाल,دال مكهني,عدس أسود مطهو ببطء مع الزبدة والقشطة,44.00,,250,,milk,yes,no,yes
+vegetarian-dishes,chana-masala,Chana masala,Chickpeas in an onion and tomato masala,Chana masala,Năut într-o masala de ceapă și roșii,چنا مسالہ,پیاز اور ٹماٹر کے مسالے میں چنے,चना मसाला,प्याज़ और टमाटर के मसाले में छोले,تشانا ماسالا,حمص في ماسالا البصل والطماطم,35.00,,250,,,yes,no,yes
+vegetarian-dishes,palak-paneer,Palak paneer,Cottage cheese cooked in spinach,Palak paneer,Brânză proaspătă gătită în spanac,پالک پنیر,پالک میں پکا ہوا پنیر,पालक पनीर,पालक में पका पनीर,بالاك بانير,جبن قريش مطهو في السبانخ,37.00,,250,,milk,yes,no,yes
+vegetarian-dishes,kadai-vegetable,Kadai vegetable,Mixed vegetables cooked in the kadai,Legume kadai,Legume asortate gătite în kadai,کڑاہی سبزی,کڑاہی میں پکی مکس سبزیاں,कड़ाही वेज,कड़ाही में पकी मिक्स सब्ज़ियाँ,خضار كراهي,خضار مشكلة مطهوة في الكراهي,36.00,,250,,,yes,no,yes
+vegetarian-dishes,aloo-gobi,Aloo gobi,Cauliflower and potato in tomato gravy,Aloo gobi,Conopidă și cartofi în sos de roșii,آلو گوبھی,ٹماٹر کے سالن میں گوبھی اور آلو,आलू गोभी,टमाटर की ग्रेवी में फूलगोभी और आलू,آلو غوبي,قرنبيط وبطاطا في صلصة الطماطم,36.00,,250,,,yes,no,yes
+vegetarian-dishes,baingan-bharta,Baingan bharta,Smoky aubergine cooked with tomato and onion,Baingan bharta,Vinete afumate gătite cu roșii și ceapă,بینگن کا بھرتا,دھواں دار بینگن، ٹماٹر اور پیاز کے ساتھ پکا,बैंगन भर्ता,टमाटर और प्याज़ के साथ पका भुना (स्मोकी) बैंगन,باينغن بهرتا,باذنجان مدخّن مطهو مع الطماطم والبصل,36.00,,250,,,yes,no,yes
+vegetarian-dishes,mushroom-mutter,Mushroom mutter,Mushroom and green peas in onion and tomato gravy,Ciuperci mutter,Ciuperci și mazăre verde în sos de ceapă și roșii,مشروم مٹر,پیاز اور ٹماٹر کے سالن میں مشروم اور ہرے مٹر,मशरूम मटर,प्याज़ और टमाटर की ग्रेवी में मशरूम और हरी मटर,فطر مطر,فطر وبازلاء خضراء في صلصة البصل والطماطم,36.00,,250,,,yes,no,yes
+vegetarian-dishes,kadai-paneer,Kadai paneer,"Paneer with green pepper, onion and tomato",Kadai paneer,"Paneer cu ardei gras, ceapă și roșii",کڑاہی پنیر,پنیر کے ساتھ شملہ مرچ، پیاز اور ٹماٹر,कड़ाही पनीर,"हरी शिमला मिर्च, प्याज़ और टमाटर के साथ पनीर",بانير كراهي,بانير مع الفلفل الأخضر والبصل والطماطم,37.00,,250,,milk,yes,no,yes
+vegetarian-dishes,paneer-makhani,Paneer makhani,Paneer in tomato gravy and butter,Paneer makhani,Paneer în sos de roșii și unt,پنیر مکھنی,ٹماٹر کے سالن اور مکھن میں پنیر,पनीर मखनी,टमाटर की ग्रेवी और मक्खन में पनीर,بانير مكهني,بانير في صلصة الطماطم والزبدة,37.00,,200,,milk nuts,yes,yes,yes
+vegetarian-dishes,chilli-paneer,Chilli paneer,"House-made cheese with onion, peppers, ginger and garlic",Chilli paneer,"Brânză de casă cu ceapă, ardei, ghimbir și usturoi",چلی پنیر,گھر کا بنا پنیر، پیاز، شملہ مرچ، ادرک اور لہسن کے ساتھ,चिली पनीर,"प्याज़, शिमला मिर्च, अदरक और लहसुन के साथ घर का बना पनीर",بانير بالفلفل الحار,جبن منزلي الصنع مع البصل والفلفل والزنجبيل والثوم,42.00,,250,,gluten milk soy,yes,no,yes
+chicken-dishes,butter-chicken,Butter chicken,Boneless chicken in tomato gravy and cream,Butter chicken,Pui dezosat în sos de roșii și smântână,بٹر چکن,ٹماٹر کے سالن اور کریم میں بغیر ہڈی چکن,बटर चिकन,टमाटर की ग्रेवी और क्रीम में बोनलेस चिकन,دجاج بالزبدة,دجاج بلا عظم في صلصة الطماطم والقشطة,52.00,,200,,milk nuts,no,yes,yes
+chicken-dishes,chicken-tikka-masala,Chicken tikka masala,Chicken cooked with tomato in a nut gravy,Pui tikka masala,Pui gătit cu roșii într-un sos de nuci,چکن تکہ مسالہ,میوے کے سالن میں ٹماٹر کے ساتھ پکا چکن,चिकन टिक्का मसाला,मेवे की ग्रेवी में टमाटर के साथ पका चिकन,دجاج تكا ماسالا,دجاج مطهو مع الطماطم في صلصة المكسرات,52.00,,200,,milk nuts,no,no,yes
+chicken-dishes,spicy-mango-chicken,Spicy mango chicken,Chicken in a mango gravy,Pui picant cu mango,Pui într-un sos de mango,اسپائسی مینگو چکن,آم کے سالن میں چکن,स्पाइसी मैंगो चिकन,आम की ग्रेवी में चिकन,دجاج حار بالمانجو,دجاج في صلصة المانجو,52.00,,200,,milk,no,no,yes
+chicken-dishes,chicken-jalfrezi,Chicken jalfrezi,"Chicken with paprika, onion and tomato",Pui jalfrezi,"Pui cu ardei, ceapă și roșii",چکن جلفریزی,چکن کے ساتھ شملہ مرچ، پیاز اور ٹماٹر,चिकन जालफ़्रेज़ी,"पैपरिका, प्याज़ और टमाटर के साथ चिकन",دجاج جالفريزي,دجاج مع الفلفل الحلو والبصل والطماطم,52.00,,200,,,no,no,yes
+chicken-dishes,kadai-chicken,Kadai chicken,"Chicken with tomato, paprika and onion, cooked in the kadai",Pui kadai,"Pui cu roșii, ardei și ceapă, gătit în kadai",چکن کڑاہی,چکن کے ساتھ ٹماٹر، شملہ مرچ اور پیاز، کڑاہی میں پکا,कड़ाही चिकन,"टमाटर, पैपरिका और प्याज़ के साथ कड़ाही में पका चिकन",دجاج كراهي,دجاج مع الطماطم والفلفل الحلو والبصل، مطهو في الكراهي,52.00,,200,,,no,no,yes
+chicken-dishes,chicken-vindaloo,Chicken vindaloo,Chicken marinated in vinegar and cooked with strong spices,Pui vindaloo,Pui marinat în oțet și gătit cu condimente puternice,چکن وندالو,سرکے میں میرینیٹ چکن، تیز مصالحوں کے ساتھ پکا,चिकन विंदालू,"सिरके में मैरिनेट किया चिकन, तेज़ मसालों के साथ पका",دجاج فيندالو,دجاج متبّل بالخل ومطهو ببهارات قوية,53.00,,200,,mustard sulphites,no,no,yes
+chicken-dishes,chicken-madras,Chicken madras,Boneless chicken cooked in coconut,Pui madras,Pui dezosat gătit în nucă de cocos,چکن مدراس,ناریل میں پکا بغیر ہڈی چکن,चिकन मद्रास,नारियल में पका बोनलेस चिकन,دجاج مدراس,دجاج بلا عظم مطهو في جوز الهند,52.00,,200,,mustard,no,no,yes
+chicken-dishes,kashmiri-chicken,Kashmiri chicken,Chicken in a nut gravy with dried fruit,Pui kashmiri,Pui într-un sos de nuci cu fructe uscate,کشمیری چکن,میوے کے سالن میں خشک میوے کے ساتھ چکن,कश्मीरी चिकन,मेवे की ग्रेवी में सूखे मेवों के साथ चिकन,دجاج كشميري,دجاج في صلصة المكسرات مع الفواكه المجففة,55.00,,200,,milk nuts sulphites,no,no,yes
+chicken-dishes,chicken-lababdar,Chicken lababdar,Chicken cooked in tomato and onion,Pui lababdar,Pui gătit în roșii și ceapă,چکن لبابدار,ٹماٹر اور پیاز میں پکا چکن,चिकन लबाबदार,टमाटर और प्याज़ में पका चिकन,دجاج لبابدار,دجاج مطهو في الطماطم والبصل,52.00,,200,,milk nuts,no,no,yes
+chicken-dishes,chicken-korma,Chicken korma,Chicken in a nut gravy with cream,Pui korma,Pui într-un sos de nuci cu smântână,چکن قورمہ,میوے کے سالن میں کریم کے ساتھ چکن,चिकन कोरमा,मेवे की ग्रेवी में क्रीम के साथ चिकन,دجاج كورما,دجاج في صلصة المكسرات مع القشطة,52.00,,200,,milk nuts,no,no,yes
+chicken-dishes,palak-chicken,Palak chicken,Chicken with spinach,Pui palak,Pui cu spanac,پالک چکن,پالک کے ساتھ چکن,पालक चिकन,पालक के साथ चिकन,دجاج بالاك,دجاج بالسبانخ,52.00,,200,,milk,no,no,yes
+lamb-dishes,lamb-korma,Lamb korma,Lamb in a thick white gravy,Miel korma,"Miel într-un sos alb, consistent",لیمب قورمہ,گاڑھے سفید سالن میں لیمب,लैम्ब कोरमा,गाढ़ी सफ़ेद ग्रेवी में लैम्ब,لحم كورما,لحم ضأن في صلصة بيضاء كثيفة,56.00,,200,,milk nuts,no,no,yes
+lamb-dishes,lamb-rogan-josh,Lamb roganjosh,Lamb in a smooth Kashmiri gravy,Miel roganjosh,Miel într-un sos fin kashmiri,لیمب روغن جوش,ہموار کشمیری سالن میں لیمب,लैम्ब रोगन जोश,मुलायम कश्मीरी ग्रेवी में लैम्ब,روغان جوش باللحم,لحم ضأن في صلصة كشميرية ناعمة,56.00,,200,,milk,no,yes,yes
+lamb-dishes,lamb-vindaloo,Lamb vindaloo,Vinegar-marinated lamb with strong spices,Miel vindaloo,"Miel marinat în oțet, cu condimente puternice",لیمب وندالو,سرکے میں میرینیٹ لیمب، تیز مصالحوں کے ساتھ,लैम्ब विंदालू,"सिरके में मैरिनेट किया लैम्ब, तेज़ मसालों के साथ",لحم فيندالو,لحم ضأن متبّل بالخل مع بهارات قوية,56.00,,200,,mustard sulphites,no,no,yes
+lamb-dishes,lamb-do-piaza,Lamb do-piaza,Boneless lamb in an onion sauce,Miel do-piaza,Miel dezosat într-un sos de ceapă,لیمب دو پیازہ,پیاز کی چٹنی میں بغیر ہڈی لیمب,लैम्ब दो प्याज़ा,प्याज़ की सॉस में बोनलेस लैम्ब,لحم دو بيازا,لحم ضأن بلا عظم في صلصة البصل,56.00,,200,,,no,no,yes
+lamb-dishes,kadai-lamb,Kadai lamb,"Lamb in a tomato sauce, cooked in the kadai",Miel kadai,"Miel în sos de roșii, gătit în kadai",لیمب کڑاہی,ٹماٹر کی چٹنی میں لیمب، کڑاہی میں پکا,कड़ाही लैम्ब,टमाटर की सॉस में कड़ाही में पका लैम्ब,لحم كراهي,لحم ضأن في صلصة الطماطم، مطهو في الكراهي,56.00,,200,,,no,no,yes
+lamb-dishes,lamb-madras,Lamb madras,Lamb in a coconut gravy,Miel madras,Miel într-un sos de nucă de cocos,لیمب مدراس,ناریل کے سالن میں لیمب,लैम्ब मद्रास,नारियल की ग्रेवी में लैम्ब,لحم مدراس,لحم ضأن في صلصة جوز الهند,56.00,,200,,mustard,no,no,yes
+lamb-dishes,chana-gosht,Channa gosht,Lamb with chickpeas,Channa gosht,Miel cu năut,چنا گوشت,چنوں کے ساتھ لیمب,चना गोश्त,छोलों के साथ लैम्ब,تشانا غوشت,لحم ضأن مع الحمص,56.00,,200,,,no,no,yes
+lamb-dishes,lamb-saag,Lamb sag,Lamb cooked with spinach,Miel sag,Miel gătit cu spanac,لیمب ساگ,پالک کے ساتھ پکا لیمب,लैम्ब साग,पालक के साथ पका लैम्ब,لحم ساغ,لحم ضأن مطهو مع السبانخ,56.00,,200,,milk,no,no,yes
+lamb-dishes,keema-mutter,Keema mutter,Minced lamb with green peas,Keema mutter,Carne tocată de miel cu mazăre verde,قیمہ مٹر,لیمب کا قیمہ ہرے مٹر کے ساتھ,कीमा मटर,हरी मटर के साथ लैम्ब का कीमा,قيمة مطر,لحم ضأن مفروم مع البازلاء الخضراء,50.00,,200,,,no,no,yes
+lamb-dishes,keema-aloo,Keema aloo,Minced lamb with potatoes,Keema aloo,Carne tocată de miel cu cartofi,قیمہ آلو,لیمب کا قیمہ آلو کے ساتھ,कीमा आलू,आलू के साथ लैम्ब का कीमा,قيمة آلو,لحم ضأن مفروم مع البطاطا,50.00,,200,,,no,no,yes
+fish-and-prawns,prawn-masala,Prawn masala,"Prawns with onion, tomato, ginger, garlic and cream",Creveți masala,"Creveți cu ceapă, roșii, ghimbir, usturoi și smântână",جھینگا مسالہ,جھینگے، پیاز، ٹماٹر، ادرک، لہسن اور کریم کے ساتھ,प्रॉन मसाला,"प्याज़, टमाटर, अदरक, लहसुन और क्रीम के साथ झींगे",روبيان ماسالا,روبيان مع البصل والطماطم والزنجبيل والثوم والقشطة,80.00,,200,,crustaceans milk,no,no,yes
+fish-and-prawns,prawn-jalfrezi,Prawn jalfrezi,"Prawns with onion, tomato and peppers",Creveți jalfrezi,"Creveți cu ceapă, roșii și ardei",جھینگا جلفریزی,جھینگے، پیاز، ٹماٹر اور شملہ مرچ کے ساتھ,प्रॉन जालफ़्रेज़ी,"प्याज़, टमाटर और शिमला मिर्च के साथ झींगे",روبيان جالفريزي,روبيان مع البصل والطماطم والفلفل,80.00,,200,,crustaceans,no,no,yes
+fish-and-prawns,chilli-prawns,Chilli prawns,"Prawns with onion, peppers and garlic",Creveți chilli,"Creveți cu ceapă, ardei și usturoi",چلی جھینگے,جھینگے، پیاز، شملہ مرچ اور لہسن کے ساتھ,चिली प्रॉन्स,"प्याज़, शिमला मिर्च और लहसुन के साथ झींगे",روبيان بالفلفل الحار,روبيان مع البصل والفلفل والثوم,80.00,,200,,crustaceans gluten soy,no,no,yes
+fish-and-prawns,prawn-vindaloo,Prawn vindaloo,"Prawns in onion sauce with red chilli, mustard and coriander",Creveți vindaloo,"Creveți în sos de ceapă cu ardei iute roșu, muștar și coriandru",جھینگا وندالو,پیاز کی چٹنی میں جھینگے، لال مرچ، رائی اور دھنیے کے ساتھ,प्रॉन विंदालू,"लाल मिर्च, सरसों और धनिये के साथ प्याज़ की सॉस में झींगे",روبيان فيندالو,روبيان في صلصة البصل مع الفلفل الأحمر الحار والخردل والكزبرة,80.00,,200,,crustaceans mustard sulphites,no,no,yes
+fish-and-prawns,kadai-fish,Kadai fish,"Fish fillet with onion, peppers and tomato",Pește kadai,"File de pește cu ceapă, ardei și roșii",مچھلی کڑاہی,مچھلی کا فلے، پیاز، شملہ مرچ اور ٹماٹر کے ساتھ,कड़ाही फ़िश,"प्याज़, शिमला मिर्च और टमाटर के साथ फ़िश फ़िले",سمك كراهي,فيليه سمك مع البصل والفلفل والطماطم,55.00,,200,,fish,no,no,yes
+fish-and-prawns,fish-curry,Fish curry,Fish fillet with onion and tomato,Curry de pește,File de pește cu ceapă și roșii,مچھلی کا سالن,مچھلی کا فلے، پیاز اور ٹماٹر کے ساتھ,फ़िश करी,प्याज़ और टमाटर के साथ फ़िश फ़िले,كاري السمك,فيليه سمك مع البصل والطماطم,55.00,,200,,fish,no,no,yes
+fish-and-prawns,fish-do-piaza,Fish do-piaza,Fish fillet in an onion sauce,Pește do-piaza,File de pește într-un sos de ceapă,مچھلی دو پیازہ,پیاز کی چٹنی میں مچھلی کا فلے,फ़िश दो प्याज़ा,प्याज़ की सॉस में फ़िश फ़िले,سمك دو بيازا,فيليه سمك في صلصة البصل,55.00,,200,,fish,no,no,yes
+fish-and-prawns,fish-madras,Fish madras,Fish fillet in a coconut sauce,Pește madras,File de pește într-un sos de nucă de cocos,مچھلی مدراس,ناریل کی چٹنی میں مچھلی کا فلے,फ़िश मद्रास,नारियल की सॉस में फ़िश फ़िले,سمك مدراس,فيليه سمك في صلصة جوز الهند,55.00,,200,,fish mustard,no,no,yes
+fish-and-prawns,fish-lababdar,Fish lababdar,Fish fillet with onion and tomato,Pește lababdar,File de pește cu ceapă și roșii,مچھلی لبابدار,مچھلی کا فلے، پیاز اور ٹماٹر کے ساتھ,फ़िश लबाबदार,प्याज़ और टमाटर के साथ फ़िश फ़िले,سمك لبابدار,فيليه سمك مع البصل والطماطم,55.00,,200,,fish milk nuts,no,no,yes
+rice,pulao-rice,Pillao rice,Rice with saffron,Orez pillao,Orez cu șofran,پلاؤ,زعفران والے چاول,पुलाव राइस,केसर वाले चावल,أرز بلاو,أرز بالزعفران,22.00,,200,,milk,yes,no,yes
+rice,vegetable-pulao,Vegetable pillao,Rice with vegetables,Pillao cu legume,Orez cu legume,سبزی پلاؤ,سبزیوں والے چاول,वेज पुलाव,सब्ज़ियों वाले चावल,بلاو بالخضار,أرز بالخضار,26.00,,200,,milk,yes,no,yes
+rice,jeera-rice,Jeera rice,Rice with cumin seed,Orez jeera,Orez cu semințe de chimion,زیرہ چاول,زیرے والے چاول,जीरा राइस,जीरे वाले चावल,أرز جيرا,أرز ببذور الكمون,24.00,,200,,,yes,no,yes
+rice,basmati-rice,Basmati rice,Plain steamed basmati,Orez basmati,"Basmati simplu, fiert la abur",باسمتی چاول,بھاپ میں پکے سادہ باسمتی,बासमती चावल,सादे भाप में पके बासमती चावल,أرز بسمتي,بسمتي سادة مطهو على البخار,22.00,,200,,,yes,no,yes
+rice,kashmiri-pulao,Kashmiri pillao,Rice with dried fruit and vegetables,Pillao kashmiri,Orez cu fructe uscate și legume,کشمیری پلاؤ,خشک میوے اور سبزیوں والے چاول,कश्मीरी पुलाव,सूखे मेवों और सब्ज़ियों वाले चावल,بلاو كشميري,أرز بالفواكه المجففة والخضار,60.00,,300,,milk nuts sulphites,yes,no,yes
+rice,vegetable-biryani,Vegetable biryani,Basmati layered with vegetables and spices,Biryani cu legume,Basmati în straturi cu legume și condimente,سبزی بریانی,سبزیوں اور مصالحوں کے ساتھ تہہ دار باسمتی,वेज बिरयानी,सब्ज़ियों और मसालों के साथ परतों में बना बासमती,برياني بالخضار,بسمتي في طبقات مع الخضار والبهارات,45.00,,200,,milk,yes,no,yes
+rice,lamb-biryani,Lamb biryani,Basmati layered with lamb and whole spices,Biryani cu miel,Basmati în straturi cu miel și condimente întregi,لیمب بریانی,لیمب اور ثابت مصالحوں کے ساتھ تہہ دار باسمتی,लैम्ब बिरयानी,लैम्ब और साबुत मसालों के साथ परतों में बना बासमती,برياني باللحم,بسمتي في طبقات مع لحم الضأن والبهارات الكاملة,60.00,,300,,milk,no,no,yes
+rice,chicken-biryani,Chicken biryani,Basmati layered with chicken and whole spices,Biryani cu pui,Basmati în straturi cu pui și condimente întregi,چکن بریانی,چکن اور ثابت مصالحوں کے ساتھ تہہ دار باسمتی,चिकन बिरयानी,चिकन और साबुत मसालों के साथ परतों में बना बासमती,برياني الدجاج,بسمتي في طبقات مع الدجاج والبهارات الكاملة,55.00,,300,,milk,no,yes,yes
+rice,vegetable-fried-rice,Vegetable fried rice,Rice cooked with vegetables,Orez prăjit cu legume,Orez gătit cu legume,سبزی فرائیڈ رائس,سبزیوں کے ساتھ پکے چاول,वेज फ़्राइड राइस,सब्ज़ियों के साथ पके चावल,أرز مقلي بالخضار,أرز مطهو مع الخضار,27.00,,250,,gluten soy,yes,no,yes
+rice,egg-fried-rice,Egg fried rice,Rice cooked with egg,Orez prăjit cu ou,Orez gătit cu ou,انڈا فرائیڈ رائس,انڈے کے ساتھ پکے چاول,एग फ़्राइड राइस,अंडे के साथ पके चावल,أرز مقلي بالبيض,أرز مطهو مع البيض,27.00,,200,,gluten eggs soy,no,no,yes
+rice,prawn-biryani,Prawn biryani,Prawns and basmati with Indian spices,Biryani cu creveți,Creveți și basmati cu condimente indiene,جھینگا بریانی,جھینگے اور باسمتی، دیسی مصالحوں کے ساتھ,प्रॉन बिरयानी,भारतीय मसालों के साथ झींगे और बासमती,برياني الروبيان,روبيان وبسمتي مع البهارات الهندية,75.00,,300,,crustaceans milk,no,no,yes
+indian-bread,naan,Naan,Plain tandoor bread,Naan,Pâine simplă din tandoor,نان,سادہ تندوری نان,नान,तंदूर की सादी रोटी,خبز نان,خبز تندور سادة,15.00,,80,,gluten eggs milk,yes,no,yes
+indian-bread,garlic-naan,Garlic naan,Naan with garlic,Naan cu usturoi,Naan cu usturoi,گارلک نان,لہسن والا نان,गार्लिक नान,लहसुन वाला नान,خبز نان بالثوم,خبز نان بالثوم,17.00,,80,,gluten eggs milk,yes,yes,yes
+indian-bread,butter-naan,Butter naan,Naan brushed with butter,Naan cu unt,Naan uns cu unt,بٹر نان,مکھن لگا نان,बटर नान,मक्खन लगा नान,خبز نان بالزبدة,خبز نان مدهون بالزبدة,17.00,,80,,gluten eggs milk,yes,no,yes
+indian-bread,stuffed-parantha,Stuffed parantha,Flatbread stuffed with potato,Parantha umplută,Lipie umplută cu cartofi,آلو والا پراٹھا,آلو بھرا پراٹھا,भरवाँ पराठा,आलू से भरा पराठा,براتا محشوة,خبز مسطح محشو بالبطاطا,21.00,,80,,gluten milk,yes,no,yes
+indian-bread,mint-parantha,Mint parantha,Layered flatbread with mint,Parantha cu mentă,"Lipie în foi, cu mentă",پودینہ پراٹھا,پودینے والا تہہ دار پراٹھا,पुदीना पराठा,पुदीने वाला परतदार पराठा,براتا بالنعناع,خبز مسطح بطبقات مع النعناع,17.00,,80,,gluten milk,yes,no,yes
+indian-bread,peshawari-naan,Peshawari naan,"Stuffed with cheese, coconut and dried fruit",Naan peshawari,"Umplut cu brânză, nucă de cocos și fructe uscate",پشاوری نان,پنیر، ناریل اور خشک میوے سے بھرا,पेशावरी नान,"चीज़, नारियल और सूखे मेवों से भरा",نان بيشاوري,محشو بالجبن وجوز الهند والفواكه المجففة,25.00,,80,,gluten eggs milk nuts sulphites,yes,no,yes
+indian-bread,keema-naan,Keema naan,Stuffed with minced lamb,Naan keema,Umplut cu carne tocată de miel,قیمہ نان,لیمب کے قیمے سے بھرا,कीमा नान,लैम्ब के कीमे से भरा,نان بالقيمة,محشو بلحم الضأن المفروم,25.00,,80,,gluten eggs milk,no,no,yes
+indian-bread,cheese-naan,Cheese naan,Naan stuffed with cottage cheese,Naan cu brânză,Naan umplut cu brânză proaspătă,چیز نان,پنیر سے بھرا نان,चीज़ नान,पनीर से भरा नान,نان بالجبن,خبز نان محشو بالجبن القريش,22.00,,80,,gluten eggs milk,yes,no,yes
+indian-bread,tandoori-roti,Tandoori roti,Wholewheat bread from the tandoor,Tandoori roti,Pâine integrală din tandoor,تندوری روٹی,تندور سے گندم کے سالم آٹے کی روٹی,तंदूरी रोटी,तंदूर में बनी गेहूँ के आटे की रोटी,روتي تندوري,خبز من القمح الكامل من التندور,12.00,,80,,gluten,yes,no,yes
+desserts,gulab-jamun,Gulab jamun,"Milk dumplings in warm syrup, served hot",Gulab jamun,"Găluște de lapte în sirop cald, servite fierbinți",گلاب جامن,گرم شیرے میں دودھ کے گلاب جامن، گرما گرم پیش,गुलाब जामुन,"गरम चाशनी में दूध से बने गुलाब जामुन, गरमा-गरम परोसे जाते हैं",غلاب جامون,كرات من الحليب في شراب دافئ، تُقدَّم ساخنة,20.00,2,,,gluten milk,yes,no,yes
+desserts,mango-kulfi,Mango kulfi,Indian-style mango ice cream,Kulfi cu mango,Înghețată de mango în stil indian,مینگو قلفی,آم کی دیسی آئس کریم,मैंगो कुल्फ़ी,आम वाली देसी आइसक्रीम,كلفي المانجو,آيس كريم المانجو على الطريقة الهندية,20.00,,100,,milk nuts,yes,no,yes
+desserts,gajar-ka-halwa,Gajar ka halwa,Slow-cooked carrot pudding,Gajar ka halwa,Budincă de morcovi gătită încet,گاجر کا حلوہ,دھیمی آنچ پر پکا گاجر کا حلوہ,गाजर का हलवा,धीमी आँच पर पका गाजर का हलवा,حلوى الجزر (غاجر كا حلوى),حلوى جزر مطهوة ببطء,20.00,,100,,milk nuts,yes,yes,yes
+indian-drinks,mango-shake,Mango shake,,Shake de mango,,مینگو شیک,,मैंगो शेक,,ميلك شيك المانجو,,17.00,,,300,milk,,no,yes
+indian-drinks,sweet-lassi,Sweet lassi,,Lassi dulce,,میٹھی لسی,,मीठी लस्सी,,لاسي حلو,,14.00,,,300,milk,,no,yes
+indian-drinks,salted-lassi,Salted lassi,,Lassi sărat,,نمکین لسی,,नमकीन लस्सी,,لاسي مالح,,12.00,,,300,milk,,no,yes
+indian-drinks,fresh-lime-soda,Fresh lime soda,,Fresh lime soda,,فریش لائم سوڈا,,फ़्रेश लाइम सोडा,,صودا الليمون الطازج,,15.00,,,300,,,no,yes
+indian-drinks,fresh-lime-soda-with-honey,Fresh lime soda with honey,,Fresh lime soda cu miere,,فریش لائم سوڈا شہد کے ساتھ,,शहद वाला फ़्रेश लाइम सोडा,,صودا الليمون الطازج بالعسل,,17.00,,,300,,,no,yes
+mineral-water-and-soft-drinks,bucovina-still-water,Bucovina still water,,Apă plată Bucovina,,Bucovina سادہ پانی,,Bucovina सादा पानी,,مياه Bucovina غير فوارة,,10.00,,,500,,,no,yes
+mineral-water-and-soft-drinks,bucovina-sparkling-water,Bucovina sparkling water,,Apă minerală Bucovina,,Bucovina سوڈا واٹر,,Bucovina स्पार्कलिंग पानी,,مياه Bucovina فوارة,,10.00,,,500,,,no,yes
+mineral-water-and-soft-drinks,pepsi,Pepsi,,Pepsi,,Pepsi,,Pepsi,,Pepsi,,14.00,,,500,,,no,yes
+mineral-water-and-soft-drinks,pepsi-light,Pepsi Light,,Pepsi Light,,Pepsi Light,,Pepsi Light,,Pepsi Light,,14.00,,,500,,,no,yes
+mineral-water-and-soft-drinks,mirinda,Mirinda,,Mirinda,,Mirinda,,Mirinda,,Mirinda,,14.00,,,500,,,no,yes
+mineral-water-and-soft-drinks,7up,7UP,,7UP,,7UP,,7UP,,7UP,,14.00,,,500,,,no,yes
+mineral-water-and-soft-drinks,tonic-water,Tonic water,,Apă tonică,,ٹانک واٹر,,टॉनिक वॉटर,,مياه تونيك,,14.00,,,250,,,no,yes
+mineral-water-and-soft-drinks,lipton-ice-tea,Lipton Ice Tea,,Lipton Ice Tea,,Lipton Ice Tea,,Lipton Ice Tea,,Lipton Ice Tea,,15.00,,,500,,,no,yes
+fruit-juices,mango-juice,Mango juice,,Suc de mango,,آم کا جوس,,आम का जूस,,عصير مانجو,,12.00,,,250,,,no,yes
+fruit-juices,orange-juice,Orange juice,,Suc de portocale,,مالٹے کا جوس,,संतरे का जूस,,عصير برتقال,,10.00,,,250,,,no,yes
+fruit-juices,grapefruit-juice,Grapefruit juice,,Suc de grapefruit,,چکوترے کا جوس,,ग्रेपफ़्रूट जूस,,عصير جريب فروت,,10.00,,,250,,,no,yes
+fruit-juices,red-orange-juice,Red orange juice,,Suc de portocale roșii,,سرخ مالٹے کا جوس,,लाल संतरे का जूस,,عصير البرتقال الأحمر,,10.00,,,250,,,no,yes
+fruit-juices,apple-juice,Apple juice,,Suc de mere,,سیب کا جوس,,सेब का जूस,,عصير تفاح,,10.00,,,250,,,no,yes
+fruit-juices,peach-juice,Peach juice,,Suc de piersici,,آڑو کا جوس,,आड़ू का जूस,,عصير خوخ,,10.00,,,250,,,no,yes
+fruit-juices,freshly-squeezed-orange-juice,Freshly squeezed orange juice,,Fresh de portocale,,تازہ مالٹے کا جوس,,ताज़ा निचोड़ा संतरे का जूस,,عصير برتقال طازج,,17.00,,,200,,,no,yes
+fruit-juices,freshly-squeezed-grapefruit-juice,Freshly squeezed grapefruit juice,,Fresh de grapefruit,,تازہ چکوترے کا جوس,,ताज़ा निचोड़ा ग्रेपफ़्रूट जूस,,عصير جريب فروت طازج,,17.00,,,200,,,no,yes
+coffee-and-tea,masala-chai-indian-tea,Masala chai (Indian tea),,Masala chai (ceai indian),,مسالہ چائے (دیسی چائے),,मसाला चाय,,شاي ماسالا (شاي هندي),,15.00,,,,milk,,no,yes
+coffee-and-tea,black-tea,Black tea,,Ceai negru,,کالی چائے,,ब्लैक टी,,شاي أسود,,10.00,,,,,,no,yes
+coffee-and-tea,green-tea,Green tea,,Ceai verde,,سبز چائے,,ग्रीन टी,,شاي أخضر,,10.00,,,,,,no,yes
+coffee-and-tea,espresso,Espresso,,Espresso,,ایسپریسو,,एस्प्रेसो,,إسبريسو,,12.00,,,,,,no,yes
+coffee-and-tea,double-espresso,Double espresso,,Espresso dublu,,ڈبل ایسپریسو,,डबल एस्प्रेसो,,إسبريسو مزدوج,,15.00,,,,,,no,yes
+coffee-and-tea,cappuccino,Cappuccino,,Cappuccino,,کیپوچینو,,कैपुचिनो,,كابتشينو,,16.00,,,,milk,,no,yes
+coffee-and-tea,decaf-espresso,Decaf espresso,,Espresso decofeinizat,,ڈی کیف ایسپریسو,,डीकैफ़ एस्प्रेसो,,إسبريسو منزوع الكافيين,,12.00,,,,,,no,yes

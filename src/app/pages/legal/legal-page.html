@@ -7,14 +7,24 @@
   <app-jaali variant="band" />
   <div class="band__inner">
     <p class="eyebrow"><span aria-hidden="true">✦</span>{{ t().legal.eyebrow }}<span aria-hidden="true">✦</span></p>
-    <h1 id="legal-title">{{ text().title }}</h1>
-    <p class="lead">{{ text().lead }}</p>
-    <p class="updated">{{ text().updated }}</p>
+    @if (inEnglishOnly()) {
+      <p class="notice">{{ t().legal.englishOnly }}</p>
+    }
+    <div [attr.lang]="inEnglishOnly() ? textLang() : null" [attr.dir]="inEnglishOnly() ? 'ltr' : null">
+      <h1 id="legal-title">{{ text().title }}</h1>
+      <p class="lead">{{ text().lead }}</p>
+      <p class="updated">{{ text().updated }}</p>
+    </div>
   </div>
 </section>
 
 <main class="body">
-  <nav class="contents" [attr.aria-label]="t().legal.contents">
+  <nav
+    class="contents"
+    [attr.aria-label]="t().legal.contents"
+    [attr.lang]="inEnglishOnly() ? textLang() : null"
+    [attr.dir]="inEnglishOnly() ? 'ltr' : null"
+  >
     <p class="contents__title">{{ t().legal.contents }}</p>
     <ol>
       @for (section of text().sections; track section.heading; let i = $index) {
@@ -27,7 +37,7 @@
     </ol>
   </nav>
 
-  <article class="sections">
+  <article class="sections" [attr.lang]="inEnglishOnly() ? textLang() : null" [attr.dir]="inEnglishOnly() ? 'ltr' : null">
     @for (section of text().sections; track section.heading; let i = $index) {
       <section class="section" [id]="'s-' + (i + 1)">
         <header class="section__head">

@@ -15,6 +15,10 @@
   color: var(--ink);
   // --tilt-scale lets a page steepen the tilt on narrow screens (see the dish bands).
   transform: rotate(calc(var(--tilt, 0deg) * var(--tilt-scale, 1)));
+  // The marquee loop in ribbon.ts assumes the track starts at the left edge and
+  // wraps x within (-width, 0]. In RTL the track would hug the right edge and leave
+  // a gap, so the band always lays out LTR (it's decorative and aria-hidden).
+  direction: ltr;
 }
 
 :host([data-tone='crimson']) {
@@ -29,7 +33,7 @@
   display: flex;
   align-items: center;
   gap: 30px;
-  padding-left: 30px;
+  padding-inline-start: 30px;
   white-space: nowrap;
   will-change: transform;
 }

@@ -1,6 +1,8 @@
 :host {
   --line: currentColor;
   --rest-line: var(--gold-line);
+  // Hover nudge for the arrow, toward the reading end.
+  --link-nudge: 3px;
 
   display: inline;
   padding: 0 0 2px;
@@ -13,6 +15,15 @@
   text-decoration: none;
   cursor: pointer;
   transition: background-size 260ms var(--ease-out);
+}
+
+// The hover underline grows from the reading start, so from the right in RTL.
+:host-context([dir='rtl']) {
+  --link-nudge: -3px;
+
+  background-position:
+    100% 100%,
+    100% 100%;
 }
 
 :host([data-tone='light']) {
@@ -33,7 +44,7 @@
 app-icon {
   width: 14px;
   height: 14px;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   vertical-align: -1px;
   transition: transform var(--t-out) var(--ease-ui);
 }
@@ -45,7 +56,7 @@ app-icon {
       100% 1px;
 
     app-icon {
-      transform: translateX(3px);
+      transform: translateX(var(--link-nudge));
     }
   }
 }

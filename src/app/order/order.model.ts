@@ -1,3 +1,4 @@
+import type { Lang } from '../core/languages';
 import type { WhenKey } from './order.rules';
 
 /** How the order reaches the guest. */
@@ -29,7 +30,7 @@ export interface OrderDetails {
  * the worker prices the order from the menu itself, so they can't be tampered with.
  */
 export interface OrderRequest extends OrderDetails {
-  lang: 'en' | 'ro';
+  lang: Lang;
   mode: OrderMode;
   items: { id: string; qty: number }[];
   /** Cloudflare Turnstile token proving a person filled in the form. */

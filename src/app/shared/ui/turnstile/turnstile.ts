@@ -9,12 +9,16 @@ import {
   input,
   signal,
 } from '@angular/core';
+import type { Lang } from '../../../core/languages';
 
 interface TurnstileApi {
   render(el: HTMLElement, options: Record<string, unknown>): string;
   reset(id: string): void;
   remove(id: string): void;
 }
+
+/** Our languages that the Turnstile widget itself speaks. */
+const TURNSTILE_LANGS = new Set<Lang>(['en', 'ro', 'ar']);
 
 const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 /** How long to wait for a token before telling the guest to try again. */
@@ -60,7 +64,7 @@ function loadTurnstile(doc: Document): Promise<TurnstileApi> {
 })
 export class Turnstile {
   readonly siteKey = input.required<string>();
-  readonly lang = input<'en' | 'ro'>('en');
+  readonly lang = input<Lang>('en');
   /** Which form the token is for; the worker accepts it only for that form. */
   readonly action = input<'order' | 'reservation'>('order');
 
@@ -81,7 +85,8 @@ export class Turnstile {
           this.widget = api.render(this.host, {
             sitekey: this.siteKey(),
             action: this.action(),
-            language: this.lang(),
+            // Cloudflare's own list of widget languages; for the rest it follows the browser.
+            language: TURNSTILE_LANGS.has(this.lang()) ? this.lang() : 'auto',
             theme: 'light',
             size: 'flexible',
             appearance: 'interaction-only',

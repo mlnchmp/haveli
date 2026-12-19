@@ -15,6 +15,7 @@ const dish = (id: string, category: string, vegetarian: boolean | null = true, f
   vegetarian,
   favourite,
   available: true,
+  translations: {},
 });
 
 // A slice of the real menu, in menu order.

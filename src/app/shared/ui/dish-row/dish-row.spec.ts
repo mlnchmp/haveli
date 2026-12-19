@@ -20,6 +20,7 @@ const item: MenuItem = {
   vegetarian: true,
   favourite: true,
   available: true,
+  translations: {},
 };
 
 describe('DishRow', () => {

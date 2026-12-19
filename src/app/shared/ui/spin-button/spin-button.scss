@@ -6,7 +6,8 @@
   align-items: center;
   gap: 10px;
   height: 48px;
-  padding: 0 18px 0 var(--space-14);
+  padding-block: 0;
+  padding-inline: var(--space-14) 18px;
   border: 1.5px solid var(--crimson);
   border-radius: var(--radius-xs);
   background: transparent;

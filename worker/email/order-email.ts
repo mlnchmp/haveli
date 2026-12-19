@@ -1,10 +1,11 @@
+import type { Lang } from '../../src/app/core/languages';
 import type { BasketLine, OrderMode } from '../../src/app/order/order.model';
 import type { WhenKey } from '../../src/app/order/order.rules';
 
 /** Everything the emails show about one order (already validated and priced). */
 export interface EmailOrder {
   ref: string;
-  lang: 'en' | 'ro';
+  lang: Lang;
   mode: OrderMode;
   name: string;
   phone: string;

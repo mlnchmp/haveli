@@ -133,7 +133,7 @@
 // ---------- Skip ----------
 .skip {
   position: absolute;
-  right: var(--space-24);
+  inset-inline-end: var(--space-24);
   bottom: var(--space-24);
   padding: var(--space-8) var(--space-14);
   border: 1px solid rgb(245 239 230 / 0.35);

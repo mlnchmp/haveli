@@ -51,10 +51,15 @@ $cut: 8px;
   }
 }
 
+// Tiles slide in from the drawer's open edge: the right in LTR, the left in RTL.
+:host-context([dir='rtl']) {
+  --flip: -1;
+}
+
 @keyframes tile-in {
   from {
     opacity: 0;
-    transform: translateX(18px);
+    transform: translateX(calc(18px * var(--flip, 1)));
   }
 }
 

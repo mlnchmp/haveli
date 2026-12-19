@@ -2,20 +2,30 @@
 @use 'typography' as type;
 
 // ---------- The dialog and its sliding panel ----------
+// The drawer hugs the inline end (right in LTR, left in RTL) and slides in from it.
 :host {
+  // 1 in LTR, -1 in RTL: flips the horizontal slides and the panel's shadow.
+  --flip: 1;
+
   position: fixed;
-  inset: 0 0 0 auto;
+  inset-block: 0;
+  inset-inline: auto 0;
   width: min(480px, 100vw);
   height: 100dvh;
   max-width: none;
   max-height: none;
-  margin: 0 0 0 auto;
+  margin-block: 0;
+  margin-inline: auto 0;
   padding: 0;
   border: 0;
   overflow: visible;
   background: transparent;
   color: var(--ink);
   color-scheme: light;
+}
+
+:host-context([dir='rtl']) {
+  --flip: -1;
 }
 
 :host::backdrop {
@@ -33,8 +43,8 @@
   flex-direction: column;
   height: 100%;
   background: var(--yogurt);
-  box-shadow: -40px 0 80px -40px rgb(0 0 0 / 0.6);
-  transform: translateX(104%);
+  box-shadow: calc(-40px * var(--flip)) 0 80px -40px rgb(0 0 0 / 0.6);
+  transform: translateX(calc(104% * var(--flip)));
   transition: transform 560ms var(--ease-drawer);
 }
 
@@ -50,13 +60,13 @@
   align-items: center;
   gap: var(--space-14);
   height: 92px;
-  padding: 0 var(--space-20) 0 var(--space-24);
+  padding-block: 0;
+  padding-inline: var(--space-24) var(--space-20);
 
   &::after {
     content: '';
     position: absolute;
-    left: var(--space-24);
-    right: var(--space-24);
+    inset-inline: var(--space-24);
     bottom: 0;
     height: 1px;
     background: rgb(190 156 99 / 0.55);
@@ -73,7 +83,7 @@
 
 .titles {
   min-width: 0;
-  margin-right: auto;
+  margin-inline-end: auto;
 
   h2 {
     overflow: hidden;
@@ -141,7 +151,7 @@
 // The back arrow folds out beside the seal in checkout only.
 .back {
   width: 0;
-  margin-left: -12px;
+  margin-inline-start: -12px;
   border-width: 0;
   opacity: 0;
   pointer-events: none;
@@ -153,13 +163,14 @@
 
 :host([data-view='checkout']) .back {
   width: 44px;
-  margin-left: -8px;
+  margin-inline-start: -8px;
   border-width: 1px;
   opacity: 1;
   pointer-events: auto;
 }
 
 // ---------- Views: list → checkout → done, side by side ----------
+// The grid lays them out in reading order, so in RTL the next view is to the left.
 .views {
   --v: 0;
 
@@ -184,7 +195,7 @@
   padding: var(--space-8) var(--space-24) var(--space-40);
   overflow-y: auto;
   overscroll-behavior: contain;
-  transform: translateX(calc(var(--v) * -100%));
+  transform: translateX(calc(var(--v) * -100% * var(--flip)));
   transition: transform 560ms var(--ease-drawer);
 
   &:focus {
@@ -292,10 +303,11 @@
   color: var(--ink-2);
 }
 
-// Honeypot: off-screen for people, still in the form for bots.
+// Honeypot: off-screen for people, still in the form for bots. Pushed out past the
+// inline start, where it can never add scrollable overflow in either direction.
 .trap {
   position: absolute;
-  left: -10000px;
+  inset-inline-start: -10000px;
   width: 1px;
   height: 1px;
   overflow: hidden;
@@ -334,6 +346,12 @@
 
 .done__text {
   color: var(--ink-2);
+
+  // The guest's phone number: kept as one LTR run inside RTL text.
+  strong {
+    unicode-bidi: isolate;
+    direction: ltr;
+  }
 }
 
 .done__email {
@@ -346,7 +364,7 @@
   padding: 0;
   border-top: 1px solid var(--ink-line);
   list-style: none;
-  text-align: left;
+  text-align: start;
 
   li {
     display: flex;
@@ -359,6 +377,9 @@
   .num {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    // "45 lei" stays one Latin run inside RTL text.
+    unicode-bidi: isolate;
+    direction: ltr;
   }
 }
 
@@ -423,11 +444,11 @@
 
   .head {
     height: 76px;
-    padding: 0 var(--space-14) 0 18px;
+    padding-block: 0;
+    padding-inline: 18px var(--space-14);
 
     &::after {
-      left: 18px;
-      right: 18px;
+      inset-inline: 18px;
     }
   }
 

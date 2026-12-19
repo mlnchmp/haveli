@@ -6,7 +6,7 @@ import { LanguageService } from '../../core/language.service';
 import { Jaali } from '../../shared/ui/jaali/jaali';
 import { LanguageSwitch } from '../../shared/ui/language-switch/language-switch';
 import { Logo } from '../../shared/ui/logo/logo';
-import { LEGAL, LegalDoc } from './legal-content';
+import { LEGAL, LegalDoc, legalLang } from './legal-content';
 
 /**
  * The privacy policy (/privacy) or the order terms (/terms), in the visitor's language.
@@ -28,7 +28,11 @@ export class LegalPage {
   protected readonly company = COMPANY;
   /** 021 211 03 90 → tel:+40212110390 */
   protected readonly tel = `tel:+40${COMPANY.phone.replace(/\D/g, '').slice(1)}`;
-  protected readonly text = computed(() => LEGAL[this.doc()][this.language.current()]);
+  /** The language the document is shown in: the visitor's, or English if it doesn't exist in theirs. */
+  protected readonly textLang = computed(() => legalLang(this.language.current()));
+  /** Shown in English to a visitor reading another language: the text is marked up as English, left to right. */
+  protected readonly inEnglishOnly = computed(() => this.textLang() !== this.language.current());
+  protected readonly text = computed(() => LEGAL[this.doc()][this.textLang()]);
   /** The other document, linked at the end. */
   protected readonly other = computed(() => (this.doc() === 'privacy' ? '/terms' : '/privacy'));
   private readonly document = inject(DOCUMENT);

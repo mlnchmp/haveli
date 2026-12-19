@@ -1,3 +1,5 @@
+import type { Lang } from '../core/languages';
+
 /** What the guest fills in on the table-request form. */
 export interface ReservationDetails {
   name: string;
@@ -15,7 +17,7 @@ export interface ReservationDetails {
 
 /** The JSON posted to the worker's `/api/reservation`. */
 export interface ReservationRequest extends ReservationDetails {
-  lang: 'en' | 'ro';
+  lang: Lang;
   /** Cloudflare Turnstile token proving a person filled in the form. */
   token: string;
   /** Honeypot field, hidden from people: anything in it marks the request as a bot. */

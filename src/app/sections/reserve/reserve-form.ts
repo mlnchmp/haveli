@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18n } from '../../core/i18n/i18n.service';
+import { LANGUAGES } from '../../core/languages';
 import { ORDER_CONFIG } from '../../order/order.config';
 import { EMAIL_PATTERN, isPhone } from '../../order/order.rules';
 import {
@@ -252,7 +253,7 @@ export class ReserveForm {
   }
 
   private longDate(date: string): string {
-    return new Intl.DateTimeFormat(this.lang() === 'ro' ? 'ro-RO' : 'en-GB', {
+    return new Intl.DateTimeFormat(LANGUAGES[this.lang()].locale, {
       timeZone: 'UTC',
       weekday: 'long',
       day: 'numeric',

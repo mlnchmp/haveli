@@ -169,6 +169,8 @@ export const en = {
     phone: 'Phone',
     other: { privacy: 'Read our order terms', terms: 'Read our privacy policy' },
     toTop: 'Back to top',
+    englishOnly:
+      'Our privacy policy and order terms are legal documents, so they’re available in English and Romanian only. Shown here in English.',
   },
 
   dish: {

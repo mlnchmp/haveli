@@ -6,11 +6,15 @@ import { MenuCategory, MenuItem, MenuSection } from './menu.model';
 
 /** Name and description in the given language; English when a translation is missing. */
 function localize<T extends MenuItem | MenuCategory>(entry: T, lang: Lang): T {
-  const ro = lang === 'ro' ? entry.ro : undefined;
-  if (!ro) {
+  const local = entry.translations[lang];
+  if (!local) {
     return entry;
   }
-  return { ...entry, name: ro.name || entry.name, description: ro.description || entry.description };
+  return {
+    ...entry,
+    name: local.name || entry.name,
+    description: local.description || entry.description,
+  };
 }
 
 /** Served from `public/data/`. */
@@ -19,7 +23,7 @@ export const CATEGORIES_CSV_URL = 'data/categories.csv';
 
 /**
  * Loads the restaurant menu from the CSV files once per app and exposes it as signals.
- * Names and descriptions follow the visitor's language (`name_ro` / `description_ro`).
+ * Names and descriptions follow the visitor's language (`name_<lang>` / `description_<lang>`).
  *
  * ```ts
  * private readonly menu = inject(MenuService);
@@ -85,7 +89,7 @@ export class MenuService {
     const byId = new Map(known.map((c) => [c.id, c]));
     const extra = this.categories()
       .filter((id) => !byId.has(id))
-      .map((id): MenuCategory => ({ id, name: nameFromSlug(id), description: '', kind: 'food' }));
+      .map((id): MenuCategory => ({ id, name: nameFromSlug(id), description: '', translations: {}, kind: 'food' }));
     return [...known, ...extra]
       .map((category) => ({
         ...category,

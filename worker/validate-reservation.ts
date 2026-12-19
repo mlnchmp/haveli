@@ -1,10 +1,11 @@
+import { isLang, type Lang } from '../src/app/core/languages';
 import { EMAIL_PATTERN, isPhone } from '../src/app/order/order.rules';
 import { MAX_GUESTS, RESERVE_LIMITS, SEATINGS } from '../src/app/reserve/reserve.rules';
 import { clean } from './validate';
 
 /** A table request that passed every shape check, with its text cleaned. */
 export interface ValidReservation {
-  lang: 'en' | 'ro';
+  lang: Lang;
   name: string;
   phone: string;
   email: string;
@@ -33,7 +34,7 @@ export function validateReservation(body: unknown): ReservationValidation {
     return { ok: false, bot: true };
   }
 
-  const lang = b['lang'] === 'ro' ? 'ro' : b['lang'] === 'en' ? 'en' : null;
+  const lang = isLang(b['lang']) ? b['lang'] : null;
   const name = clean(b['name'], RESERVE_LIMITS.name);
   const phone = clean(b['phone'], RESERVE_LIMITS.phone);
   const email = clean(b['email'], RESERVE_LIMITS.email)?.toLowerCase() ?? null;

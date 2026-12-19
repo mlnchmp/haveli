@@ -67,6 +67,26 @@ starters,Starters,To start.,Aperitive,Pentru început.,food
     expect(service.sections()[0].name).toBe('Starters');
   });
 
+  it('reads every language from its own name_<lang> / description_<lang> columns', async () => {
+    await respond(
+      `category,item,name,description,name_ar,description_ar,name_hi,price_ron
+starters,vegetable-samosa,Vegetable samosa,Flaky pastry,سمبوسة الخضار,معجنات هشة,सब्ज़ी समोसा,28
+`,
+      `id,name,description,name_ur,kind
+starters,Starters,To start.,اسٹارٹرز,food
+`,
+    );
+    const language = TestBed.inject(LanguageService);
+
+    language.set('ar');
+    expect(service.items()[0]).toMatchObject({ name: 'سمبوسة الخضار', description: 'معجنات هشة' });
+    language.set('hi');
+    // No Hindi description: the English one stands in.
+    expect(service.items()[0]).toMatchObject({ name: 'सब्ज़ी समोसा', description: 'Flaky pastry' });
+    language.set('ur');
+    expect(service.sections()[0]).toMatchObject({ name: 'اسٹارٹرز', description: 'To start.' });
+  });
+
   it('is empty and loading before the CSV arrives', async () => {
     TestBed.tick();
     expect(service.isLoading()).toBe(true);

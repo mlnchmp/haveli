@@ -1,5 +1,6 @@
 import { DELIVERY_MINIMUM } from '../src/app/order/order.rules';
 import type { OrderErrorCode, OrderResponse } from '../src/app/order/order.model';
+import { emailLang } from './email/copy';
 import { customerEmail } from './email/customer';
 import { kitchenEmail } from './email/kitchen';
 import type { EmailOrder } from './email/order-email';
@@ -53,7 +54,12 @@ async function handleOrder(request: Request, env: Env): Promise<Response> {
 
   // 5. Email the kitchen (must succeed), then the guest (best effort).
   const ref = makeRef('HV');
-  const email: EmailOrder = { ...order, ref, lines: priced.lines, total: priced.total, placedAt: new Date() };
+  // The emails name the dishes in the language they're written in (the guest's, or
+  // English, see `emailLang`), so the kitchen never gets dish names it can't read.
+  const mailLang = emailLang(order.lang);
+  const mailed = mailLang === order.lang ? priced : await price(env, request, order.items, mailLang);
+  const lines = mailed.ok ? mailed.lines : priced.lines;
+  const email: EmailOrder = { ...order, ref, lines, total: priced.total, placedAt: new Date() };
   const kitchenLang = env.KITCHEN_LANG === 'ro' ? 'ro' : 'en';
   const sent = await deliver(env, request, {
     ref,

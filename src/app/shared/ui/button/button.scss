@@ -135,13 +135,15 @@ $frame-cut: 7px;
   transition: translate 520ms var(--ease-out);
 }
 
-// Two stacked copies of the label; letters roll from the first to the second.
+// Two stacked copies of the label; letters roll from the first to the second. The
+// mask's room above and below the letters grows for taller scripts (--mask-pad, see
+// _scripts.scss) so Urdu and Hindi letters aren't clipped.
 .roll {
   position: relative;
   display: inline-block;
   overflow: hidden;
-  padding: 0.12em 0;
-  margin: -0.12em 0;
+  padding: var(--mask-pad, 0.12em) 0;
+  margin: calc(-1 * var(--mask-pad, 0.12em)) 0;
 }
 
 .row {
@@ -156,17 +158,19 @@ $frame-cut: 7px;
 
   & + .row {
     position: absolute;
-    left: 0;
-    top: 0.12em;
+    inset-inline-start: 0;
+    top: var(--mask-pad, 0.12em);
     color: var(--fg2);
 
     span {
-      transform: translateY(115%);
+      // Out of sight below the mask; a taller mask (Urdu, Hindi) needs it further away.
+      transform: translateY(calc(115% + 2 * (var(--mask-pad, 0.12em) - 0.12em)));
     }
   }
 }
 
-// Icon in a brass ring; a second copy waits off to the left.
+// Icon in a brass ring; a second copy waits off behind it (to the left, or to the
+// right on a right-to-left page) and slides through on hover.
 .ico {
   position: relative;
   display: grid;
@@ -195,6 +199,10 @@ $frame-cut: 7px;
   > * + * {
     transform: translateX(-180%);
   }
+
+  :host-context([dir='rtl']) & > * + * {
+    transform: translateX(180%);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -209,7 +217,7 @@ $frame-cut: 7px;
     }
 
     .row:first-child span {
-      transform: translateY(-115%);
+      transform: translateY(calc(-115% - 2 * (var(--mask-pad, 0.12em) - 0.12em)));
     }
 
     .row + .row span {
@@ -223,6 +231,10 @@ $frame-cut: 7px;
 
     .ico > :first-child {
       transform: translateX(180%);
+    }
+
+    :host-context([dir='rtl']) & .ico > :first-child {
+      transform: translateX(-180%);
     }
 
     .ico > * + * {

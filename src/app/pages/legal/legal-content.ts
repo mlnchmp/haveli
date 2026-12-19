@@ -248,7 +248,16 @@ const termsRo: LegalText = {
   ],
 };
 
-export const LEGAL: Record<LegalDoc, Record<Lang, LegalText>> = {
+/**
+ * The languages the legal texts exist in. They bind the company, so they are written
+ * (and reviewed) by people, not machine translated: every other language shows the
+ * English text, with a note saying why.
+ */
+export type LegalLang = 'en' | 'ro';
+
+export const legalLang = (lang: Lang): LegalLang => (lang === 'ro' ? 'ro' : 'en');
+
+export const LEGAL: Record<LegalDoc, Record<LegalLang, LegalText>> = {
   privacy: { en: privacyEn, ro: privacyRo },
   terms: { en: termsEn, ro: termsRo },
 };

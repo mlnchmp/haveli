@@ -5,8 +5,9 @@
   position: relative;
   display: block;
   height: 640px;
-  // Room for the offset crimson frame.
-  margin: 0 14px 14px 0;
+  // Room for the offset crimson frame (on the trailing side, so it mirrors).
+  margin-block: 0 14px;
+  margin-inline: 0 14px;
 }
 
 .viewport {
@@ -21,8 +22,14 @@
   position: absolute;
   inset: 0;
   border: 1px solid var(--crimson);
-  transform: translate(14px, 14px);
+  transform: translate(calc(14px * var(--frame-dir, 1)), 14px);
   pointer-events: none;
+}
+
+// The frame follows the page; the map, pin, zoom controls and card do not
+// (they are map chrome, and location-map.ts pads fitBounds for their sides).
+:host-context([dir='rtl']) .frame {
+  --frame-dir: -1;
 }
 
 // ---------- The seal pin (MapLibre positions it; we only style it) ----------
@@ -221,7 +228,8 @@
   gap: var(--space-14);
   align-items: flex-start;
   max-width: 300px;
-  padding: var(--space-16) var(--space-20) var(--space-16) var(--space-16);
+  padding-block: var(--space-16);
+  padding-inline: var(--space-16) var(--space-20);
   background: var(--yogurt-hi);
   color: var(--ink);
   border: 1px solid var(--ink-line);

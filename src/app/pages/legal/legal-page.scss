@@ -71,6 +71,19 @@ h1 {
   letter-spacing: -0.756px;
 }
 
+// Shown in Urdu, Hindi and Arabic: says why the text below is in English.
+.notice {
+  max-width: 40em;
+  margin-top: var(--space-20);
+  padding: 12px 16px;
+  border: 1px solid rgb(190 156 99 / 0.45);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 6px;
+  background: rgb(190 156 99 / 0.08);
+  color: var(--on-dark);
+  font: 400 16px / 1.6 var(--text);
+}
+
 .lead {
   @include type.text-intro;
   max-width: 36em;
@@ -104,7 +117,7 @@ h1 {
 .contents {
   position: sticky;
   top: 32px;
-  border-left: 1px solid var(--ink-line);
+  border-inline-start: 1px solid var(--ink-line);
 
   ol {
     margin: 0;
@@ -115,7 +128,8 @@ h1 {
   a {
     display: flex;
     gap: 10px;
-    padding: 8px 0 8px 20px;
+    padding-block: 8px;
+    padding-inline: 20px 0;
     color: var(--ink-2);
     font: 500 15px / 1.35 var(--text);
     text-decoration: none;
@@ -134,7 +148,8 @@ h1 {
 
 .contents__title {
   @include type.text-count;
-  padding: 0 0 8px 20px;
+  padding-block: 0 8px;
+  padding-inline: 20px 0;
   color: var(--ink-2);
   letter-spacing: 0.12em;
   text-transform: uppercase;

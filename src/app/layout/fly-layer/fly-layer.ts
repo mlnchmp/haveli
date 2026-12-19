@@ -96,11 +96,13 @@ export class FlyLayer {
       return done();
     }
 
-    // The fab's tiffin sits at its left end; elsewhere aim for the centre.
+    // The fab's tiffin sits at its start end (left, or right in Arabic and Urdu);
+    // elsewhere aim for the centre.
     const to = target.getBoundingClientRect();
+    const rtl = getComputedStyle(target).direction === 'rtl';
     const x0 = from.left + from.width / 2;
     const y0 = from.top + from.height / 2;
-    const x1 = target.dataset['basketTarget'] === 'fab' ? to.left + 34 : to.left + to.width / 2;
+    const x1 = target.dataset['basketTarget'] === 'fab' ? (rtl ? to.right - 34 : to.left + 34) : to.left + to.width / 2;
     const y1 = to.top + to.height / 2;
     const cx = (x0 + x1) / 2 + (x1 > x0 ? -60 : 60);
     const cy = Math.min(y0, y1) - 160;

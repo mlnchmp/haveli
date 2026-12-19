@@ -41,6 +41,14 @@ a {
   color: inherit;
 }
 
+// A phone number is groups of digits: inside RTL text the bidi algorithm would
+// put the groups in reverse order ("90 03 211 021"). Links that show the number
+// keep it as one LTR run; ones with an icon and words ("Call us") follow the page.
+a[href^='tel:']:not(:has(app-icon)) {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
 button {
   font: inherit;
   color: inherit;

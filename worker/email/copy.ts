@@ -51,7 +51,7 @@ const EN = {
     noNotes: 'No notes.',
     placed: 'Placed',
     language: 'Guest’s language',
-    languages: { en: 'English', ro: 'Romanian' },
+    languages: { en: 'English', ro: 'Romanian', ur: 'Urdu', hi: 'Hindi', ar: 'Arabic' },
     map: 'Open in Google Maps',
     reply: 'Reply to this email to write to the guest.',
   },
@@ -108,10 +108,18 @@ const RO: EmailCopy = {
     noNotes: 'Fără note.',
     placed: 'Plasată',
     language: 'Limba clientului',
-    languages: { en: 'engleză', ro: 'română' },
+    languages: { en: 'engleză', ro: 'română', ur: 'urdu', hi: 'hindi', ar: 'arabă' },
     map: 'Deschide în Google Maps',
     reply: 'Răspunde la acest email ca să-i scrii clientului.',
   },
 };
 
-export const EMAIL_COPY: Record<'en' | 'ro', EmailCopy> = { en: EN, ro: RO };
+export type EmailLang = 'en' | 'ro';
+
+export const EMAIL_COPY: Record<EmailLang, EmailCopy> = { en: EN, ro: RO };
+
+/**
+ * The language a guest's email is written in: theirs if the emails have it, English
+ * otherwise (Urdu, Hindi and Arabic guests get English emails for now).
+ */
+export const emailLang = (lang: string): EmailLang => (lang === 'ro' ? 'ro' : 'en');

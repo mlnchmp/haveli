@@ -3,6 +3,9 @@
 
 .maplibregl-map {
   font: 400 13px/1.4 var(--text);
+  // Geography never mirrors: MapLibre places markers, controls and the
+  // attribution in physical pixels, so the map stays LTR on RTL pages.
+  direction: ltr;
 }
 
 // The canvas takes keyboard focus for arrow-key panning.

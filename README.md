@@ -1,7 +1,7 @@
 # Haveli
 
-The website for Haveli, an Indian restaurant in Bucharest. It shows the menu (in English
-and Romanian), takes delivery and collection orders and table requests, and emails each
+The website for Haveli, an Indian restaurant in Bucharest. It shows the menu (in English,
+Romanian, Urdu, Hindi and Arabic), takes delivery and collection orders and table requests, and emails each
 one to the restaurant with a confirmation to the guest.
 
 - **Site:** Angular 22 (`src/`), built into `dist/haveli/browser`.
@@ -22,7 +22,8 @@ How orders are protected, and local email previews: see [`worker/README.md`](wor
 4. [Production settings (secrets)](#production-settings-secrets)
 5. [When the real domain arrives](#when-the-real-domain-arrives)
 6. [Troubleshooting orders](#troubleshooting-orders)
-7. [Other things you might change](#other-things-you-might-change)
+7. [Languages](#languages)
+8. [Other things you might change](#other-things-you-might-change)
 
 ---
 
@@ -39,7 +40,7 @@ The site and the order worker both read the same `menu.csv`, so a price you chan
 also the price charged. The browser never sends prices; the worker re-prices every order.
 
 You can edit both in Excel, LibreOffice or Google Sheets. **Save as CSV (UTF-8)** so the
-Romanian letters (ă, î, ș, ț) survive. Then [deploy](#deploying) by committing and pushing.
+Romanian letters (ă, î, ș, ț) and the Urdu, Hindi and Arabic text survive. Then [deploy](#deploying) by committing and pushing.
 
 ### `menu.csv` columns
 
@@ -54,6 +55,8 @@ Columns are matched by their header name, so their order doesn't matter.
 | `description`    |          | `Marinated boneless chicken…` | English description.                                                                                                                                                                                                                                                                                 |
 | `name_ro`        |          | `Pui tikka`                   | Romanian name. If empty, the English one is shown.                                                                                                                                                                                                                                                   |
 | `description_ro` |          | `Pui dezosat marinat…`        | Romanian description.                                                                                                                                                                                                                                                                                |
+| `name_ur`, `name_hi`, `name_ar` |  | `چکن تکہ`             | Urdu, Hindi and Arabic names. If empty, the English one is shown.                                                                                                                                                                                                                                    |
+| `description_ur`, `description_hi`, `description_ar` | | | Urdu, Hindi and Arabic descriptions. If empty, the English one is shown.                                                                                                                                                                                                                  |
 | `pieces`         |          | `2`                           | Shown as "2 pieces". Leave empty if not relevant.                                                                                                                                                                                                                                                    |
 | `weight_g`       |          | `200`                         | Grams.                                                                                                                                                                                                                                                                                               |
 | `volume_ml`      |          | `330`                         | Millilitres (drinks).                                                                                                                                                                                                                                                                                |
@@ -76,7 +79,7 @@ Spreadsheet programs do this for you when saving as CSV.
   Dishes appear within their section in the same order as in the file.
 - **Remove a dish for good:** delete its row. Also search `src/app/order/pairings.ts` and
   `src/app/order/order.config.ts` (`suggestions`) for its id and remove it there.
-- **Rename a dish:** change `name` / `name_ro`, **not** `item`. The `item` id is used by the
+- **Rename a dish:** change `name` / `name_ro` (and the other languages), **not** `item`. The `item` id is used by the
   "Goes well with" pairings (`src/app/order/pairings.ts`), the suggestions list in
   `src/app/order/order.config.ts`, and baskets guests have saved in their browser.
 
@@ -89,6 +92,7 @@ Spreadsheet programs do this for you when saving as CSV.
 | `description`    |          | `From the tandoor…` | Line under the heading.                             |
 | `name_ro`        |          | `Aperitive`         | Romanian heading.                                   |
 | `description_ro` |          |                     | Romanian line under the heading.                    |
+| `name_ur` … `description_ar` |   |                     | Same for Urdu (`ur`), Hindi (`hi`), Arabic (`ar`).  |
 | `kind`           |          | `food` / `drinks`   | Which part of the menu it belongs to. Empty = food. |
 
 - **Sections appear in the order of the rows in this file.** Move a row to move the section.
@@ -285,6 +289,30 @@ Resend's own log of every email it sent or refused: <https://resend.com/emails>.
 
 ---
 
+## Languages
+
+The site is in English, Romanian, Urdu, Hindi and Arabic. Visitors pick a language in the
+navbar (it's remembered if they accept the cookie banner), or a link can set it with
+`?lang=ar` (`en`, `ro`, `ur`, `hi`, `ar`).
+
+- **Urdu and Arabic read right to left.** The whole page mirrors: `<html dir="rtl">`
+  is set for them, and the styles use logical properties (`margin-inline-start`, not
+  `margin-left`). When you add styles, use the logical ones, or check the page with
+  `?lang=ar` afterwards.
+- **Fonts:** Hindi uses the brand fonts (they include Devanagari). Arabic uses Amiri
+  and Noto Naskh Arabic; Urdu uses Gulzar and Noto Nastaliq Urdu. Each downloads only for
+  visitors reading that language.
+- **Spacing:** Urdu and Arabic letters join, so letter-spacing is switched off for them
+  (and for Hindi). Urdu titles and paragraphs get extra line height. All of this is
+  in `src/styles/_scripts.scss`.
+- **Translations** were written by AI and should be read by a native speaker before
+  launch, especially the dish descriptions (allergen-relevant).
+- **Not translated on purpose:** the privacy policy and order terms are shown in English
+  to Urdu, Hindi and Arabic visitors (with a note saying why), and the order and
+  table-request emails are in English for them.
+- **New text:** add the key to `en.ts` first; the other files must have the same keys or
+  the build fails.
+
 ## Other things you might change
 
 | What                                                                          | Where                                                                                                                                                                                 |
@@ -294,7 +322,8 @@ Resend's own log of every email it sent or refused: <https://resend.com/emails>.
 | Company details (footer, privacy policy, terms)                               | `src/app/core/company.ts`                                                                                                                                                             |
 | Privacy policy and order terms (`/privacy`, `/terms`)                         | `src/app/pages/legal/legal-content.ts`                                                                                                                                                |
 | Security headers (Content-Security-Policy etc.)                               | `public/_headers`: add any new outside service here or the browser blocks it                                                                                                          |
-| All site text (English / Romanian)                                            | `src/app/core/i18n/en.ts`, `src/app/core/i18n/ro.ts`                                                                                                                                  |
+| All site text                                                                 | `src/app/core/i18n/`: `en.ts` (the source), `ro.ts`, `ur.ts`, `hi.ts`, `ar.ts`                                                                                                        |
+| Languages (picker order, names, direction, date format)                       | `src/app/core/languages.ts`; per-script fonts and spacing in `src/styles/_scripts.scss`                                                                                               |
 | Delivery minimum, max quantities, order times                                 | `src/app/order/order.rules.ts` (used by the site and the worker)                                                                                                                      |
 | Phone number shown when ordering fails                                        | `src/app/order/order.config.ts` (and the text in the i18n files)                                                                                                                      |
 | "Goes well with" pairings                                                     | `src/app/order/pairings.ts`                                                                                                                                                           |
@@ -308,5 +337,4 @@ Resend's own log of every email it sent or refused: <https://resend.com/emails>.
 ### TODO'S 
 
 - Fix tiny issues with spacing when Romanian language is selected
-- Add Urdu, Hindi and Arabic as additional website languages
 

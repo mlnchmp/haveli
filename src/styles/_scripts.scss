@@ -1,0 +1,75 @@
+// Per-language typography. `<html lang dir>` is set by LanguageService; anything can
+// also carry its own `lang` (the language picker's names, the English legal text on an
+// Arabic page), so these follow each element's language, not just the page's.
+//
+// The brand faces (Rozha One, Mukta) cover Latin and Devanagari, so English, Romanian
+// and Hindi share them. Arabic and Urdu swap both families: their fallbacks keep
+// Mukta, so Latin bits inside them (prices, "Haveli", street names) stay on brand.
+
+:lang(ar) {
+  --display: 'Amiri', 'Rozha One', Georgia, serif;
+  --text: 'Noto Naskh Arabic', 'Mukta', 'Segoe UI', system-ui, sans-serif;
+}
+
+:lang(ur) {
+  --display: 'Gulzar', 'Noto Nastaliq Urdu', 'Rozha One', Georgia, serif;
+  --text: 'Noto Nastaliq Urdu', 'Mukta', 'Segoe UI', system-ui, sans-serif;
+}
+
+// Back to the brand faces inside an Arabic or Urdu page (same values as _tokens.scss).
+:is(:lang(en), :lang(ro), :lang(hi)) {
+  --display: 'Rozha One', 'Iowan Old Style', Georgia, serif;
+  --text: 'Mukta', 'Segoe UI', system-ui, sans-serif;
+}
+
+// Room animation masks leave around letters (split titles, rolling button labels).
+// Devanagari's vowel signs rise above the top line, Naskh has tall ascenders, and
+// Nastaliq slopes far above and below the line.
+:lang(hi) {
+  --mask-pad: 0.24em;
+  --mask-pad-top: 0.16em;
+}
+
+:lang(ar) {
+  --mask-pad: 0.3em;
+  --mask-pad-top: 0.2em;
+}
+
+:lang(ur) {
+  --mask-pad: 0.6em;
+  --mask-pad-top: 0.4em;
+}
+
+// Line spacing. The site's titles are set tight (line-height 1 to 1.05), which suits
+// Rozha One. Nastaliq slopes each word down to the left and stacks far above and
+// below the line, so Urdu titles need about half a line more or the lines collide.
+// One rule here instead of one per component; !important because components set
+// their own line-height with higher specificity.
+:lang(ur) :is(h1, h2, h3, h4) {
+  line-height: 1.55 !important;
+}
+
+// Running Urdu text needs far more room between lines than Latin does.
+:lang(ur) p {
+  line-height: 1.95 !important;
+}
+
+// A family is resolved where it's declared, so an element that switches language
+// must declare it again for its text to follow. Zero specificity: components that set
+// their own family (headings in the display face) still win.
+:where(body [lang]) {
+  font-family: var(--text);
+}
+
+// Arabic and Urdu letters join, and Devanagari hangs its letters from one top line:
+// any letter-spacing pulls them apart.
+body :is(:lang(ar), :lang(ur), :lang(hi)) {
+  letter-spacing: normal !important;
+}
+
+// ---------- Right to left ----------
+// "Forward" points left on a right-to-left page: the arrow is mirrored. (Other icons
+// are symmetric or, like the phone and the chilli, aren't about direction.)
+[dir='rtl'] app-icon[data-name='arrow'] svg {
+  scale: -1 1;
+}

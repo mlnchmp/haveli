@@ -1,6 +1,7 @@
 import { parseMenuCsv } from '../src/app/menu/menu-csv.parser';
 import type { MenuItem } from '../src/app/menu/menu.model';
 import type { BasketLine } from '../src/app/order/order.model';
+import type { Lang } from '../src/app/core/languages';
 import type { Env } from './env';
 
 /** The live menu, read from the site's own menu.csv (the same file the site shows). */
@@ -22,7 +23,7 @@ export async function price(
   env: Env,
   request: Request,
   items: readonly { id: string; qty: number }[],
-  lang: 'en' | 'ro',
+  lang: Lang,
 ): Promise<Priced> {
   const menu = await loadMenu(env, request);
   const lines: BasketLine[] = [];
@@ -31,7 +32,7 @@ export async function price(
     if (!item || !item.available) {
       return { ok: false };
     }
-    const name = (lang === 'ro' && item.ro?.name) || item.name;
+    const name = item.translations[lang]?.name || item.name;
     lines.push({ id, name, price: item.priceRon, qty });
   }
   const total = Math.round(lines.reduce((sum, l) => sum + l.price * l.qty, 0) * 100) / 100;

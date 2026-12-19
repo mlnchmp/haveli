@@ -11,7 +11,7 @@
 
 .band {
   position: absolute;
-  left: -10vw;
+  inset-inline-start: -10vw;
   top: 50%;
   translate: 0 -50%;
 }

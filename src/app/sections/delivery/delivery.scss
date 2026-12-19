@@ -2,6 +2,9 @@
 @use 'typography' as type;
 
 :host {
+  // The bloom sits behind the map, which swaps sides in RTL.
+  --bloom-x: 78%;
+
   position: relative;
   display: block;
   padding: var(--padt) 0 calc(var(--padb) + var(--bar));
@@ -15,8 +18,12 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(50% 60% at 78% 50%, rgb(166 28 46 / 0.55), transparent 70%);
+    background: radial-gradient(50% 60% at var(--bloom-x) 50%, rgb(166 28 46 / 0.55), transparent 70%);
   }
+}
+
+:host-context([dir='rtl']) {
+  --bloom-x: 22%;
 }
 
 .grid {
@@ -76,8 +83,8 @@
   }
 
   div + div {
-    padding-left: var(--space-20);
-    border-left: 1px solid rgb(190 156 99 / 0.45);
+    padding-inline-start: var(--space-20);
+    border-inline-start: 1px solid rgb(190 156 99 / 0.45);
   }
 
   dt {
@@ -91,8 +98,15 @@
     font-variant-numeric: tabular-nums;
     color: var(--yogurt);
 
+    // "120 lei", "12–22 h": Latin figures and units, kept in order in RTL
+    // (an unisolated "12–22" would show as "22–12").
+    .num {
+      unicode-bidi: isolate;
+      direction: ltr;
+    }
+
     small {
-      margin-left: 5px;
+      margin-inline-start: 5px;
       font: 500 15px/1 var(--text);
       color: var(--gold);
     }
@@ -131,7 +145,7 @@
 .phone {
   width: 15px;
   height: 15px;
-  margin-right: var(--space-8);
+  margin-inline-end: var(--space-8);
   vertical-align: -2px;
 }
 
@@ -167,7 +181,8 @@
   gap: var(--space-16);
   min-width: 188px;
   height: 58px;
-  padding: 0 var(--space-16) 0 var(--space-20);
+  padding-block: 0;
+  padding-inline: var(--space-20) var(--space-16);
   border-radius: 12px;
   background: var(--app-bg);
   color: var(--app-fg);
@@ -191,7 +206,7 @@
     box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.6);
 
     .app__arrow {
-      translate: 2px -2px;
+      translate: calc(2px * var(--arrow-dir, 1)) -2px;
     }
   }
 
@@ -233,6 +248,13 @@
   height: 16px;
   rotate: -45deg;
   transition: translate 220ms var(--ease-out);
+}
+
+// In RTL the arrow icon itself is mirrored (see icon.ts), so it turns the
+// other way to point up-left, and nudges that way on hover.
+:host-context([dir='rtl']) .app__arrow {
+  --arrow-dir: -1;
+  rotate: 45deg;
 }
 
 .apps__note {
@@ -286,7 +308,7 @@
   }
 
   .facts div + div {
-    padding-left: var(--space-12);
+    padding-inline-start: var(--space-12);
   }
 
   .facts dt {

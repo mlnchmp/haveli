@@ -12,6 +12,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { matches, REDUCED_MOTION } from '../../core/media';
+import { railOffset } from '../../shared/ui/rail-offset';
 import { MenuItem, MenuSection } from '../../menu/menu.model';
 import { MenuService } from '../../menu/menu.service';
 import { NUTRITION_PDF } from '../../menu/nutrition';
@@ -119,7 +120,7 @@ export class Menu {
       }
       const isRail = getComputedStyle(rail).flexDirection === 'row';
       if (isRail && rail.scrollWidth > rail.clientWidth) {
-        rail.scrollTo({ left: item.offsetLeft - 24, behavior });
+        rail.scrollBy({ left: railOffset(rail, item), behavior });
       } else if (!isRail && rail.scrollHeight > rail.clientHeight) {
         const top = item.offsetTop - rail.scrollTop;
         if (top < 0 || top + item.offsetHeight > rail.clientHeight) {

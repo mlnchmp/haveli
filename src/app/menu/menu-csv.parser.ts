@@ -1,12 +1,15 @@
+import { Lang, LANGS } from '../core/languages';
 import { isAllergen, sortAllergens } from './allergens';
 import { MenuCategory, MenuItem, Translation } from './menu.model';
+
+/** The languages other than English, which has the plain `name` / `description` columns. */
+const TRANSLATED = LANGS.filter((lang) => lang !== 'en');
+type TranslationColumn = `name_${Lang}` | `description_${Lang}`;
 
 const MENU_REQUIRED = ['category', 'item', 'price_ron'] as const;
 const MENU_OPTIONAL = [
   'name',
   'description',
-  'name_ro',
-  'description_ro',
   'pieces',
   'weight_g',
   'volume_ml',
@@ -15,24 +18,29 @@ const MENU_OPTIONAL = [
   'favourite',
   'available',
 ] as const;
-type MenuColumn = (typeof MENU_REQUIRED)[number] | (typeof MENU_OPTIONAL)[number];
+type MenuColumn = (typeof MENU_REQUIRED)[number] | (typeof MENU_OPTIONAL)[number] | TranslationColumn;
 
 const CATEGORY_REQUIRED = ['id', 'name'] as const;
 type CategoryColumn =
   | (typeof CATEGORY_REQUIRED)[number]
   | 'description'
-  | 'name_ro'
-  | 'description_ro'
+  | TranslationColumn
   | 'kind';
 
 /**
- * The Romanian text from the `name_ro` / `description_ro` columns, or undefined when
- * the row has none (the English text is used then).
+ * The row's text in each language from the `name_<lang>` / `description_<lang>`
+ * columns. A language the row has nothing for is left out (English is shown then).
  */
-function romanian(get: (column: 'name_ro' | 'description_ro') => string): Translation | undefined {
-  const name = get('name_ro');
-  const description = get('description_ro');
-  return name || description ? { name, description } : undefined;
+function translations(get: (column: TranslationColumn) => string): Partial<Record<Lang, Translation>> {
+  const found: Partial<Record<Lang, Translation>> = {};
+  for (const lang of TRANSLATED) {
+    const name = get(`name_${lang}`);
+    const description = get(`description_${lang}`);
+    if (name || description) {
+      found[lang] = { name, description };
+    }
+  }
+  return found;
 }
 
 /** `chicken-tikka` → `Chicken tikka`. */
@@ -66,7 +74,7 @@ export function parseMenuCsv(csv: string): MenuItem[] {
       category,
       name: get('name') || nameFromSlug(id),
       description: get('description'),
-      ro: romanian(get),
+      translations: translations(get),
       priceRon,
       pieces: toNumber(get('pieces'), 'pieces', 'menu.csv', line),
       weightG: toNumber(get('weight_g'), 'weight_g', 'menu.csv', line),
@@ -79,7 +87,7 @@ export function parseMenuCsv(csv: string): MenuItem[] {
   });
 }
 
-/** Parses categories.csv (`id,name,description,name_ro,description_ro,kind`). Kind defaults to food. */
+/** Parses categories.csv (`id,name,description,name_<lang>,description_<lang>,kind`). Kind defaults to food. */
 export function parseCategoriesCsv(csv: string): MenuCategory[] {
   return parseTable<CategoryColumn, MenuCategory>(csv, 'categories.csv', CATEGORY_REQUIRED, (get, line) => {
     const id = get('id');
@@ -90,7 +98,7 @@ export function parseCategoriesCsv(csv: string): MenuCategory[] {
       id,
       name: get('name') || nameFromSlug(id),
       description: get('description'),
-      ro: romanian(get),
+      translations: translations(get),
       kind: get('kind').toLowerCase() === 'drinks' ? 'drinks' : 'food',
     };
   });

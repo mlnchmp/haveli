@@ -124,11 +124,13 @@ export class Lightbox {
     }
     this.busy = true;
     const img = this.img;
+    // Which way "next" moves on screen: right-to-left in English, the reverse in Arabic and Urdu.
+    const side = getComputedStyle(img).direction === 'rtl' ? -dir : dir;
     if (!this.reduce) {
       await img.animate(
         [
           { opacity: 1, transform: 'none' },
-          { opacity: 0, transform: `translateX(${-dir * 40}px)` },
+          { opacity: 0, transform: `translateX(${-side * 40}px)` },
         ],
         { duration: 180, easing: 'ease-in', fill: 'forwards' },
       ).finished;
@@ -140,7 +142,7 @@ export class Lightbox {
     if (!this.reduce) {
       await img.animate(
         [
-          { opacity: 0, transform: `translateX(${dir * 40}px)` },
+          { opacity: 0, transform: `translateX(${side * 40}px)` },
           { opacity: 1, transform: 'none' },
         ],
         { duration: 320, easing: EASE_OUT },

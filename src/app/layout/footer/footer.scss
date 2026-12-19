@@ -69,6 +69,11 @@
       color var(--t-out) var(--ease-ui),
       background-size 260ms var(--ease-out);
 
+    // The underline grows from the reading start: the right edge in RTL.
+    :host-context([dir='rtl']) & {
+      background-position: 100% 100%;
+    }
+
     @include bp.hover {
       color: var(--yogurt);
       background-size: 100% 1px;
@@ -115,7 +120,8 @@
 }
 
 .legal {
-  // Company line, then the legal links, both on the left (clear of the basket button).
+  // Company line, then the legal links, both at the start (clear of the basket button,
+  // which sits at the inline end).
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-12);

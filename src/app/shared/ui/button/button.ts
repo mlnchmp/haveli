@@ -7,6 +7,7 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { hasJoinedScript } from '../../../core/languages';
 import { FINE_POINTER, matches, REDUCED_MOTION } from '../../../core/media';
 import { Icon, IconName } from '../icon/icon';
 import { Tiffin } from '../tiffin/tiffin';
@@ -44,7 +45,7 @@ export type ButtonVariant = 'crimson' | 'ghost' | 'cream' | 'line';
     <span class="in">
       <span class="roll" aria-hidden="true">
         @for (row of rows; track row) {
-          <span class="row">
+          <span class="row" [attr.dir]="joined() ? null : 'ltr'">
             @for (ch of chars(); track $index) {
               <span [style.--i]="$index">{{ ch }}</span>
             }
@@ -77,7 +78,18 @@ export class Button {
   readonly magnetic = input(false);
 
   protected readonly rows = [0, 1];
-  protected readonly chars = computed(() => [...this.label()].map((c) => (c === ' ' ? '\u00a0' : c)));
+  /**
+   * The label in pieces that roll one after another: letters, or whole words for
+   * Arabic, Urdu and Hindi, whose letters lose their joined shapes when split.
+   * Single letters are laid out as boxes in a row, which would run right to left on an
+   * Arabic or Urdu page and spell a Latin label backwards; the row is pinned to LTR then.
+   */
+  protected readonly joined = computed(() => hasJoinedScript(this.label()));
+  protected readonly chars = computed(() => {
+    const label = this.label();
+    const pieces = this.joined() ? label.split(/(\s+)/).filter(Boolean) : [...label];
+    return pieces.map((piece) => (/^\s+$/.test(piece) ? '\u00a0' : piece));
+  });
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly win = inject(DOCUMENT).defaultView;

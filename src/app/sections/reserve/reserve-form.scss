@@ -110,10 +110,11 @@ select:disabled {
   cursor: not-allowed;
 }
 
-// Honeypot: off-screen for people, still in the form for bots.
+// Honeypot: off-screen for people, still in the form for bots. Pushed toward the
+// inline start's far side, which never adds scrollable overflow in either direction.
 .trap {
   position: absolute;
-  left: -10000px;
+  inset-inline-start: -10000px;
   width: 1px;
   height: 1px;
   overflow: hidden;
@@ -191,9 +192,12 @@ select:disabled {
   line-height: 1.55;
   color: var(--ink-2);
 
+  // The guest's phone number: kept as one LTR run inside RTL text.
   strong {
     color: var(--ink);
     white-space: nowrap;
+    unicode-bidi: isolate;
+    direction: ltr;
   }
 }
 
