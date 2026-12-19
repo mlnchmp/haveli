@@ -298,6 +298,7 @@ Resend's own log of every email it sent or refused: <https://resend.com/emails>.
 | Delivery minimum, max quantities, order times                                 | `src/app/order/order.rules.ts` (used by the site and the worker)                                                                                                                      |
 | Phone number shown when ordering fails                                        | `src/app/order/order.config.ts` (and the text in the i18n files)                                                                                                                      |
 | "Goes well with" pairings                                                     | `src/app/order/pairings.ts`                                                                                                                                                           |
+| Glovo and Bolt Food links (delivery section)                                  | `DELIVERY_APPS` in `src/app/sections/delivery/delivery.ts`                                                                                                                            |
 | Email templates                                                               | `worker/email/` (table requests: `reservation-email.ts`, text in `reservation-copy.ts`)                                                                                               |
 | Table-request form (in the reserve section, under the ialoc button)           | `src/app/sections/reserve/reserve-form.*`; its text is `reserve.form` in the i18n files                                                                                               |
 | Table-request rules: seating times, party size, closed day, how far ahead     | `src/app/reserve/reserve.rules.ts` (used by the site and the worker)                                                                                                                  |
@@ -306,7 +307,6 @@ Resend's own log of every email it sent or refused: <https://resend.com/emails>.
 
 ### TODO'S 
 
-- In the Delivery section, mention the thrid-party delivery partners that Haveli has (Glovo, Bolt.. etc)
 - Fix tiny issues with spacing when Romanian language is selected
 - Add Urdu, Hindi and Arabic as additional website languages
 

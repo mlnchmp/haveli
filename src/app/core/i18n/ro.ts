@@ -248,6 +248,10 @@ export const ro: Messages = {
     call: 'Sau sună la 021 211 03 90',
     map: 'Harta zonei de livrare gratuită din centrul și estul Bucureștiului, de la Victoriei și Unirii în vest până la Colentina și Iancului în est, cu Haveli pe Strada Episcopul Radu la mijloc.',
     openArea: 'Deschide zona în OpenStreetMap',
+    apps: 'Preferi o aplicație? Ne găsești și pe',
+    orderOn: 'Comandă pe',
+    appLabel: (app: string) => `Comandă Haveli pe ${app} (se deschide într-o filă nouă)`,
+    appsNote: 'Aplicațiile livrează cu curierii, prețurile și zonele lor de livrare.',
   },
 
   reserve: {

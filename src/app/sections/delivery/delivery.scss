@@ -135,6 +135,113 @@
   vertical-align: -2px;
 }
 
+// ---------- On the apps: Glovo and Bolt Food ----------
+// Store-badge style: "Order on" over the app's name, in the app's own colours.
+.apps {
+  margin-top: var(--space-40);
+  padding-top: var(--space-28);
+  border-top: 1px solid var(--gold-line);
+}
+
+.apps__title {
+  @include type.text-label;
+  margin: 0 0 var(--space-16);
+  color: var(--on-dark-2);
+}
+
+.apps__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app {
+  --app-bg: var(--yogurt);
+  --app-fg: var(--ink);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-16);
+  min-width: 188px;
+  height: 58px;
+  padding: 0 var(--space-16) 0 var(--space-20);
+  border-radius: 12px;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-ui);
+
+  // Glovo yellow; Bolt green. Dark text on both reads well (contrast over 9:1).
+  &[data-app='glovo'] {
+    --app-bg: #ffc244;
+  }
+
+  &[data-app='bolt'] {
+    --app-bg: #34d186;
+  }
+
+  @include bp.hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.6);
+
+    .app__arrow {
+      translate: 2px -2px;
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+    transition-duration: var(--t-press);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 3px;
+  }
+}
+
+.app__text {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+}
+
+.app__on {
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+
+.app__name {
+  font-size: 21px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+// The arrow points up and out: it opens the app's page in a new tab.
+.app__arrow {
+  width: 16px;
+  height: 16px;
+  rotate: -45deg;
+  transition: translate 220ms var(--ease-out);
+}
+
+.apps__note {
+  margin: var(--space-14) 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--on-dark-2);
+}
+
 // ---------- Map ----------
 .art {
   grid-column: 7 / -1;
@@ -163,6 +270,15 @@
 
   .actions [app-button] {
     width: 100%;
+  }
+
+  .apps__list li {
+    flex: 1 1 0;
+  }
+
+  .app {
+    width: 100%;
+    min-width: 0;
   }
 
   .art {

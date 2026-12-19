@@ -58,9 +58,19 @@ const ZONE: readonly LngLat[] = [
 const AREA_URL = 'https://www.openstreetmap.org/#map=14/44.4400/26.1150';
 
 /**
+ * Haveli's own pages on the delivery apps, for guests who'd rather order there. Each
+ * badge is drawn in the app's colours with its name as text (no logo files: both
+ * brands restrict using their logos). With official partner badges, swap them in here.
+ */
+export const DELIVERY_APPS = [
+  { id: 'glovo', name: 'Glovo', url: 'https://glovoapp.com/ro/ro/bucharest/stores/haveli' },
+  { id: 'bolt', name: 'Bolt Food', url: 'https://food.bolt.eu/en/325-bucharest/p/137720-haveli/' },
+] as const;
+
+/**
  * Delivery: what it costs, when, and where, beside a night map of the free zone.
  * The area chips and the map's dots light each other; pointing at either draws the
- * courier route from the kitchen.
+ * courier route from the kitchen. Under the actions, Haveli on Glovo and Bolt Food.
  */
 @Component({
   selector: 'section[app-delivery]',
@@ -81,6 +91,7 @@ export class Delivery {
   protected readonly areas = AREAS;
   protected readonly zone = ZONE;
   protected readonly areaUrl = AREA_URL;
+  protected readonly apps = DELIVERY_APPS;
   protected readonly hot = signal<string | null>(null);
 
   private readonly scroll = inject(ScrollService);

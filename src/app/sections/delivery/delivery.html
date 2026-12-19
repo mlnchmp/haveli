@@ -54,6 +54,31 @@
         <app-icon name="phone" class="phone" />{{ t().delivery.call }}
       </a>
     </div>
+
+    <div class="apps" appReveal style="--d: 300ms">
+      <p class="apps__title" id="apps-title">{{ t().delivery.apps }}</p>
+      <ul class="apps__list" aria-labelledby="apps-title">
+        @for (app of apps; track app.id) {
+          <li>
+            <a
+              class="app"
+              [attr.data-app]="app.id"
+              [href]="app.url"
+              target="_blank"
+              rel="noopener"
+              [attr.aria-label]="t().delivery.appLabel(app.name)"
+            >
+              <span class="app__text">
+                <span class="app__on">{{ t().delivery.orderOn }}</span>
+                <span class="app__name">{{ app.name }}</span>
+              </span>
+              <app-icon name="arrow" class="app__arrow" />
+            </a>
+          </li>
+        }
+      </ul>
+      <p class="apps__note">{{ t().delivery.appsNote }}</p>
+    </div>
   </div>
 
   <div class="art" appReveal style="--d: 120ms">

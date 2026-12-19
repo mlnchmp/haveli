@@ -254,6 +254,10 @@ export const en = {
     call: 'Or call 021 211 03 90',
     map: 'Map of the free delivery zone in central and eastern Bucharest, from Victoriei and Unirii in the west to Colentina and Iancului in the east, with Haveli on Strada Episcopul Radu in the middle.',
     openArea: 'Open the area in OpenStreetMap',
+    apps: 'Prefer an app? We’re also on',
+    orderOn: 'Order on',
+    appLabel: (app: string) => `Order Haveli on ${app} (opens in a new tab)`,
+    appsNote: 'The apps deliver with their own couriers, prices and delivery areas.',
   },
 
   reserve: {
